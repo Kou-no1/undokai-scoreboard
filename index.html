@@ -99,6 +99,30 @@ input,select,textarea,.race-sheet select,.runner-row select{min-height:48px;font
 @media(max-width:700px){.announce-dialog .dialog-body{padding:12px}.announce-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.announce-options .action-card{min-height:130px;padding:9px}.announce-options .action-card strong{font-size:14px}.announce-options .action-preview{gap:3px}.winner-grid{grid-template-columns:1fr}.announce-dialog .dialog-foot .btn{flex:1}.present-stage{padding:20px 4px}}
 @media(max-width:360px){.announce-options{grid-template-columns:1fr}}
 @media print{#announce-dialog{display:none!important}}
+
+/* Optional award presentation effects */
+.effects-box{border:1px solid #92a899;background:#f8faf6;border-radius:12px;padding:14px;margin:16px 0}
+.effects-box h3{font-size:17px;margin-bottom:5px}
+.effects-box p{font-size:13px;color:#405b4e;line-height:1.7}
+.effects-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.effects-row strong{min-width:100px;font-size:14px}
+.effects-row .score-choice{font-size:14px}
+.effects-panel{margin-top:12px;padding-top:12px;border-top:1px solid #cfdbce}
+.effects-box .effect-active{color:#163f35;font-weight:700}
+.announce-skip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #d8b86c;background:#fff7df;padding:12px;border-radius:10px;margin-top:12px}
+.announce-skip strong{flex:1 1 100%}
+.countdown-number{font-size:clamp(100px,24vw,300px);font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums;color:#ffe19a;text-shadow:0 5px 0 #7b5a27}
+.present-stage.countdown{gap:10px}
+.present-stage.countdown h2{font-size:clamp(25px,4vw,58px)}
+.present-view{position:relative;isolation:isolate;overflow:hidden}
+.confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti-piece{position:absolute;top:-24px;left:var(--x);width:var(--w);height:calc(var(--w)*1.5);background:var(--color);border-radius:2px;opacity:0;animation:award-fall 3.4s var(--delay) ease-in both}
+@keyframes award-fall{0%{transform:translate(0,-25px) rotate(0deg);opacity:0}8%{opacity:.8}80%{opacity:.7}100%{transform:translate(var(--drift),100vh) rotate(420deg);opacity:0}}
+.award-spotlight{animation:award-arrive .48s ease-out both}
+@keyframes award-arrive{from{transform:translateY(10px);opacity:.45}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.confetti-layer{display:none!important}.award-spotlight{animation:none!important}}
+@media(max-width:700px){.effects-box{padding:12px}.effects-row strong{flex-basis:100%}.effects-row .score-choice{min-width:48px}.present-head .action-row .btn{font-size:12px}}
+@media print{.confetti-layer,.effects-box{display:none!important}}
 </style>
 </head>
 <body>
@@ -140,6 +164,9 @@ const HELP_STORAGE='sports-day-scoreboard:guide:v1';
 const webMode=/^https?:$/.test(location.protocol),displayOnly=location.hash==='#scoreboard-display'&&webMode;
 const ANNOUNCE_STORAGE='sports-day-scoreboard:announcement:v1';
 let localAnnouncement=null;
+const SIMPLE_EFFECTS=Object.freeze({countdown:0,confetti:false,sound:false});
+const FESTIVE_EFFECTS=Object.freeze({countdown:5,confetti:true,sound:false});
+let effectDraft={...SIMPLE_EFFECTS},presentationTimer=null,lastPresentationHtml='',audioContext=null,audioEnabled=false,activeAudioNodes=[],audioPhaseKey='',audioTogglePending=false;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):'id'+Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -418,6 +445,19 @@ const ANNOUNCE_LABELS={live:'リアルタイム表示',standby:'発表前の待�
 const finalModes=new Set(['reveal','final','winner']);
 function finalReady(s){return s.scored>0&&s.scored===s.complete&&s.hasScores;}
 function rankGroups(s){return [...new Set(s.sorted.map(t=>s.ranks[t.id]))].sort((a,b)=>b-a);}
+function normalizeEffects(value){
+ if(!value||typeof value!=='object')return {...SIMPLE_EFFECTS};
+ return {countdown:[0,3,5,10].includes(value.countdown)?value.countdown:0,confetti:value.confetti===true,sound:value.sound===true};
+}
+function winnerPhase(effective,now=Date.now()){
+ if(effective.mode!=='winner')return {phase:'none',remaining:0,revealAt:0};
+ const effects=normalizeEffects(effective.effects),revealAt=effective.issuedAt+effects.countdown*1000;
+ return {phase:now<revealAt?'countdown':'winner',remaining:Math.max(0,Math.ceil((revealAt-now)/1000)),revealAt};
+}
+function confettiMarkup(){
+ const colors=['#d74b42','#e4b957','#4a82cd','#5baf8b','#ffffff','#b69adf'];
+ return '<div class="confetti-layer" aria-hidden="true">'+Array.from({length:44},(_,i)=>'<span class="confetti-piece" style="--x:'+((i*37+11)%100)+'%;--w:'+(7+i%7)+'px;--color:'+colors[i%colors.length]+';--delay:'+((i%8)*.055).toFixed(2)+'s;--drift:'+((i%2?1:-1)*(20+(i*13)%75))+'px"></span>').join('')+'</div>';
+}
 function parseAnnouncement(raw){
  if(raw===null)return null;
  try{const c=JSON.parse(raw);if(!c||!Object.hasOwn(ANNOUNCE_LABELS,c.mode)||typeof c.stateId!=='string'||typeof c.revision!=='string'||!Number.isFinite(c.issuedAt)||!Number.isInteger(c.step)||c.step<0||c.step>MAX_TEAMS)throw Error('invalid');return c;}catch{return {invalid:true};}
@@ -436,7 +476,7 @@ function effectiveAnnouncement(s,c=currentAnnouncement()){
  if(finalModes.has(c.mode)&&!finalReady(s))return standby('得点の入力状況をご確認ください');
  if(c.mode==='interim'&&!s.hasScores)return standby('集計できる得点がまだありません');
  if(c.mode==='reveal'&&(c.step<1||c.step>rankGroups(s).length))return standby('発表順序を確認してください');
- return {mode:c.mode,step:c.step,issuedAt:c.issuedAt,reason:''};
+ return {mode:c.mode,step:c.step,issuedAt:c.issuedAt,effects:c.mode==='winner'?normalizeEffects(c.effects):{...SIMPLE_EFFECTS},reason:''};
 }
 function announcementAvailability(mode,s){
  if(!Object.hasOwn(ANNOUNCE_LABELS,mode))return '不明な発表モードです。';
@@ -450,10 +490,10 @@ function announcementAvailability(mode,s){
  if(finalModes.has(mode)&&!finalReady(s))return '全得点種目の入力を完了し、要確認を解消してください。';
  return '';
 }
-function writeAnnouncement(mode,step=0){
+function writeAnnouncement(mode,step=0,effects=SIMPLE_EFFECTS){
  const s=summary(),reason=announcementAvailability(mode,s);if(reason)return {ok:false,reason};
  if(mode==='reveal'&&(!Number.isInteger(step)||step<1||step>rankGroups(s).length))return {ok:false,reason:'発表順序が不正です。'};
- const c={mode,stateId:state.id,revision:state.revision,step:mode==='reveal'?step:0,issuedAt:Date.now()};
+ const c={mode,stateId:state.id,revision:state.revision,step:mode==='reveal'?step:0,issuedAt:Date.now(),effects:mode==='winner'?normalizeEffects(effects):{...SIMPLE_EFFECTS}};
  try{if(webMode)localStorage.setItem(ANNOUNCE_STORAGE,JSON.stringify(c));else localAnnouncement=c;}catch{return {ok:false,reason:'観覧画面の発表設定を保存できません。'};}
  return {ok:true,command:c};
 }
@@ -461,31 +501,94 @@ function announcementCard(mode,preview,description,s,effective){
  const reason=announcementAvailability(mode,s);
  return '<button type="button" class="action-card" data-action="announce-set" data-mode="'+mode+'" aria-pressed="'+(effective.mode===mode)+'" '+(reason?'disabled aria-disabled="true"':'')+'><span class="action-preview" aria-hidden="true">'+preview+'</span><strong>'+ANNOUNCE_LABELS[mode]+'</strong><small>'+esc(reason||description)+'</small></button>';
 }
-function renderAnnouncementDialog(){
- const dialog=$('#announce-dialog'),s=summary(),effective=effectiveAnnouncement(s),ranks=rankGroups(s);
- const options=[['standby','<i class="mini-board">待機</i>','得点を隠して発表まで待機'],['interim','<i class="mini-tick">途中経過</i>','現在の集計を途中経過として発表'],['reveal','<i>3位</i><i>2位</i><i class="mini-tick">1位</i>','下位から同順位の組ごとに発表'],['winner','<i class="mini-board">優勝</i>','1位の全組を大きく発表'],['final','<i class="mini-tick">全順位</i>','全組の最終得点と順位を表示'],['live','<i>LIVE</i><i class="mini-bar"></i>','保存に合わせて得点を更新']];
- dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">ANNOUNCER</div><h2 id="announce-title">発表を操作する</h2></div>'+button('announce-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="announce-status" role="status"><strong>現在：'+ANNOUNCE_LABELS[effective.mode]+'</strong><p>'+esc(effective.reason||s.complete+' / '+s.scored+'得点種目入力済み')+'</p><p>'+(webMode?'観覧用の別画面を開いている場合、同じブラウザ内で発表が切り替わります。':'この端末の観覧画面だけを切り替えます。')+'</p></div><div class="announce-options">'+options.map(([m,p,desc])=>announcementCard(m,p,desc,s,effective)).join('')+'</div>'+(effective.mode==='reveal'?'<div class="announce-reveal"><strong>発表済み '+effective.step+' / '+ranks.length+' 順位グループ</strong>'+button('announce-prev','ひとつ戻す','',effective.step<=1?'disabled':'')+button('announce-next','次の順位を発表','primary',effective.step>=ranks.length?'disabled':'')+'</div>':'')+'<p class="muted" style="margin-top:14px;font-size:13px">発表後に得点・設定を変更すると、リアルタイム表示以外の発表は待機へ戻ります。順位・優勝・最終結果は必ず確認してから発表してください。</p></div><div class="dialog-foot">'+(webMode?'<a class="btn" href="#scoreboard-display" target="_blank" rel="noopener">観覧用を別画面で開く ↗</a>':'')+button('announce-show','この画面で観覧する','primary','','screen')+'</div>';
+function effectButton(action,value,label,selected){
+ return '<button type="button" class="score-choice" data-action="'+action+'" data-value="'+value+'" aria-pressed="'+selected+'">'+label+'</button>';
 }
-function publishAnnouncement(mode,step=0,confirmFinal=true){
+function effectsHtml(){
+ const e=normalizeEffects(effectDraft),simple=e.countdown===0&&!e.confetti&&!e.sound,festive=e.countdown===5&&e.confetti&&!e.sound;
+ return '<section class="effects-box" aria-label="優勝発表の演出設定"><h3>優勝発表の演出を選ぶ</h3><p>設定は次の優勝発表から適用。得点には影響しません。</p><div class="effects-row" role="group" aria-label="演出プリセット">'+effectButton('effect-preset','simple','シンプル（無音）',simple)+effectButton('effect-preset','festive','華やか（無音）',festive)+'</div><div class="effects-panel"><div class="effects-row" role="group" aria-label="カウントダウン"><strong>カウントダウン</strong>'+[0,3,5,10].map(n=>effectButton('effect-countdown',n,n===0?'なし':n+'秒',e.countdown===n)).join('')+'</div><div class="effects-row" role="group" aria-label="紙吹雪"><strong>紙吹雪</strong>'+effectButton('effect-confetti','off','なし',!e.confetti)+effectButton('effect-confetti','on','あり',e.confetti)+'</div><div class="effects-row" role="group" aria-label="効果音"><strong>効果音</strong>'+effectButton('effect-sound','off','無音',!e.sound)+effectButton('effect-sound','on','ドラム・祝福音',e.sound)+'</div><p style="margin-top:10px">音を出すには、観覧する画面で「音を有効にする」を先に押してください。動きの軽減設定では紙吹雪を表示しません。</p></div></section>';
+}
+function renderAnnouncementDialog(){
+ const dialog=$('#announce-dialog'),s=summary(),effective=effectiveAnnouncement(s),ranks=rankGroups(s),phase=winnerPhase(effective);
+ const options=[['standby','<i class="mini-board">待機</i>','得点を隠して発表まで待機'],['interim','<i class="mini-tick">途中経過</i>','現在の集計を途中経過として発表'],['reveal','<i>3位</i><i>2位</i><i class="mini-tick">1位</i>','下位から同順位の組ごとに発表'],['winner','<i class="mini-board">優勝</i>','1位の全組を発表・演出を適用'],['final','<i class="mini-tick">全順位</i>','全組の最終得点と順位を表示'],['live','<i>LIVE</i><i class="mini-bar"></i>','保存に合わせて得点を更新']];
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">ANNOUNCER</div><h2 id="announce-title">発表を操作する</h2></div>'+button('announce-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="announce-status" role="status"><strong>現在：'+ANNOUNCE_LABELS[effective.mode]+'</strong><p>'+esc(effective.reason||s.complete+' / '+s.scored+'得点種目入力済み')+'</p><p>'+(webMode?'観覧用の別画面を開いている場合、同じブラウザ内で発表が切り替わります。':'この端末の観覧画面だけを切り替えます。')+'</p></div><div class="announce-options">'+options.map(([m,p,desc])=>announcementCard(m,p,desc,s,effective)).join('')+'</div>'+effectsHtml()+(phase.phase==='countdown'?'<div class="announce-skip"><strong>優勝発表のカウントダウン中</strong>'+button('announce-skip','今すぐ優勝を発表','primary')+button('announce-cancel','待機に戻す','')+'</div>':'')+(effective.mode==='reveal'?'<div class="announce-reveal"><strong>発表済み '+effective.step+' / '+ranks.length+' 順位グループ</strong>'+button('announce-prev','ひとつ戻す','',effective.step<=1?'disabled':'')+button('announce-next','次の順位を発表','primary',effective.step>=ranks.length?'disabled':'')+'</div>':'')+'<p class="muted" style="margin-top:14px;font-size:13px">発表後に得点・設定を変更すると、リアルタイム表示以外の発表は待機へ戻ります。順位・優勝・最終結果は必ず確認してから発表してください。</p></div><div class="dialog-foot">'+(webMode?'<a class="btn" href="#scoreboard-display" target="_blank" rel="noopener">観覧用を別画面で開く ↗</a>':'')+button('announce-show','この画面で観覧する','primary','','screen')+'</div>';
+}
+function publishAnnouncement(mode,step=0,confirmFinal=true,effects=SIMPLE_EFFECTS){
  const s=summary(),reason=announcementAvailability(mode,s);if(reason){notify(reason,true);return;}
  if(finalModes.has(mode)&&confirmFinal&&!confirm(ANNOUNCE_LABELS[mode]+'を開始しますか？ 全得点種目の入力が完了しています。得点と順位を確認してから発表してください。'))return;
- const result=writeAnnouncement(mode,step);if(!result.ok){notify(result.reason,true);return;}
+ const result=writeAnnouncement(mode,step,effects);if(!result.ok){notify(result.reason,true);return;}
  if(presenting)renderPresentation();
  if($('#announce-dialog').open){renderAnnouncementDialog();const focus=mode==='reveal'&&step<rankGroups(s).length?'announce-next':'announce-close';$('#announce-dialog [data-action="'+focus+'"]')?.focus();}
  notify(ANNOUNCE_LABELS[mode]+'に切り替えました。');
 }
+function cancelAudio(){
+ for(const n of activeAudioNodes){try{n.stop();}catch{}}
+ activeAudioNodes=[];
+}
+function scheduleTone(start,duration,from,to,gain,type='sine'){
+ if(!audioContext||!audioEnabled)return;
+ try{
+  const o=audioContext.createOscillator(),v=audioContext.createGain();
+  o.type=type;o.frequency.setValueAtTime(from,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,to),start+duration);
+  v.gain.setValueAtTime(.0001,start);v.gain.exponentialRampToValueAtTime(gain,start+.012);v.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  o.connect(v);v.connect(audioContext.destination);o.start(start);o.stop(start+duration+.02);
+  activeAudioNodes.push(o);o.onended=()=>{try{o.disconnect();v.disconnect();}catch{}activeAudioNodes=activeAudioNodes.filter(n=>n!==o);};
+ }catch{}
+}
+function updateWinnerAudio(effective,phase,now=Date.now()){
+ const key=effective.mode==='winner'?effective.issuedAt+':'+phase.phase+':'+JSON.stringify(effective.effects):effective.mode;
+ if(key!==audioPhaseKey){cancelAudio();audioPhaseKey=key;}else return;
+ if(!audioEnabled||!audioContext||audioContext.state!=='running'||!effective.effects?.sound)return;
+ const start=audioContext.currentTime+.035;
+ if(phase.phase==='countdown'){
+  const remaining=Math.min(10,Math.max(0,(phase.revealAt-now)/1000));
+  for(let j=0;j<Math.floor(remaining*8);j++)scheduleTone(start+j/8,.085,115+(j%3)*18,46,.055,'triangle');
+ }else if(phase.phase==='winner'&&now-phase.revealAt<1800){
+  [523.25,659.25,783.99,1046.5].forEach((hz,i)=>scheduleTone(start+i*.15,.32,hz,hz,.045,'sine'));
+ }
+}
+async function togglePresentationAudio(){
+ if(audioTogglePending)return;
+ if(audioEnabled){audioEnabled=false;cancelAudio();audioPhaseKey='';renderPresentation();return;}
+ audioTogglePending=true;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)throw Error('音声に対応していません');
+  audioContext=audioContext||new Audio();await audioContext.resume();
+  if(audioContext.state!=='running')throw Error('音声を有効にできません');
+  audioEnabled=true;audioPhaseKey='';
+ }catch{audioEnabled=false;notify('このブラウザでは効果音を有効にできません。無音で利用できます。',true);}
+ finally{audioTogglePending=false;renderPresentation();}
+}
+function stopPresentationEffects(){
+ if(typeof window!=='undefined'&&presentationTimer!==null){window.clearTimeout(presentationTimer);presentationTimer=null;}
+ cancelAudio();audioPhaseKey='';lastPresentationHtml='';
+}
+function schedulePresentation(effective,phase,now=Date.now()){
+ if(typeof window==='undefined')return;
+ if(presentationTimer!==null){window.clearTimeout(presentationTimer);presentationTimer=null;}
+ updateWinnerAudio(effective,phase,now);
+ if(effective.mode!=='winner')return;
+ // Reread storage on viewer ticks; a correction or cancellation supersedes the countdown.
+ let delay=0;
+ if(phase.phase==='countdown')delay=Math.max(20,Math.min(1000,phase.revealAt-now-(phase.remaining-1)*1000+18));
+ else if(effective.effects?.confetti&&now-phase.revealAt<4000)delay=Math.max(20,4000-(now-phase.revealAt)+20);
+ if(delay)presentationTimer=window.setTimeout(()=>{presentationTimer=null;if(!presenting)return;if(displayOnly)refreshViewer();else renderPresentation();if(!displayOnly&&$('#announce-dialog').open)renderAnnouncementDialog();},delay);
+}
 function renderPresentation(){
  const host=$('#presentation');
- if(!state){host.innerHTML='<div class="viewer-message"><h1>保存済み得点を待っています</h1><p>入力担当の画面で自動保存できているか確認してください。この画面からは入力できません。</p></div>';return;}
- const s=summary(),effective=effectiveAnnouncement(s),mode=effective.mode,complete=finalReady(s);
- const controls=button('fullscreen','全画面を切り替える','','','expand')+(displayOnly?'':button('announce-open','発表を操作する','','','trophy')+button('exit-presentation','入力へ戻る','','','close'));
- const status=mode==='live'?(!s.scored?'得点対象の種目なし':complete?'全得点種目 入力完了':'暫定得点'):ANNOUNCE_LABELS[mode];
+ if(!state){stopPresentationEffects();host.innerHTML='<div class="viewer-message"><h1>保存済み得点を待っています</h1><p>入力担当の画面で自動保存できているか確認してください。この画面からは入力できません。</p></div>';return;}
+ const s=summary(),effective=effectiveAnnouncement(s),mode=effective.mode,complete=finalReady(s),now=Date.now(),phase=winnerPhase(effective,now);
+ const controls=button('fullscreen','全画面を切り替える','','','expand')+button('presentation-audio',audioEnabled?'音をオフにする':'音を有効にする','', 'aria-pressed="'+audioEnabled+'"')+(displayOnly?'':button('announce-open','発表を操作する','','','trophy')+button('exit-presentation','入力へ戻る','','','close'));
+ const status=phase.phase==='countdown'?'優勝発表まで':mode==='live'?(!s.scored?'得点対象の種目なし':complete?'全得点種目 入力完了':'暫定得点'):ANNOUNCE_LABELS[mode];
  let body='';
  if(mode==='standby'){
   body='<div class="present-stage"><div class="stage-emblem">'+icon('flag')+'</div><h2>発表まで<br>お待ちください</h2><p>'+esc(effective.reason||'まもなく得点を発表します')+'</p></div>';
+ }else if(mode==='winner'&&phase.phase==='countdown'){
+  body='<div class="present-stage countdown"><div class="stage-emblem">'+icon('trophy')+'</div><h2>優勝発表まで</h2><div class="countdown-number" role="status" aria-live="polite">'+phase.remaining+'</div><p>まもなく発表します</p></div>';
  }else if(mode==='winner'){
   const winners=s.sorted.filter(t=>s.ranks[t.id]===1);
-  body='<div class="present-stage"><div class="stage-emblem">'+icon('trophy')+'</div><h2>'+(winners.length>1?'同順位 優勝！':'優勝おめでとう！')+'</h2><div class="winner-grid" style="--winner-cols:'+Math.min(winners.length,3)+'">'+winners.map(t=>'<article class="winner-card" style="--team:'+t.color+'"><div class="winner-name">'+esc(t.name)+'</div><div class="winner-score">'+fmt(s.totals[t.id])+'<small>点</small></div></article>').join('')+'</div></div>';
+  body='<div class="present-stage '+(effective.effects.confetti&&now-phase.revealAt<4000?'award-spotlight':'')+'"><div class="stage-emblem">'+icon('trophy')+'</div><h2>'+(winners.length>1?'同順位 優勝！':'優勝おめでとう！')+'</h2><div class="winner-grid" style="--winner-cols:'+Math.min(winners.length,3)+'">'+winners.map(t=>'<article class="winner-card" style="--team:'+t.color+'"><div class="winner-name">'+esc(t.name)+'</div><div class="winner-score">'+fmt(s.totals[t.id])+'<small>点</small></div></article>').join('')+'</div></div>';
  }else{
   const groups=rankGroups(s),visibleRanks=new Set(groups.slice(0,effective.step));
   const teams=mode==='reveal'?s.sorted.filter(t=>visibleRanks.has(s.ranks[t.id])):mode==='final'?s.sorted:state.teams;
@@ -493,19 +596,32 @@ function renderPresentation(){
   if(mode==='reveal')body='<p class="reveal-caption">'+(effective.step===groups.length?'全順位 発表済み':'順位発表 '+effective.step+' / '+groups.length+' ／ 次の発表をお待ちください')+'</p>';
   body+='<div class="present-grid" style="--columns:'+columns+'">'+teams.map(t=>'<article class="present-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'集計待ち')+'</div></article>').join('')+'</div>';
  }
- const footer=mode==='standby'?'発表準備中':s.complete+' / '+s.scored+'種目入力済み';
- host.innerHTML='<div class="present-head"><div class="present-title"><div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p><div class="present-state '+(finalModes.has(mode)||mode==='live'&&complete?'done':'')+'">'+status+'</div></div><div class="action-row">'+controls+'</div></div>'+body+'<div class="present-footer"><span>'+esc(dateText())+' ／ '+footer+'</span><span>'+(displayOnly?'観覧専用 ／ 保存済みデータ':saveError?'自動保存できていません（画面上の得点）':'入力担当画面')+(effective.issuedAt?' ／ 発表 '+esc(new Date(effective.issuedAt).toLocaleTimeString('ja-JP')):'')+'</span></div>';
+ if(mode==='winner'&&phase.phase==='winner'&&effective.effects.confetti&&now-phase.revealAt<4000)body+=confettiMarkup();
+ const footer=mode==='standby'||phase.phase==='countdown'?'発表準備中':s.complete+' / '+s.scored+'種目入力済み';
+ const html='<div class="present-head"><div class="present-title"><div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p><div class="present-state '+(finalModes.has(mode)||mode==='live'&&complete?'done':'')+'">'+status+'</div></div><div class="action-row">'+controls+'</div></div>'+body+'<div class="present-footer"><span>'+esc(dateText())+' ／ '+footer+'</span><span>'+(displayOnly?'観覧専用 ／ 保存済みデータ':saveError?'自動保存できていません（画面上の得点）':'入力担当画面')+(effective.issuedAt?' ／ 発表 '+esc(new Date(effective.issuedAt).toLocaleTimeString('ja-JP')):'')+'</span></div>';
+ if(lastPresentationHtml!==html){host.innerHTML=html;lastPresentationHtml=html;}
+ schedulePresentation(effective,phase,now);
 }
 function refreshViewer(){
  try{const raw=localStorage.getItem(STORAGE);state=raw?validateState(JSON.parse(raw)):null;}catch{state=null;}
  renderPresentation();
 }
 document.addEventListener('click',async event=>{
- const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if(displayOnly&&a!=='fullscreen')return;const e=getEvent(b.dataset.id);
+ const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if(displayOnly&&!['fullscreen','presentation-audio'].includes(a))return;const e=getEvent(b.dataset.id);
  if(a==='announce-open'){renderAnnouncementDialog();const dialog=$('#announce-dialog');if(!dialog.open)dialog.showModal();return;}
  if(a==='announce-close'){$('#announce-dialog').close();if(presenting)$('#presentation [data-action="announce-open"]')?.focus();return;}
  if(a==='announce-show'){$('#announce-dialog').close();presenting=true;document.body.classList.add('presentation');renderPresentation();$('#presentation [data-action="announce-open"]')?.focus();return;}
- if(a==='announce-set'){publishAnnouncement(b.dataset.mode,b.dataset.mode==='reveal'?1:0);return;}
+ if(a==='announce-set'){publishAnnouncement(b.dataset.mode,b.dataset.mode==='reveal'?1:0,true,b.dataset.mode==='winner'?effectDraft:SIMPLE_EFFECTS);return;}
+ if(a==='presentation-audio'){await togglePresentationAudio();$('#presentation [data-action="presentation-audio"]')?.focus();return;}
+ if(a==='effect-preset'||a==='effect-countdown'||a==='effect-confetti'||a==='effect-sound'){
+  if(a==='effect-preset')effectDraft={...(b.dataset.value==='festive'?FESTIVE_EFFECTS:SIMPLE_EFFECTS)};
+  else if(a==='effect-countdown')effectDraft=normalizeEffects({...effectDraft,countdown:Number(b.dataset.value)});
+  else if(a==='effect-confetti')effectDraft={...effectDraft,confetti:b.dataset.value==='on'};
+  else effectDraft={...effectDraft,sound:b.dataset.value==='on'};
+  const value=b.dataset.value;renderAnnouncementDialog();$('#announce-dialog [data-action="'+a+'"][data-value="'+value+'"]')?.focus();return;
+ }
+ if(a==='announce-skip'){const c=effectiveAnnouncement(summary());if(winnerPhase(c).phase==='countdown')publishAnnouncement('winner',0,false,{...c.effects,countdown:0});return;}
+ if(a==='announce-cancel'){publishAnnouncement('standby',0,false);return;}
  if(a==='announce-next'||a==='announce-prev'){const s=summary(),c=effectiveAnnouncement(s);if(c.mode==='reveal')publishAnnouncement('reveal',c.step+(a==='announce-next'?1:-1),false);return;}
  if(a==='help'){openHelp();return;}
  if(a==='help-close'||a==='help-finish'){closeHelp();return;}
@@ -527,7 +643,7 @@ document.addEventListener('click',async event=>{
  }
  if(a==='new-event'||a==='edit-event'){if(state.events.length>=100&&a==='new-event'){notify('種目は100件まで登録できます。',true);return;}openEvent(b.dataset.id);return;}
  if(a==='presentation'){presenting=true;document.body.classList.add('presentation');renderPresentation();return;}
- if(a==='exit-presentation'){presenting=false;document.body.classList.remove('presentation');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return;}
+ if(a==='exit-presentation'){stopPresentationEffects();presenting=false;document.body.classList.remove('presentation');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return;}
  if(a==='fullscreen'){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notify('このブラウザは全画面表示に対応していません。');}catch{notify('全画面表示を開始できませんでした。',true);}return;}
  if(a==='undo'){if(!history.length)return;if(externalConflict){notify('最新のデータを読み込んでください。',true);return;}const before=clone(state),entry=history.pop();state=clone(entry.data);state.audit.unshift({time:Date.now(),label:'取り消し：'+entry.label});state.audit=state.audit.slice(0,40);state.updatedAt=Date.now();state.revision=uid();lastMerge='';if(!persist()&&externalConflict){state=before;history.push(entry);}render();notify('直前の操作を取り消しました。');return;}
  if(a==='backup'){exportJSON();return;}if(a==='export-settings'){exportJSON(true);return;}if(a==='html'){exportHTML();return;}if(a==='csv'){exportCSV();return;}if(a==='import'){$('#import-file').value='';$('#import-file').click();return;}
@@ -570,7 +686,7 @@ window.addEventListener('afterprint',()=>{if(printPrevious!==null){view=printPre
 $('#help-dialog').addEventListener('close',()=>{markHelpSeen();$('#help-trigger')?.focus?.();});
 document.addEventListener('keydown',event=>{
  if(displayOnly)return;
- if(event.key==='Escape'&&presenting&&!$('#announce-dialog').open&&!$('#help-dialog').open){presenting=false;document.body.classList.remove('presentation');}
+ if(event.key==='Escape'&&presenting&&!$('#announce-dialog').open&&!$('#help-dialog').open){stopPresentationEffects();presenting=false;document.body.classList.remove('presentation');}
  const el=event.target;if(el?.dataset?.field!=='race-cell'||el.disabled||event.ctrlKey||event.metaKey||event.altKey)return;
  if(event.key==='Tab'){
   const h=getEvent(el.dataset.id)?.heats.find(h=>h.id===el.dataset.heat);if(h){const c=finishCell(h,Number(el.dataset.place)),value=c.entries.length>1?'__tie__':c.entries[0]?.teamId||'';if(el.value!==value)inputHandler(el,false);}
