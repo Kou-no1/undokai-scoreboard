@@ -166,6 +166,20 @@ body.rehearsal .practice-banner{display:block;border:2px solid #a44f0a;border-le
 #award-print-host{display:none}
 @media(max-width:700px){#award-dialog .dialog-body{padding:12px}.award-entry{padding:14px}.award-entry .btn{width:100%}#award-dialog .dialog-foot .btn{flex:1;min-width:90px}.award-preview canvas{max-height:300px}}
 @media print{#award-dialog,.award-entry{display:none!important}body.award-print .app,body.award-print #presentation,body.award-print dialog,body.award-print .toast{display:none!important}body.award-print #award-print-host{display:block!important}body.award-print #award-print-host canvas{display:block;width:100%;height:auto;max-height:180mm;object-fit:contain;margin:auto}}
+
+/* The expanded guide keeps navigation visible at compact widths. */
+.guide-step-nav{flex-wrap:wrap;max-width:100%;gap:3px}
+.guide-footer-top{flex-wrap:wrap}
+.guide-workflow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+.guide-workflow>div{background:white;border:1px solid #b6c7b8;border-radius:9px;padding:12px 10px;text-align:center;flex:1 1 95px;max-width:185px;min-width:0;color:#254738}
+.guide-workflow>div svg{width:26px;height:26px;margin:0 auto 8px}
+.guide-workflow>div strong{display:block;font-size:13px;line-height:1.4}
+.guide-workflow>div small{display:block;margin-top:3px;font-size:11px;color:#405b4e}
+.guide-workflow>span{font-size:18px;color:#627b6c;font-weight:750}
+.guide-workflow .practice-example{background:#fff2dc;border-color:#b76a2b;color:#834308}
+.guide-workflow .screen-example{background:#102a40;color:white;border-color:#102a40}
+.guide-workflow .screen-example small{color:#d7e7f2}
+@media(max-width:700px){.guide-step-nav{gap:0}.guide-dot{width:23px;height:26px}.guide-footer-top .guide-skip{min-height:35px}.guide-workflow>div{padding:9px 6px;flex-basis:80px}.guide-workflow>div strong{font-size:12px}}
 </style>
 </head>
 <body>
@@ -335,6 +349,9 @@ const HELP_STEPS=[
  {title:'徒競走は「1行＝1レース」',description:'表の列は1位〜6位、行は各レースです。それぞれの着順のセルで、入った組を選びます。「レース数」で行をまとめて増やし、レースごとの出走人数も変更できます。',note:'同じ組を複数の着順に入力できます。同着・棄権やレース名は、各行の「詳細」で設定してください。',target:'entry',link:'徒競走の入力画面を開く'},
  {title:'数字キーとTabで続けて入力',description:'セルを選び、画面に表示された組番号の数字キーで組を入力します。Tabで右の着順へ進み、行末の次は次のレースへ移れます。入力したセルから合計得点に反映します。',note:'Shift＋Tabで前のセルへ、0・Deleteで消去できます。組は選択欄からも選べます。数字キーは1〜9に対応しています。',target:'entry',link:'徒競走の入力画面を開く'},
  {title:'合計と入力状況を確認する',description:'画面上部には各組の合計得点が表示されます。「集計表」で種目ごとの内訳と、未入力・入力途中・要確認の種目を確認しましょう。得点を大きく表示することもできます。Web版では「観覧用を別画面で開く」から、同じブラウザで保存済み得点を表示できます。',note:'入力途中の合計は暫定です。順位方式は全組の順位がそろってから集計します。要確認のレースは「詳細」で修正してください。',target:'results',link:'集計表を開く'},
+ {title:'本番前にリハーサルする',description:'得点入力の入口から「リハーサルを始める」を選ぶと、架空の赤・白・青組を使って練習できます。入力途中・入力済み・同点優勝・全未入力の4サンプルを選べます。',note:'練習の保存先・観覧画面は本番と別です。練習結果は本番用ファイルとして出力できません。',target:'entry',link:'得点入力の入口を開く'},
+ {title:'発表を操作する',description:'集計表または入口の「発表を操作する」で、待機・途中経過・順位発表・優勝・最終結果・ライブを選びます。優勝時はカウントダウン、紙吹雪、効果音を選択できます。',note:'最終発表は全得点種目の入力完了後。別画面で音を出すには観覧画面側で音を有効にしてください。訂正後は再発表が必要です。',target:'results',link:'集計・発表画面を開く'},
+ {title:'表彰状と結果画像を作る',description:'本番の集計表・保存と出力から「出力内容を選ぶ」を開きます。組別の表彰状（A4横向け）や、全組の結果画像を確認してPNG保存できます。表彰状は印刷も選べます。',note:'全得点種目の入力完了が必要です。得点・順位は集計から反映され、出力しても元のデータは変更されません。練習・観覧専用では出力できません。',target:'results',link:'集計・出力の入口を開く'},
  {title:'バックアップを残して完了',description:'設定と得点はこの端末・ブラウザに自動保存されます。「保存・出力」からJSONバックアップを残すと、別の端末への引き継ぎや復元ができます。',note:'CSV出力・印刷・1枚HTMLの保存にも対応しています。ブラウザのデータを消す前や、作業の区切りにバックアップしましょう。',target:'data',link:'保存・出力を開く'}
 ];
 function shouldShowHelp(){if(helpSeen)return false;try{return localStorage.getItem(HELP_STORAGE)!=='1';}catch{return true;}}
@@ -345,6 +362,9 @@ function helpPreview(index){
  if(index===2)return'<div class="guide-table-wrap"><div class="guide-sample-caption">入力例（実際の得点は変わりません）</div><table class="guide-table"><thead><tr><th scope="col">レース</th>'+Array.from({length:6},(_,i)=>'<th scope="col">'+(i+1)+'位</th>').join('')+'</tr></thead><tbody>'+Array.from({length:2},(_,row)=>'<tr><td>第'+(row+1)+'レース</td>'+Array.from({length:6},(_,i)=>'<td>'+esc(state.teams[(i+row)%state.teams.length].name)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(index===3)return'<div><div class="guide-key-demo"><kbd>1</kbd><span>組を入力</span><kbd>Tab</kbd><span>次の着順へ</span></div><div class="guide-key-legend">'+state.teams.slice(0,3).map((t,i)=>(i+1)+'＝'+esc(t.name)).join('　')+'</div></div>';
  if(index===4){const s=summary();return'<div style="width:100%"><div class="guide-sample-caption">現在の合計得点</div><div class="guide-score-demo">'+state.teams.slice(0,3).map(t=>'<div style="--team:'+t.color+'">'+esc(t.name)+'<strong>'+fmt(s.totals[t.id])+'<small>点</small></strong></div>').join('')+'</div></div>';}
+ if(index===5)return'<div class="guide-workflow"><div>'+icon('folder')+'<strong>本番の入力</strong><small>変更なし</small></div><span aria-hidden="true">／</span><div class="practice-example">'+icon('edit')+'<strong>リハーサル</strong><small>架空データ</small></div><div class="practice-example">'+icon('screen')+'<strong>練習の観覧</strong><small>専用の別画面</small></div></div>';
+ if(index===6)return'<div class="guide-workflow"><div class="screen-example">'+icon('flag')+'<strong>待機</strong><small>発表前</small></div><span aria-hidden="true">›</span><div class="screen-example"><strong style="font-size:25px">5</strong><small>カウントダウン</small></div><span aria-hidden="true">›</span><div class="screen-example">'+icon('trophy')+'<strong>優勝発表</strong><small>全入力完了後</small></div></div>';
+ if(index===7)return'<div class="guide-workflow"><div>'+icon('chart')+'<strong>集計結果</strong><small>確認済みの得点</small></div><span aria-hidden="true">›</span><div>'+icon('trophy')+'<strong>表彰状</strong><small>A4横・PNG</small></div><div>'+icon('file')+'<strong>全組の結果</strong><small>PNG</small></div></div>';
  return'<div class="guide-save-demo"><div>'+icon('download')+'JSONバックアップ</div><div>'+icon('printer')+'CSV・印刷</div><div>'+icon('file')+'HTMLで持ち出す</div></div>';
 }
 function renderHelp(focusId=''){
