@@ -166,7 +166,7 @@ const ANNOUNCE_STORAGE='sports-day-scoreboard:announcement:v1';
 let localAnnouncement=null;
 const SIMPLE_EFFECTS=Object.freeze({countdown:0,confetti:false,sound:false});
 const FESTIVE_EFFECTS=Object.freeze({countdown:5,confetti:true,sound:false});
-let effectDraft={...SIMPLE_EFFECTS},presentationTimer=null,lastPresentationHtml='',audioContext=null,audioEnabled=false,activeAudioNodes=[],audioPhaseKey='',audioTogglePending=false;
+let effectDraft={...SIMPLE_EFFECTS},presentationTimer=null,announceDialogTimer=null,lastPresentationHtml='',audioContext=null,audioEnabled=false,activeAudioNodes=[],audioPhaseKey='',audioTogglePending=false;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):'id'+Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -508,10 +508,19 @@ function effectsHtml(){
  const e=normalizeEffects(effectDraft),simple=e.countdown===0&&!e.confetti&&!e.sound,festive=e.countdown===5&&e.confetti&&!e.sound;
  return '<section class="effects-box" aria-label="優勝発表の演出設定"><h3>優勝発表の演出を選ぶ</h3><p>設定は次の優勝発表から適用。得点には影響しません。</p><div class="effects-row" role="group" aria-label="演出プリセット">'+effectButton('effect-preset','simple','シンプル（無音）',simple)+effectButton('effect-preset','festive','華やか（無音）',festive)+'</div><div class="effects-panel"><div class="effects-row" role="group" aria-label="カウントダウン"><strong>カウントダウン</strong>'+[0,3,5,10].map(n=>effectButton('effect-countdown',n,n===0?'なし':n+'秒',e.countdown===n)).join('')+'</div><div class="effects-row" role="group" aria-label="紙吹雪"><strong>紙吹雪</strong>'+effectButton('effect-confetti','off','なし',!e.confetti)+effectButton('effect-confetti','on','あり',e.confetti)+'</div><div class="effects-row" role="group" aria-label="効果音"><strong>効果音</strong>'+effectButton('effect-sound','off','無音',!e.sound)+effectButton('effect-sound','on','ドラム・祝福音',e.sound)+'</div><p style="margin-top:10px">音を出すには、観覧する画面で「音を有効にする」を先に押してください。動きの軽減設定では紙吹雪を表示しません。</p></div></section>';
 }
+function stopAnnounceDialogTimer(){
+ if(typeof window!=='undefined'&&announceDialogTimer!==null){window.clearTimeout(announceDialogTimer);announceDialogTimer=null;}
+}
+function scheduleAnnounceDialog(effective,phase){
+ stopAnnounceDialogTimer();if(typeof window==='undefined'||phase.phase!=='countdown')return;
+ // Refresh only when the countdown ends, not once per second, to preserve keyboard focus.
+ announceDialogTimer=window.setTimeout(()=>{announceDialogTimer=null;const dialog=$('#announce-dialog');if(!dialog.open)return;const focus=document.activeElement;const wasSkip=['announce-skip','announce-cancel'].includes(focus?.dataset?.action);const selector=focus?.dataset?.action?'[data-action="'+focus.dataset.action+'"]'+(focus.dataset.value!==undefined?'[data-value="'+focus.dataset.value+'"]':'')+(focus.dataset.mode?'[data-mode="'+focus.dataset.mode+'"]':''):'';renderAnnouncementDialog();if(wasSkip)dialog.querySelector('[data-action="announce-close"]')?.focus();else if(selector)dialog.querySelector(selector)?.focus();},Math.max(20,phase.revealAt-Date.now()+40));
+}
 function renderAnnouncementDialog(){
  const dialog=$('#announce-dialog'),s=summary(),effective=effectiveAnnouncement(s),ranks=rankGroups(s),phase=winnerPhase(effective);
  const options=[['standby','<i class="mini-board">待機</i>','得点を隠して発表まで待機'],['interim','<i class="mini-tick">途中経過</i>','現在の集計を途中経過として発表'],['reveal','<i>3位</i><i>2位</i><i class="mini-tick">1位</i>','下位から同順位の組ごとに発表'],['winner','<i class="mini-board">優勝</i>','1位の全組を発表・演出を適用'],['final','<i class="mini-tick">全順位</i>','全組の最終得点と順位を表示'],['live','<i>LIVE</i><i class="mini-bar"></i>','保存に合わせて得点を更新']];
  dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">ANNOUNCER</div><h2 id="announce-title">発表を操作する</h2></div>'+button('announce-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="announce-status" role="status"><strong>現在：'+ANNOUNCE_LABELS[effective.mode]+'</strong><p>'+esc(effective.reason||s.complete+' / '+s.scored+'得点種目入力済み')+'</p><p>'+(webMode?'観覧用の別画面を開いている場合、同じブラウザ内で発表が切り替わります。':'この端末の観覧画面だけを切り替えます。')+'</p></div><div class="announce-options">'+options.map(([m,p,desc])=>announcementCard(m,p,desc,s,effective)).join('')+'</div>'+effectsHtml()+(phase.phase==='countdown'?'<div class="announce-skip"><strong>優勝発表のカウントダウン中</strong>'+button('announce-skip','今すぐ優勝を発表','primary')+button('announce-cancel','待機に戻す','')+'</div>':'')+(effective.mode==='reveal'?'<div class="announce-reveal"><strong>発表済み '+effective.step+' / '+ranks.length+' 順位グループ</strong>'+button('announce-prev','ひとつ戻す','',effective.step<=1?'disabled':'')+button('announce-next','次の順位を発表','primary',effective.step>=ranks.length?'disabled':'')+'</div>':'')+'<p class="muted" style="margin-top:14px;font-size:13px">発表後に得点・設定を変更すると、リアルタイム表示以外の発表は待機へ戻ります。順位・優勝・最終結果は必ず確認してから発表してください。</p></div><div class="dialog-foot">'+(webMode?'<a class="btn" href="#scoreboard-display" target="_blank" rel="noopener">観覧用を別画面で開く ↗</a>':'')+button('announce-show','この画面で観覧する','primary','','screen')+'</div>';
+ scheduleAnnounceDialog(effective,phase);
 }
 function publishAnnouncement(mode,step=0,confirmFinal=true,effects=SIMPLE_EFFECTS){
  const s=summary(),reason=announcementAvailability(mode,s);if(reason){notify(reason,true);return;}
@@ -573,7 +582,7 @@ function schedulePresentation(effective,phase,now=Date.now()){
  let delay=0;
  if(phase.phase==='countdown')delay=Math.max(20,Math.min(1000,phase.revealAt-now-(phase.remaining-1)*1000+18));
  else if(effective.effects?.confetti&&now-phase.revealAt<4000)delay=Math.max(20,4000-(now-phase.revealAt)+20);
- if(delay)presentationTimer=window.setTimeout(()=>{presentationTimer=null;if(!presenting)return;if(displayOnly)refreshViewer();else renderPresentation();if(!displayOnly&&$('#announce-dialog').open)renderAnnouncementDialog();},delay);
+ if(delay)presentationTimer=window.setTimeout(()=>{presentationTimer=null;if(!presenting)return;if(displayOnly)refreshViewer();else renderPresentation();},delay);
 }
 function renderPresentation(){
  const host=$('#presentation');
@@ -684,6 +693,7 @@ $('#import-file').addEventListener('change',async event=>{
 window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===ANNOUNCE_STORAGE||event.key===null)refreshViewer();return;}if(event.key===ANNOUNCE_STORAGE){if(presenting)renderPresentation();if($('#announce-dialog').open)renderAnnouncementDialog();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();}}catch{}}});
 window.addEventListener('afterprint',()=>{if(printPrevious!==null){view=printPrevious;printPrevious=null;render();}});
 $('#help-dialog').addEventListener('close',()=>{markHelpSeen();$('#help-trigger')?.focus?.();});
+$('#announce-dialog').addEventListener('close',stopAnnounceDialogTimer);
 document.addEventListener('keydown',event=>{
  if(displayOnly)return;
  if(event.key==='Escape'&&presenting&&!$('#announce-dialog').open&&!$('#help-dialog').open){stopPresentationEffects();presenting=false;document.body.classList.remove('presentation');}
