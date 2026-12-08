@@ -69,6 +69,36 @@ input,select,textarea,.race-sheet select,.runner-row select{min-height:48px;font
 @media(max-width:360px){.action-preview i{font-size:10px;padding:4px}.action-card strong{font-size:14px}.present-grid{gap:12px}.present-card{padding:13px 6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:active,.action-card:active,.score-choice:active{transform:none}}
 @media print{#quick-actions{display:none!important}}
+
+/* Announcer console and staged awards */
+.announce-dialog{width:min(760px,calc(100vw - 24px));max-height:92vh}
+.announce-dialog .dialog-head,.announce-dialog .dialog-foot{gap:10px;flex-wrap:wrap}
+.announce-dialog .dialog-body{padding:18px;max-height:calc(92vh - 170px)}
+.announce-status{border:2px solid #789a89;background:#f0f6ef;border-radius:12px;padding:12px 15px;margin-bottom:16px}
+.announce-status strong{display:block;font-size:17px}
+.announce-status p{font-size:14px;color:#405b4e;margin-top:4px}
+.announce-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.announce-options .action-card{min-height:120px;padding:12px}
+.announce-options .action-card[aria-pressed=true]{outline:3px solid #1d5947;outline-offset:1px;border-color:#1d5947}
+.announce-options .action-card[aria-pressed=true] strong::before{content:"✓ ";font-weight:800}
+.announce-options .action-card:disabled{opacity:1;color:#58645d;background:#ecefea;border-color:#a2aaa3;box-shadow:none}
+.announce-options .action-card:disabled small{color:#4d6259}
+.announce-reveal{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #97b1a1;padding:12px;border-radius:10px;margin-top:12px}
+.announce-reveal strong{flex:1 1 100%}
+.present-stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(18px,5vw,60px) 8px;gap:18px}
+.present-stage .stage-emblem{display:grid;place-items:center;width:clamp(75px,10vw,145px);aspect-ratio:1;background:#e4b957;color:#142a3c;border-radius:50%;border:5px solid #fff0c0;box-shadow:0 0 0 8px #ffffff20}
+.stage-emblem svg{width:58%;height:58%;stroke-width:1.6}
+.present-stage h2{font-size:clamp(28px,6vw,86px);line-height:1.25;overflow-wrap:anywhere}
+.present-stage p{font-size:clamp(15px,2.2vw,30px);color:#d7e7f2}
+.winner-grid{width:100%;display:grid;grid-template-columns:repeat(var(--winner-cols,1),minmax(0,1fr));gap:18px}
+.winner-card{background:#fff;color:#132d42;border:4px solid #e4b957;border-top:14px solid var(--team);border-radius:20px;padding:clamp(16px,3vw,38px) 12px;min-width:0;box-shadow:0 0 0 4px #e4b95738}
+.winner-card .winner-name{font-weight:850;font-size:clamp(24px,5vw,75px);overflow-wrap:anywhere;line-height:1.35}
+.winner-card .winner-score{font-size:clamp(34px,7vw,100px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2;margin-top:8px}
+.winner-card .winner-score small{font-size:clamp(14px,2vw,25px);margin-left:5px}
+.reveal-caption{font-size:clamp(17px,2.1vw,28px);text-align:center;margin:10px 0 22px;color:#d7e7f2;font-weight:700}
+@media(max-width:700px){.announce-dialog .dialog-body{padding:12px}.announce-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.announce-options .action-card{min-height:130px;padding:9px}.announce-options .action-card strong{font-size:14px}.announce-options .action-preview{gap:3px}.winner-grid{grid-template-columns:1fr}.announce-dialog .dialog-foot .btn{flex:1}.present-stage{padding:20px 4px}}
+@media(max-width:360px){.announce-options{grid-template-columns:1fr}}
+@media print{#announce-dialog{display:none!important}}
 </style>
 </head>
 <body>
@@ -98,6 +128,7 @@ input,select,textarea,.race-sheet select,.runner-row select{min-height:48px;font
 <dialog id="event-dialog" aria-labelledby="dialog-title"></dialog>
 <dialog id="heat-dialog" aria-labelledby="heat-dialog-title"></dialog>
 <dialog id="help-dialog" class="guide-dialog" aria-labelledby="help-title" aria-describedby="help-description"></dialog>
+<dialog id="announce-dialog" class="announce-dialog" aria-labelledby="announce-title"></dialog>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="embedded-state">null</script>
@@ -106,7 +137,9 @@ input,select,textarea,.race-sheet select,.runner-row select{min-height:48px;font
 'use strict';
 const VERSION=1, STORAGE='sports-day-scoreboard:v1', MAX_TEAMS=20;
 const HELP_STORAGE='sports-day-scoreboard:guide:v1';
-const displayOnly=location.hash==='#scoreboard-display'&&/^https?:$/.test(location.protocol);
+const webMode=/^https?:$/.test(location.protocol),displayOnly=location.hash==='#scoreboard-display'&&webMode;
+const ANNOUNCE_STORAGE='sports-day-scoreboard:announcement:v1';
+let localAnnouncement=null;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):'id'+Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -255,8 +288,9 @@ function renderActions(s){
  if(/^https?:$/.test(location.protocol)){
   cards+='<a class="action-card" href="#scoreboard-display" target="_blank" rel="noopener"><span class="action-preview" aria-hidden="true">'+displayPreview+'</span><strong>観覧用を別画面で開く<span aria-hidden="true">↗</span></strong><small>同じブラウザの保存済み得点を表示</small></a>';
  }else cards+=actionCard('presentation','得点を大きく表示する','この画面を観覧用に切り替え',displayPreview);
+ cards+=actionCard('announce-open','発表を操作する','途中経過・順位・優勝の発表','<i class="mini-board">発表</i><i class="mini-tick">1位</i>');
  cards+=actionCard('nav','組・種目・配点を設定する','運動会の前に準備',settingPreview,false,'data-view="settings" data-quick');
- host.innerHTML='<div class="action-grid">'+cards+'</div>';
+ const html='<div class="action-grid">'+cards+'</div>';if(host.innerHTML!==html)host.innerHTML=html;
 }
 function focusEntry(e){
  const panel=$('.entry-panel');if(!panel)return;
@@ -342,7 +376,7 @@ function renderEntry(){
  const tip=e.type==='race'?'列が着順、行がレースです。各着順のセルで組を選び、Tabキーで次のセルへ進めます。':e.type==='rank'?'全組の順位がそろうと集計します。同着の次は人数分の順位を空けてください。':e.type==='direct'?'点数は入力を確定すると加算します。0点も「0」と入力してください。':'勝敗を選ぶと合計に加算します。';
  return'<div class="entry-layout '+(e.type==='race'?'race-layout':'')+'">'+list+'<section class="panel entry-panel"><div class="panel-head"><div><div class="entry-title"><span class="program-no">'+String(count).padStart(2,'0')+'</span><h2>'+esc(e.name)+'</h2></div><p>'+(e.grade?esc(e.grade)+' / ':'')+typeNames[e.type]+'方式</p></div><div class="action-row"><span id="entry-status">'+statusChip(e,r)+'</span>'+button('clear-event','この種目の入力を消す','small danger','data-id="'+e.id+'"')+'</div></div><div class="panel-body">'+(!included(e)?'<div class="notice">'+icon('alert')+'<span>この種目は得点対象外です。入力した結果は保存されますが、合計には加算されません。</span></div>':'')+ruleHtml(e)+'<p class="muted" style="font-size:11px;margin-bottom:16px">'+tip+'</p>'+input+(r.error&&e.type!=='race'?'<div class="notice error" style="margin-top:16px">'+icon('alert')+esc(r.error)+'</div>':'')+(e.note?'<div class="notice info" style="margin-top:18px">'+icon('file')+'<span>'+esc(e.note)+'</span></div>':'')+'<div class="entry-foot"><span id="entry-progress">'+(e.type==='race'?r.unitsDone+' / '+e.heats.length+'レース入力済み':r.entered+' / '+r.required+'組入力')+'</span><span>入力内容は自動保存されます</span></div></div></section></div>';
 }
-function renderResults(){const s=summary();return'<div class="stack"><section class="ranking-section"><div class="section-head"><div><h2>総合順位</h2><p>'+((s.scored&&s.complete===s.scored)?'すべての得点種目が入力済みです。':'入力済みの得点をもとにした暫定順位です。')+'</p></div>'+button('presentation','得点表示','small','','screen')+'</div><div class="ranking-grid">'+s.sorted.map(t=>'<div class="rank-card '+(s.hasScores&&s.ranks[t.id]===1?'first':'')+'"><div class="rank-medal">'+(s.hasScores?s.ranks[t.id]:'—')+'<small style="font-size:10px">位</small></div><div><div class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score">'+fmt(s.totals[t.id])+'<small>点</small></div></div></div>').join('')+'</div></section><section class="panel results-panel"><div class="panel-head"><div><h2>種目別の得点一覧</h2><p>組ごとの内訳と入力状況を確認できます。</p></div><div class="action-row">'+button('csv','CSV','small','','download')+button('print','印刷','small','','printer')+'</div></div><div class="table-wrap"><table class="results-table"><thead><tr><th>種目</th><th>入力状況</th>'+state.teams.map(t=>'<th><span class="table-team" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span></th>').join('')+'</tr></thead><tbody>'+state.events.map((e,i)=>{const r=s.reports.get(e.id);return'<tr class="'+(included(e)?'':'excluded')+'"><td><button class="link-btn no-print" data-action="select-event" data-id="'+e.id+'">'+String(i+1).padStart(2,'0')+' '+esc(e.name)+'</button><span class="print-only" style="margin:0">'+(i+1)+' '+esc(e.name)+'</span>'+(e.grade?'<small>'+esc(e.grade)+'</small>':'')+'</td><td>'+statusChip(e,r)+(e.type==='race'?'<small>'+r.unitsDone+'/'+e.heats.length+'レース</small>':'')+'</td>'+state.teams.map(t=>'<td>'+(!included(e)?'対象外':!r.hasCounted?'—':fmt(r.totals[t.id]))+'</td>').join('')+'</tr>';}).join('')+'<tr class="total-row"><th>合計得点</th><td>'+(s.scored&&s.complete===s.scored?'入力済み':'暫定')+'</td>'+state.teams.map(t=>'<td>'+fmt(s.totals[t.id])+'</td>').join('')+'</tr></tbody></table></div><div class="legend"><span>—：集計できる結果が未入力</span><span>0：入力済みの0点</span><span>対象外：合計に加算しない種目</span></div></section></div>';}
+function renderResults(){const s=summary();return'<div class="stack"><section class="ranking-section"><div class="section-head"><div><h2>総合順位</h2><p>'+((s.scored&&s.complete===s.scored)?'すべての得点種目が入力済みです。':'入力済みの得点をもとにした暫定順位です。')+'</p></div>'+button('announce-open','発表を操作する','primary','','trophy')+button('presentation','得点表示','small','','screen')+'</div><div class="ranking-grid">'+s.sorted.map(t=>'<div class="rank-card '+(s.hasScores&&s.ranks[t.id]===1?'first':'')+'"><div class="rank-medal">'+(s.hasScores?s.ranks[t.id]:'—')+'<small style="font-size:10px">位</small></div><div><div class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score">'+fmt(s.totals[t.id])+'<small>点</small></div></div></div>').join('')+'</div></section><section class="panel results-panel"><div class="panel-head"><div><h2>種目別の得点一覧</h2><p>組ごとの内訳と入力状況を確認できます。</p></div><div class="action-row">'+button('csv','CSV','small','','download')+button('print','印刷','small','','printer')+'</div></div><div class="table-wrap"><table class="results-table"><thead><tr><th>種目</th><th>入力状況</th>'+state.teams.map(t=>'<th><span class="table-team" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span></th>').join('')+'</tr></thead><tbody>'+state.events.map((e,i)=>{const r=s.reports.get(e.id);return'<tr class="'+(included(e)?'':'excluded')+'"><td><button class="link-btn no-print" data-action="select-event" data-id="'+e.id+'">'+String(i+1).padStart(2,'0')+' '+esc(e.name)+'</button><span class="print-only" style="margin:0">'+(i+1)+' '+esc(e.name)+'</span>'+(e.grade?'<small>'+esc(e.grade)+'</small>':'')+'</td><td>'+statusChip(e,r)+(e.type==='race'?'<small>'+r.unitsDone+'/'+e.heats.length+'レース</small>':'')+'</td>'+state.teams.map(t=>'<td>'+(!included(e)?'対象外':!r.hasCounted?'—':fmt(r.totals[t.id]))+'</td>').join('')+'</tr>';}).join('')+'<tr class="total-row"><th>合計得点</th><td>'+(s.scored&&s.complete===s.scored?'入力済み':'暫定')+'</td>'+state.teams.map(t=>'<td>'+fmt(s.totals[t.id])+'</td>').join('')+'</tr></tbody></table></div><div class="legend"><span>—：集計できる結果が未入力</span><span>0：入力済みの0点</span><span>対象外：合計に加算しない種目</span></div></section></div>';}
 function renderSettings(){return'<div class="stack settings-page"><section class="panel"><div class="panel-head"><div><h2>運動会の基本設定</h2><p>変更すると自動で保存されます。</p></div><span class="chip good">設定は翌年度も利用可能</span></div><div class="panel-body form-grid"><div class="field"><label for="title-input">運動会の名前</label><input id="title-input" data-field="setting" data-key="title" value="'+esc(state.settings.title)+'" maxlength="100"></div><div class="field"><label for="school-input">学校名・会場名</label><input id="school-input" data-field="setting" data-key="school" value="'+esc(state.settings.school)+'" maxlength="100" placeholder="例：〇〇小学校"></div><div class="field"><label for="date-input">開催日</label><input id="date-input" type="date" data-field="setting" data-key="date" value="'+esc(state.settings.date)+'"></div></div></section><section class="panel"><div class="panel-head"><div><h2>組の編成</h2><p>組数・名前・色を自由に設定できます（1〜20組）。</p></div><span class="chip">'+state.teams.length+'組</span></div><div class="panel-body"><div class="preset-row"><span>よく使う編成</span>'+button('team-preset','2組：赤・白','small','data-count="2"')+button('team-preset','3組：赤・黄・青','small','data-count="3"')+button('team-preset','5組','small','data-count="5"')+'</div><div class="settings-teams">'+state.teams.map((t,i)=>'<div class="team-settings-row"><span class="index">'+String(i+1).padStart(2,'0')+'</span><input type="color" data-field="team-color" data-team="'+t.id+'" value="'+t.color+'" aria-label="'+esc(t.name)+'の色"><input data-field="team-name" data-team="'+t.id+'" value="'+esc(t.name)+'" maxlength="40" aria-label="'+(i+1)+'組目の名前">'+button('remove-team',icon('trash'),'icon-only danger','data-team="'+t.id+'" aria-label="'+esc(t.name)+'を削除" '+(state.teams.length===1?'disabled':''))+'</div>').join('')+button('add-team','組を追加','soft',(state.teams.length>=MAX_TEAMS?'disabled':''),'plus')+'</div><p class="muted" style="font-size:11px;margin-top:15px">組を追加すると、順位種目は新しい組の入力が必要になります。出走人数は組数と別に設定できます。</p></div></section><section class="panel"><div class="panel-head"><div><h2>徒競走の得点設定</h2><p>得点対象の切り替えと、標準の配点を設定します。</p></div></div><div class="panel-body"><div class="check-box"><label class="check-label"><input type="checkbox" data-field="race-scored" '+(state.settings.raceScored?'checked':'')+'>徒競走を合計得点に含める</label></div><div class="section-head" style="margin-top:21px"><div><h3>標準の着順別配点</h3><p>新しく追加する徒競走に使用します。</p></div><div class="action-row">'+button('remove-race-point','順位を減らす','small',state.settings.racePoints.length===1?'disabled':'')+button('add-race-point','順位を追加','small',state.settings.racePoints.length>=20?'disabled':'')+'</div></div><div class="point-inputs">'+state.settings.racePoints.map((p,i)=>'<div class="field"><label for="race-point-'+i+'">'+(i+1)+'位</label><input id="race-point-'+i+'" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" data-field="race-point" data-index="'+i+'" value="'+p+'"></div>').join('')+'</div><div class="form-grid" style="margin-top:18px"><div class="field"><label for="race-tie">同着時の得点</label><select id="race-tie" data-field="race-tie"><option value="same" '+(state.settings.raceTie==='same'?'selected':'')+'>同順位に同じ点数を付与</option><option value="average" '+(state.settings.raceTie==='average'?'selected':'')+'>同着が占める順位の点数を平均</option></select></div></div><div class="action-row" style="margin-top:18px">'+button('apply-race-points','登録済みの徒競走にも適用','soft')+'<span class="muted" style="font-size:11px">入力済みの結果も再計算します。</span></div></div></section><section class="panel"><div class="panel-head"><div><h2>種目と配点</h2><p>プログラム順に並び替えできます。配点変更は入力済みの結果にも反映されます。</p></div>'+button('new-event','種目を追加','primary small','','plus')+'</div><div class="panel-body">'+(state.events.length?state.events.map((e,i)=>'<div class="settings-event"><span class="program-no">'+String(i+1).padStart(2,'0')+'</span><div class="details"><strong>'+esc(e.name)+'</strong><small>'+(e.grade?esc(e.grade)+' / ':'')+typeNames[e.type]+'方式 / '+(included(e)?'得点対象':'得点対象外')+'</small></div><div class="action-row">'+button('move-event',icon('up'),'icon-only','data-id="'+e.id+'" data-direction="-1" aria-label="種目を上へ移動" '+(i===0?'disabled':''))+button('move-event',icon('down'),'icon-only','data-id="'+e.id+'" data-direction="1" aria-label="種目を下へ移動" '+(i===state.events.length-1?'disabled':''))+button('edit-event','設定','small','data-id="'+e.id+'"')+button('remove-event',icon('trash'),'icon-only danger','data-id="'+e.id+'" aria-label="'+esc(e.name)+'を削除"')+'</div></div>').join(''):'<p class="muted">種目がありません。「種目を追加」から登録してください。</p>')+'</div></section></div>';}
 function renderData(){return'<div class="stack data-page"><div class="section-head" style="margin-bottom:0"><div><h2>保存と出力</h2><p>設定も途中の得点も、いつでも持ち出せます。</p></div></div><div class="data-grid"><section class="panel data-card"><div class="data-icon">'+icon('download')+'</div><h3>バックアップ</h3><p>設定・種目・入力結果をまとめてJSONファイルに保存します。作業の区切りや終了時におすすめです。</p><div class="action-row">'+button('backup','バックアップを保存','primary','','download')+button('export-settings','設定だけ保存','small')+'</div></section><section class="panel data-card"><div class="data-icon">'+icon('upload')+'</div><h3>データを読み込む</h3><p>保存したバックアップや設定を復元します。現在の内容と入れ替わるので、必要なら先にバックアップしてください。</p>'+button('import','JSONを読み込む','','','upload')+'</section><section class="panel data-card"><div class="data-icon">'+icon('file')+'</div><h3>1枚HTMLで持ち出す</h3><p>今の設定・得点を含むHTMLを保存できます。ファイルをブラウザで開けば、インターネットなしでも使用できます。</p>'+button('html','HTMLファイルを保存','','','download')+'</section><section class="panel data-card"><div class="data-icon">'+icon('printer')+'</div><h3>記録用に出力する</h3><p>種目別の得点と合計を印刷、またはCSVで出力します。CSVはExcelやスプレッドシートで開けます。</p><div class="action-row">'+button('print','集計表を印刷','','','printer')+button('csv','CSVを保存','','','download')+'</div></section></div><section class="panel"><div class="panel-body"><details class="help-details"><summary>使い方と保存について<span>'+icon('down')+'</span></summary><p>①「設定」で組編成と配点を決める → ②「得点入力」で結果を入力する → ③「集計表」で合計と未入力を確認する、の順に使います。<br>入力はこの端末・このブラウザに自動保存されます。観覧専用画面はWeb版の同じブラウザ内で保存済み得点を表示します。別端末との自動共有はありません。複数の端末で入力する場合は、集計担当の1台へ結果をまとめてください。<br>ブラウザのデータを消すと自動保存内容も消えます。JSONバックアップを残してください。HTMLファイルを移動・改名すると保存の扱いが変わる場合があるため、バックアップの読み込みで引き継げます。<br>徒競走は各着順の列に組を入力し、Tabキーで次の着順・次のレースへ移動できます。入力したセルから暫定得点に反映します。同着・棄権は各行の「詳細」で設定してください。順位方式は、全組の順位がそろってから集計します。点数・勝敗方式は入力した組から加算します。<br>配点は0以上、小数第2位まで入力できます。同点の組には同じ総合順位を表示します。順位は比較できる結果が入力された後に表示します。</p></details></div></section><section class="panel"><div class="panel-head"><div><h3>最近の操作</h3><p>「取り消し」はこの画面を開いてからの操作に使えます。</p></div></div><div class="panel-body">'+(state.audit.length?state.audit.slice(0,12).map(a=>'<div class="audit-row"><time>'+esc(new Date(a.time).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))+'</time><span>'+esc(a.label)+'</span></div>').join(''):'<p class="muted" style="font-size:12px">操作履歴はまだありません。</p>')+'</div></section><section class="panel"><div class="panel-head"><div><h3>翌年度の準備</h3><p>組編成・種目・配点を残して、入力結果だけ消します。</p></div>'+button('reset-scores','得点をすべて消す','danger small','','trash')+'</div></section></div>';}
 function ensurePoints(e,n){while(e.points.length<n)e.points.push(Math.max(0,(e.points.at(-1)||0)-1));}
@@ -377,16 +411,90 @@ function inputHandler(el,live=false){
 function download(text,name,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function datedName(suffix){return'sportsday-'+(state.settings.date||new Date().toLocaleDateString('sv-SE'))+suffix;}
 function exportJSON(settingsOnly=false){const d=clone(state);if(settingsOnly){clearResults(d);for(const e of d.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';d.audit=[];}download(JSON.stringify({app:'sports-day-scoreboard',kind:settingsOnly?'settings':'backup',schemaVersion:VERSION,exportedAt:new Date().toISOString(),data:d},null,2),datedName(settingsOnly?'-settings.json':'-backup.json'),'application/json;charset=utf-8');notify(settingsOnly?'設定ファイルを保存しました。':'バックアップを保存しました。');}
-function exportHTML(){const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
+function exportHTML(){const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#announce-dialog').removeAttribute('open');root.querySelector('#announce-dialog').innerHTML='';root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
 function csvCell(v){let str=String(v??'');if(/^[=+@\-\t\r\n]/.test(str))str="'"+str;return'"'+str.replaceAll('"','""')+'"';}
 function exportCSV(){const s=summary(),rows=[['種目','対象学年','入力状況',...state.teams.map(t=>t.name)],...state.events.map(e=>{const r=s.reports.get(e.id);return[e.name,e.grade,!included(e)?'得点対象外':r.error?'要確認':r.complete?'入力済み':r.entered?'入力途中':'未入力',...state.teams.map(t=>!included(e)?'対象外':!r.hasCounted?'':s.reports.get(e.id).totals[t.id]===0?0:round(r.totals[t.id]))];}),['合計得点','',s.scored&&s.complete===s.scored?'入力済み':'暫定',...state.teams.map(t=>s.totals[t.id])],['総合順位','','',...state.teams.map(t=>s.hasScores?s.ranks[t.id]:'')]];download('\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),datedName('-scores.csv'),'text/csv;charset=utf-8');notify('CSVを保存しました。');}
+const ANNOUNCE_LABELS={live:'リアルタイム表示',standby:'発表前の待機',interim:'途中経過発表',reveal:'順位を順番に発表',final:'最終結果発表',winner:'優勝発表'};
+const finalModes=new Set(['reveal','final','winner']);
+function finalReady(s){return s.scored>0&&s.scored===s.complete&&s.hasScores;}
+function rankGroups(s){return [...new Set(s.sorted.map(t=>s.ranks[t.id]))].sort((a,b)=>b-a);}
+function parseAnnouncement(raw){
+ if(raw===null)return null;
+ try{const c=JSON.parse(raw);if(!c||!Object.hasOwn(ANNOUNCE_LABELS,c.mode)||typeof c.stateId!=='string'||typeof c.revision!=='string'||!Number.isFinite(c.issuedAt)||!Number.isInteger(c.step)||c.step<0||c.step>MAX_TEAMS)throw Error('invalid');return c;}catch{return {invalid:true};}
+}
+function currentAnnouncement(){
+ if(!webMode)return localAnnouncement;
+ try{return parseAnnouncement(localStorage.getItem(ANNOUNCE_STORAGE));}catch{return {invalid:true};}
+}
+function effectiveAnnouncement(s,c=currentAnnouncement()){
+ const standby=reason=>({mode:'standby',step:0,reason});
+ if(!c)return {mode:'live',step:0,reason:''};
+ if(c.invalid||c.stateId!==state.id)return standby('発表設定を確認してください');
+ if(c.mode==='standby')return standby('');
+ if(c.mode==='live')return {mode:'live',step:0,reason:''};
+ if(c.revision!==state.revision)return standby('得点・設定が更新されたため再発表をお待ちください');
+ if(finalModes.has(c.mode)&&!finalReady(s))return standby('得点の入力状況をご確認ください');
+ if(c.mode==='interim'&&!s.hasScores)return standby('集計できる得点がまだありません');
+ if(c.mode==='reveal'&&(c.step<1||c.step>rankGroups(s).length))return standby('発表順序を確認してください');
+ return {mode:c.mode,step:c.step,issuedAt:c.issuedAt,reason:''};
+}
+function announcementAvailability(mode,s){
+ if(!Object.hasOwn(ANNOUNCE_LABELS,mode))return '不明な発表モードです。';
+ if(displayOnly)return '観覧画面からは発表を操作できません。';
+ if(mode==='standby')return '';
+ if(externalConflict)return '別の画面の更新を読み込んでください。';
+ if(webMode){
+  try{const raw=localStorage.getItem(STORAGE),saved=raw?validateState(JSON.parse(raw)):null;if(!saved||saved.id!==state.id||saved.revision!==state.revision||saveError)return '自動保存済みの得点を確認してから発表してください。';}catch{return '自動保存データを確認できません。';}
+ }
+ if(mode==='interim'&&!s.hasScores)return '集計できる得点がまだありません。';
+ if(finalModes.has(mode)&&!finalReady(s))return '全得点種目の入力を完了し、要確認を解消してください。';
+ return '';
+}
+function writeAnnouncement(mode,step=0){
+ const s=summary(),reason=announcementAvailability(mode,s);if(reason)return {ok:false,reason};
+ if(mode==='reveal'&&(!Number.isInteger(step)||step<1||step>rankGroups(s).length))return {ok:false,reason:'発表順序が不正です。'};
+ const c={mode,stateId:state.id,revision:state.revision,step:mode==='reveal'?step:0,issuedAt:Date.now()};
+ try{if(webMode)localStorage.setItem(ANNOUNCE_STORAGE,JSON.stringify(c));else localAnnouncement=c;}catch{return {ok:false,reason:'観覧画面の発表設定を保存できません。'};}
+ return {ok:true,command:c};
+}
+function announcementCard(mode,preview,description,s,effective){
+ const reason=announcementAvailability(mode,s);
+ return '<button type="button" class="action-card" data-action="announce-set" data-mode="'+mode+'" aria-pressed="'+(effective.mode===mode)+'" '+(reason?'disabled aria-disabled="true"':'')+'><span class="action-preview" aria-hidden="true">'+preview+'</span><strong>'+ANNOUNCE_LABELS[mode]+'</strong><small>'+esc(reason||description)+'</small></button>';
+}
+function renderAnnouncementDialog(){
+ const dialog=$('#announce-dialog'),s=summary(),effective=effectiveAnnouncement(s),ranks=rankGroups(s);
+ const options=[['standby','<i class="mini-board">待機</i>','得点を隠して発表まで待機'],['interim','<i class="mini-tick">途中経過</i>','現在の集計を途中経過として発表'],['reveal','<i>3位</i><i>2位</i><i class="mini-tick">1位</i>','下位から同順位の組ごとに発表'],['winner','<i class="mini-board">優勝</i>','1位の全組を大きく発表'],['final','<i class="mini-tick">全順位</i>','全組の最終得点と順位を表示'],['live','<i>LIVE</i><i class="mini-bar"></i>','保存に合わせて得点を更新']];
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">ANNOUNCER</div><h2 id="announce-title">発表を操作する</h2></div>'+button('announce-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="announce-status" role="status"><strong>現在：'+ANNOUNCE_LABELS[effective.mode]+'</strong><p>'+esc(effective.reason||s.complete+' / '+s.scored+'得点種目入力済み')+'</p><p>'+(webMode?'観覧用の別画面を開いている場合、同じブラウザ内で発表が切り替わります。':'この端末の観覧画面だけを切り替えます。')+'</p></div><div class="announce-options">'+options.map(([m,p,desc])=>announcementCard(m,p,desc,s,effective)).join('')+'</div>'+(effective.mode==='reveal'?'<div class="announce-reveal"><strong>発表済み '+effective.step+' / '+ranks.length+' 順位グループ</strong>'+button('announce-prev','ひとつ戻す','',effective.step<=1?'disabled':'')+button('announce-next','次の順位を発表','primary',effective.step>=ranks.length?'disabled':'')+'</div>':'')+'<p class="muted" style="margin-top:14px;font-size:13px">発表後に得点・設定を変更すると、リアルタイム表示以外の発表は待機へ戻ります。順位・優勝・最終結果は必ず確認してから発表してください。</p></div><div class="dialog-foot">'+(webMode?'<a class="btn" href="#scoreboard-display" target="_blank" rel="noopener">観覧用を別画面で開く ↗</a>':'')+button('announce-show','この画面で観覧する','primary','','screen')+'</div>';
+}
+function publishAnnouncement(mode,step=0,confirmFinal=true){
+ const s=summary(),reason=announcementAvailability(mode,s);if(reason){notify(reason,true);return;}
+ if(finalModes.has(mode)&&confirmFinal&&!confirm(ANNOUNCE_LABELS[mode]+'を開始しますか？ 全得点種目の入力が完了しています。得点と順位を確認してから発表してください。'))return;
+ const result=writeAnnouncement(mode,step);if(!result.ok){notify(result.reason,true);return;}
+ if(presenting)renderPresentation();
+ if($('#announce-dialog').open){renderAnnouncementDialog();const focus=mode==='reveal'&&step<rankGroups(s).length?'announce-next':'announce-close';$('#announce-dialog [data-action="'+focus+'"]')?.focus();}
+ notify(ANNOUNCE_LABELS[mode]+'に切り替えました。');
+}
 function renderPresentation(){
  const host=$('#presentation');
  if(!state){host.innerHTML='<div class="viewer-message"><h1>保存済み得点を待っています</h1><p>入力担当の画面で自動保存できているか確認してください。この画面からは入力できません。</p></div>';return;}
- const s=summary(),complete=s.scored>0&&s.complete===s.scored,columns=Math.min(4,Math.max(1,state.teams.length));
- const status=!s.scored?'得点対象の種目なし':complete?'全得点種目 入力完了':'暫定得点';
- const controls=button('fullscreen','全画面を切り替える','','','expand')+(displayOnly?'':button('exit-presentation','入力へ戻る','','','close'));
- host.innerHTML='<div class="present-head"><div class="present-title"><div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p><div class="present-state '+(complete?'done':'')+'">'+status+'</div></div><div class="action-row">'+controls+'</div></div><div class="present-grid" style="--columns:'+columns+'">'+state.teams.map(t=>'<article class="present-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'集計待ち')+'</div></article>').join('')+'</div><div class="present-footer"><span>'+esc(dateText())+' ／ '+s.complete+' / '+s.scored+'種目入力済み</span><span>'+(displayOnly?'観覧専用・保存済みのみ ／ 更新 '+esc(new Date(state.updatedAt).toLocaleTimeString('ja-JP')):saveError?'自動保存できていません（画面上の得点）':'入力担当画面の得点')+'</span></div>';
+ const s=summary(),effective=effectiveAnnouncement(s),mode=effective.mode,complete=finalReady(s);
+ const controls=button('fullscreen','全画面を切り替える','','','expand')+(displayOnly?'':button('announce-open','発表を操作する','','','trophy')+button('exit-presentation','入力へ戻る','','','close'));
+ const status=mode==='live'?(!s.scored?'得点対象の種目なし':complete?'全得点種目 入力完了':'暫定得点'):ANNOUNCE_LABELS[mode];
+ let body='';
+ if(mode==='standby'){
+  body='<div class="present-stage"><div class="stage-emblem">'+icon('flag')+'</div><h2>発表まで<br>お待ちください</h2><p>'+esc(effective.reason||'まもなく得点を発表します')+'</p></div>';
+ }else if(mode==='winner'){
+  const winners=s.sorted.filter(t=>s.ranks[t.id]===1);
+  body='<div class="present-stage"><div class="stage-emblem">'+icon('trophy')+'</div><h2>'+(winners.length>1?'同順位 優勝！':'優勝おめでとう！')+'</h2><div class="winner-grid" style="--winner-cols:'+Math.min(winners.length,3)+'">'+winners.map(t=>'<article class="winner-card" style="--team:'+t.color+'"><div class="winner-name">'+esc(t.name)+'</div><div class="winner-score">'+fmt(s.totals[t.id])+'<small>点</small></div></article>').join('')+'</div></div>';
+ }else{
+  const groups=rankGroups(s),visibleRanks=new Set(groups.slice(0,effective.step));
+  const teams=mode==='reveal'?s.sorted.filter(t=>visibleRanks.has(s.ranks[t.id])):mode==='final'?s.sorted:state.teams;
+  const columns=Math.min(4,Math.max(1,teams.length));
+  if(mode==='reveal')body='<p class="reveal-caption">'+(effective.step===groups.length?'全順位 発表済み':'順位発表 '+effective.step+' / '+groups.length+' ／ 次の発表をお待ちください')+'</p>';
+  body+='<div class="present-grid" style="--columns:'+columns+'">'+teams.map(t=>'<article class="present-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'集計待ち')+'</div></article>').join('')+'</div>';
+ }
+ const footer=mode==='standby'?'発表準備中':s.complete+' / '+s.scored+'種目入力済み';
+ host.innerHTML='<div class="present-head"><div class="present-title"><div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p><div class="present-state '+(finalModes.has(mode)||mode==='live'&&complete?'done':'')+'">'+status+'</div></div><div class="action-row">'+controls+'</div></div>'+body+'<div class="present-footer"><span>'+esc(dateText())+' ／ '+footer+'</span><span>'+(displayOnly?'観覧専用 ／ 保存済みデータ':saveError?'自動保存できていません（画面上の得点）':'入力担当画面')+(effective.issuedAt?' ／ 発表 '+esc(new Date(effective.issuedAt).toLocaleTimeString('ja-JP')):'')+'</span></div>';
 }
 function refreshViewer(){
  try{const raw=localStorage.getItem(STORAGE);state=raw?validateState(JSON.parse(raw)):null;}catch{state=null;}
@@ -394,6 +502,11 @@ function refreshViewer(){
 }
 document.addEventListener('click',async event=>{
  const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if(displayOnly&&a!=='fullscreen')return;const e=getEvent(b.dataset.id);
+ if(a==='announce-open'){renderAnnouncementDialog();const dialog=$('#announce-dialog');if(!dialog.open)dialog.showModal();return;}
+ if(a==='announce-close'){$('#announce-dialog').close();if(presenting)$('#presentation [data-action="announce-open"]')?.focus();return;}
+ if(a==='announce-show'){$('#announce-dialog').close();presenting=true;document.body.classList.add('presentation');renderPresentation();$('#presentation [data-action="announce-open"]')?.focus();return;}
+ if(a==='announce-set'){publishAnnouncement(b.dataset.mode,b.dataset.mode==='reveal'?1:0);return;}
+ if(a==='announce-next'||a==='announce-prev'){const s=summary(),c=effectiveAnnouncement(s);if(c.mode==='reveal')publishAnnouncement('reveal',c.step+(a==='announce-next'?1:-1),false);return;}
  if(a==='help'){openHelp();return;}
  if(a==='help-close'||a==='help-finish'){closeHelp();return;}
  if(a==='help-next'){moveHelp(helpStep+1);return;}
@@ -452,12 +565,12 @@ document.addEventListener('submit',event=>{
 $('#import-file').addEventListener('change',async event=>{
  const file=event.target.files[0];if(!file)return;try{if(file.size>50*1024*1024)throw new Error('読み込めるファイルは50MBまでです。');const payload=JSON.parse(await file.text());if(!payload||payload.app!=='sports-day-scoreboard'||payload.schemaVersion!==VERSION||!['backup','settings'].includes(payload.kind))throw new Error('このアプリで保存したJSONファイルを選択してください。');const incoming=validateState(payload.data);if(payload.kind==='settings'){clearResults(incoming);for(const e of incoming.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';}if(!confirm((payload.kind==='settings'?'設定を読み込み、得点を未入力に戻します。':'バックアップを読み込みます。')+'現在の設定と得点が入れ替わります。よろしいですか？'))return;const ok=perform('ファイルから'+(payload.kind==='settings'?'設定':'バックアップ')+'を読み込み',()=>{state=incoming;});if(ok){view='entry';selectedEvent=state.events[0]?.id||'';render();notify('データを読み込みました。');}}catch(err){notify('読み込みに失敗しました：'+err.message,true);}
 });
-window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===null)refreshViewer();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();}}catch{}}});
+window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===ANNOUNCE_STORAGE||event.key===null)refreshViewer();return;}if(event.key===ANNOUNCE_STORAGE){if(presenting)renderPresentation();if($('#announce-dialog').open)renderAnnouncementDialog();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();}}catch{}}});
 window.addEventListener('afterprint',()=>{if(printPrevious!==null){view=printPrevious;printPrevious=null;render();}});
 $('#help-dialog').addEventListener('close',()=>{markHelpSeen();$('#help-trigger')?.focus?.();});
 document.addEventListener('keydown',event=>{
  if(displayOnly)return;
- if(event.key==='Escape'&&presenting){presenting=false;document.body.classList.remove('presentation');}
+ if(event.key==='Escape'&&presenting&&!$('#announce-dialog').open&&!$('#help-dialog').open){presenting=false;document.body.classList.remove('presentation');}
  const el=event.target;if(el?.dataset?.field!=='race-cell'||el.disabled||event.ctrlKey||event.metaKey||event.altKey)return;
  if(event.key==='Tab'){
   const h=getEvent(el.dataset.id)?.heats.find(h=>h.id===el.dataset.heat);if(h){const c=finishCell(h,Number(el.dataset.place)),value=c.entries.length>1?'__tie__':c.entries[0]?.teamId||'';if(el.value!==value)inputHandler(el,false);}
