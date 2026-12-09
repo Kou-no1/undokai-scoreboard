@@ -55,6 +55,26 @@ async function main(){
   }
   await fs.writeFile(path.join(outDir,'viewport-metrics.json'),JSON.stringify(report,null,2));
   for(const row of report){assert(row.pageWidth<=row.viewport+2,'horizontal page overflow at '+row.width);assert(row.primary.every(r=>r.width>=48&&r.height>=48),'undersized CTA at '+row.width);}
+  await page.locator('#ops-strip [data-action="ops-ready"]').click();
+  await page.locator('#ops-dialog [data-ops-check="rules"]').check();
+  await waitText(page,'#ops-manual-count','1 / 5');
+  await page.screenshot({path:path.join(outDir,'readiness-check.png'),fullPage:true});
+  await page.locator('#ops-dialog .dialog-foot [data-action="ops-close"]').click();
+  await page.locator('#ops-strip [data-action="ops-review"]').click();
+  await waitText(page,'#ops-dialog','全得点種目の入力が完了');
+  await page.locator('#ops-dialog [data-action="ops-filter"][data-value="all"]').click();
+  assert.equal(await page.locator('#ops-dialog .ops-event').count(),fixture.events.length);
+  await page.screenshot({path:path.join(outDir,'input-review.png'),fullPage:true});
+  await page.locator('#ops-dialog .dialog-foot [data-action="ops-close"]').click();
+  await page.locator('.nav [data-view="data"]').click();
+  await action(page,'backup-check-open').click();
+  const backupPayload=JSON.stringify({app:'sports-day-scoreboard',kind:'backup',schemaVersion:1,data:fixture});
+  await page.locator('#backup-check-file').setInputFiles({name:'qa-backup.json',mimeType:'application/json',buffer:Buffer.from(backupPayload)});
+  await waitText(page,'#backup-check-dialog','形式確認済み');
+  await waitText(page,'#backup-check-dialog','現在のデータとの関係');
+  await page.screenshot({path:path.join(outDir,'backup-check.png'),fullPage:true});
+  assert.deepEqual(await page.evaluate(({KEY,ANN})=>[localStorage.getItem(KEY),localStorage.getItem(ANN)],{KEY,ANN}),original);
+  await page.locator('#backup-check-dialog [data-action="backup-check-close"]').click();
   await page.locator('.nav [data-view="results"]').click();
   await action(page,'award-open').click();await page.locator('#award-dialog[open] #award-canvas').waitFor();
   const cert=await Promise.all([page.waitForEvent('download'),action(page,'award-png').click()]);
