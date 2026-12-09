@@ -180,6 +180,54 @@ body.rehearsal .practice-banner{display:block;border:2px solid #a44f0a;border-le
 .guide-workflow .screen-example{background:#102a40;color:white;border-color:#102a40}
 .guide-workflow .screen-example small{color:#d7e7f2}
 @media(max-width:700px){.guide-step-nav{gap:0}.guide-dot{width:23px;height:26px}.guide-footer-top .guide-skip{min-height:35px}.guide-workflow>div{padding:9px 6px;flex-basis:80px}.guide-workflow>div strong{font-size:12px}}
+
+/* Event-day readiness and score review */
+.ops-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.ops-strip:empty{display:none}
+.ops-shortcut{min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:#203b33;background:white;border:1px solid #8aa395;border-radius:12px;padding:12px;min-height:72px;width:100%;cursor:pointer}
+.ops-shortcut:hover{background:#edf5ee}
+.ops-shortcut .ops-icon{background:#e6efe8;border-radius:9px;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;color:#1d5947}
+.ops-shortcut .ops-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.ops-shortcut strong{display:block;font-size:16px;line-height:1.35}
+.ops-shortcut small{display:block;font-size:12px;color:#405b4e;line-height:1.5;margin-top:4px}
+.ops-shortcut .ops-chevron{font-size:21px;font-weight:700;color:#1d5947}
+.ops-shortcut.attention{border-color:#a44f0a}
+.ops-shortcut.attention .ops-icon{background:#fff0dc;color:#834308}
+#ops-dialog{width:min(820px,calc(100vw - 24px));max-height:92vh}
+#ops-dialog[open]{display:flex;flex-direction:column}
+#ops-dialog .dialog-head,#ops-dialog .dialog-foot{flex-shrink:0;flex-wrap:wrap;gap:10px}
+#ops-dialog .dialog-body{min-height:0;max-height:none;overflow:auto;padding:18px}
+.ops-intro{font-size:14px;line-height:1.7;color:#405b4e;margin-bottom:14px}
+.ops-group{margin:16px 0;border:1px solid #adbeae;border-radius:12px;padding:13px;background:#fff}
+.ops-group h3{font-size:17px;margin-bottom:8px}
+.ops-group .ops-desc{font-size:13px;line-height:1.6;color:#405b4e;margin-bottom:8px}
+.ops-check-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #dde7de;min-width:0}
+.ops-check-row:first-of-type{border-top:0}
+.ops-status{font-size:12px;flex-shrink:0;border:1px solid #9ab6a3;border-radius:6px;background:#e8f3ea;color:#22543a;padding:4px 7px;font-weight:700;min-width:56px;text-align:center}
+.ops-status.warn{border-color:#d8b270;background:#fff1d6;color:#794006}
+.ops-status.error{border-color:#d2a0a0;background:#fff0f0;color:#8b2626}
+.ops-check-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.ops-check-copy strong{display:block;font-size:15px}
+.ops-check-copy small{display:block;font-size:13px;color:#405b4e;line-height:1.6;margin-top:4px}
+.ops-check-row .btn{flex-shrink:0}
+.ops-manual{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;border-top:1px solid #dde7de;padding:8px 0;color:#203b33}
+.ops-manual input{width:24px;height:24px;min-height:24px;accent-color:#1d5947;flex-shrink:0}
+.ops-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ops-count{background:#f4f7f3;border:1px solid #aabbad;border-radius:10px;padding:10px 6px;text-align:center;min-width:0}
+.ops-count strong{font-size:25px;display:block;line-height:1.3;color:#203b33}.ops-count span{font-size:12px}
+.ops-event-list{display:grid;gap:10px}
+.ops-event{border:1px solid #adbeae;border-radius:11px;padding:12px;background:#fff;overflow-wrap:anywhere}
+.ops-event.error{border:2px solid #b35252}
+.ops-event .ops-event-head{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.ops-event .ops-event-head strong{flex:1 1 140px;font-size:16px}
+.ops-event p{font-size:13px;line-height:1.7;color:#405b4e;margin:7px 0}
+.ops-event .ops-error-text{color:#8b2626}
+.ops-heat{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e0e7df;padding:8px 0;font-size:13px;flex-wrap:wrap}
+.ops-heat .ops-heat-copy{flex:1 1 130px;min-width:0}
+.ops-event .action-row{margin-top:8px}
+.ops-empty{background:#edf6ee;border:1px solid #a9c4ad;border-radius:10px;padding:14px;color:#28513a;font-size:14px}
+@media(max-width:700px){.ops-strip{gap:8px}.ops-shortcut{padding:9px;gap:6px;align-items:flex-start;min-height:94px}.ops-shortcut .ops-icon{width:30px;height:30px}.ops-shortcut .ops-icon svg{width:19px;height:19px}.ops-shortcut strong{font-size:13px}.ops-shortcut small{font-size:11px}.ops-shortcut .ops-chevron{display:none}#ops-dialog .dialog-body{padding:12px}.ops-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-check-row{flex-wrap:wrap}.ops-check-row .btn{margin-left:65px}}
+@media print{#ops-dialog,.ops-strip{display:none!important}}
 </style>
 </head>
 <body>
@@ -200,6 +248,7 @@ body.rehearsal .practice-banner{display:block;border:2px solid #a44f0a;border-le
   <div id="global-notice"></div>
   <section id="practice-banner" class="practice-banner" aria-label="リハーサルモード"></section>
   <section id="quick-actions" aria-label="運動会の主要操作"></section>
+  <section id="ops-strip" class="ops-strip no-print" aria-label="準備と入力の確認"></section>
   <div class="summary-wrap" id="summary"></div>
   <div class="print-only" id="print-heading"></div>
   <div id="view"></div>
@@ -212,6 +261,7 @@ body.rehearsal .practice-banner{display:block;border:2px solid #a44f0a;border-le
 <dialog id="help-dialog" class="guide-dialog" aria-labelledby="help-title" aria-describedby="help-description"></dialog>
 <dialog id="announce-dialog" class="announce-dialog" aria-labelledby="announce-title"></dialog>
 <dialog id="award-dialog" aria-labelledby="award-title"></dialog>
+<dialog id="ops-dialog" aria-labelledby="ops-title"></dialog>
 <div id="award-print-host" aria-hidden="true"></div>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -232,6 +282,7 @@ const FILE_ACTIONS=new Set(['backup','export-settings','html','csv','import','pr
 function fileActionAllowed(action){return !rehearsal||!FILE_ACTIONS.has(action);}
 function practiceBadge(){return rehearsal?'<div class="practice-badge">リハーサル中 ／ 架空の得点</div>':'';}
 let localAnnouncement=null;
+let opsMode='review',opsScope='',opsManual=new Set(),opsShowAll=false;
 let awardDraft=null,awardExportBusy=false;
 const SIMPLE_EFFECTS=Object.freeze({countdown:0,confetti:false,sound:false});
 const FESTIVE_EFFECTS=Object.freeze({countdown:5,confetti:true,sound:false});
@@ -427,6 +478,90 @@ function renderActions(s){
  if(!rehearsal)cards+='<a class="action-card" href="#scoreboard-rehearsal" target="_blank" rel="noopener"><span class="action-preview" aria-hidden="true"><i class="mini-board">練習</i><i class="mini-tick">本番と別</i></span><strong>リハーサルを始める<span aria-hidden="true">↗</span></strong><small>架空の得点で入力・発表を練習</small></a>';
  const html='<div class="action-grid">'+cards+'</div>';if(host.innerHTML!==html)host.innerHTML=html;
 }
+const OPS_MANUAL=[
+ ['rules','組編成・種目・配点を担当者と照合した'],
+ ['backup','本番の設定・結果のバックアップを別の場所に保管した'],
+ ['display','観覧用画面を学校の機材で表示確認した'],
+ ['rehearsal','入力・訂正・発表を練習した'],
+ ['handoff','集計・放送・確認担当と発表手順を共有した']
+];
+// Manual readiness checks are memory-only, scoped to the configuration.
+function opsConfigFingerprint(){
+ return JSON.stringify([state.id,state.settings,state.teams,state.events.map(e=>[e.id,e.name,e.grade,e.type,e.scored,e.points,e.tie,e.winPoints,e.heats.map(h=>[h.id,h.name,h.runners.length])])]);
+}
+function syncOpsScope(){const key=opsConfigFingerprint();if(key!==opsScope){opsScope=key;opsManual.clear();}}
+function opsInspection(s=summary()){
+ const counts={error:0,empty:0,partial:0,complete:0,excluded:0},items=[];
+ state.events.forEach((e,index)=>{
+  const r=s.reports.get(e.id),eligible=included(e),status=!eligible?'excluded':r.error?'error':r.complete?'complete':r.entered?'partial':'empty';counts[status]++;
+  const heatIssues=e.type==='race'?e.heats.map((h,i)=>{
+   const hs=heatScore(e,h);return{id:h.id,name:h.name||'第'+(i+1)+'レース',index:i,entered:hs.entered,required:h.runners.length,error:hs.error,complete:hs.complete};
+  }).filter(h=>!h.complete||h.error):[];
+  const missing=e.type==='race'?[]:state.teams.filter(t=>e.results[t.id]===null||e.results[t.id]===undefined).map(t=>t.name);
+  const details=e.type==='race'?(e.heats.length?r.unitsDone+' / '+e.heats.length+'レース入力済み':'レースが登録されていません'):r.entered+' / '+r.required+'組入力済み';
+  items.push({id:e.id,index,name:e.name,grade:e.grade,type:e.type,status,eligible,error:r.error||'',entered:r.entered,required:r.required,details,heatIssues,missing});
+ });
+ const order={error:0,empty:1,partial:2,complete:3,excluded:4};
+ items.sort((a,b)=>order[a.status]-order[b.status]||a.index-b.index);
+ return{counts,items,remaining:counts.error+counts.empty+counts.partial,scored:s.scored,complete:s.complete};
+}
+function opsStorageStatus(){
+ if(externalConflict)return {status:'error',detail:'別画面の更新があります。最新データを読み込んで確認してください。'};
+ if(saveError||!storageAvailable)return {status:'error',detail:'自動保存に問題があります。操作を続ける前に保存状態を確認してください。'};
+ try{
+  const raw=localStorage.getItem(STORAGE),saved=raw?validateModeState(JSON.parse(raw)):null;
+  if(saved&&saved.id===state.id&&saved.revision===state.revision)return {status:'ok',detail:'この画面のデータと端末内の保存済みデータが一致しています。'};
+ }catch{return {status:'error',detail:'端末内の保存データを確認できません。'};}
+ return {status:'warn',detail:'現在のデータが保存済みであることを確認できません。'};
+}
+function opsReadiness(s=summary()){
+ const duplicate=state.teams.length!==new Set(state.teams.map(t=>t.name.trim())).size;
+ const noRace=state.events.filter(e=>included(e)&&e.type==='race'&&!e.heats.length);
+ const short=state.events.filter(e=>included(e)&&(e.type==='rank'&&e.points.length<state.teams.length||e.type==='race'&&e.heats.some(h=>h.runners.length>e.points.length)));
+ return [
+ {label:'開催情報',status:state.settings.date&&state.settings.school?'ok':'warn',detail:state.settings.date&&state.settings.school?'学校名・開催日が設定されています。':'学校名・開催日が未設定です。必要に応じて設定してください。',action:'settings'},
+ {label:'組の編成',status:duplicate?'warn':'ok',detail:duplicate?'同じ名前の組があります。表示や集計の読み間違いを防ぐため確認してください。':state.teams.length+'組が登録されています。',action:'settings'},
+ {label:'得点対象の種目',status:!s.scored||noRace.length?'error':'ok',detail:!s.scored?'得点対象の種目がありません。':noRace.length?'レース未登録の種目：'+noRace.map(e=>e.name).join('、'):s.scored+'種目が集計対象です。',action:'settings'},
+ {label:'配点の確認',status:short.length?'warn':'ok',detail:short.length?'人数に対して配点が少ない種目：'+short.map(e=>e.name).join('、')+'。設定と同着ルールを確認してください。':'登録人数分の配点があります。配点の正しさは担当者が照合してください。',action:'settings'},
+ {label:'端末内の保存状態',...opsStorageStatus(),action:rehearsal?'review':'data'}
+ ];
+}
+function opsStatusName(status){return({error:'要確認',empty:'未入力',partial:'入力途中',complete:'入力済み',excluded:'得点対象外',ok:'確認済み',warn:'確認推奨'})[status]||'要確認';}
+function opsBadge(status){return '<span class="ops-status '+(status==='error'?'error':['warn','empty','partial','excluded'].includes(status)?'warn':'')+'">'+opsStatusName(status)+'</span>';}
+function opsShortcut(action,title,detail,iconName,attention=false){
+ return '<button class="ops-shortcut '+(attention?'attention':'')+'" data-action="'+action+'" type="button"><span class="ops-icon">'+icon(iconName)+'</span><span class="ops-copy"><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="ops-chevron" aria-hidden="true">›</span></button>';
+}
+function renderOpsStrip(s){
+ if(displayOnly)return;
+ const host=$('#ops-strip');if(!host)return;
+ if(view!=='entry'&&view!=='results'&&view!=='settings'){host.innerHTML='';return;}
+ syncOpsScope();const review=opsInspection(s),ready=opsReadiness(s),warnings=ready.filter(x=>x.status!=='ok').length;
+ const html=opsShortcut('ops-ready','本番前の準備を確認',opsManual.size+' / '+OPS_MANUAL.length+'項目を確認'+(warnings?' ／ 設定・保存 '+warnings+'件要確認':''),'settings',warnings>0)+
+ opsShortcut('ops-review','未入力・要確認を点検',review.scored?review.complete+' / '+review.scored+'種目入力済み ／ 残り '+review.remaining+'件':'得点対象の種目がありません','check',review.remaining>0||!review.scored);
+ if(host.innerHTML!==html)host.innerHTML=html;
+}
+function opsReviewMarkup(s){
+ const r=opsInspection(s),c=r.counts,visible=r.items.filter(e=>opsShowAll||['error','empty','partial'].includes(e.status));
+ return '<p class="ops-intro">得点対象の種目を点検します。0点・棄権を入力済みとして扱い、得点対象外は未入力件数に含めません。集計内容は変更しません。</p><div class="ops-counts">'+[['要確認',c.error],['未入力',c.empty],['入力途中',c.partial],['入力済み',c.complete]].map(([label,n])=>'<div class="ops-count"><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div><div class="action-row" style="margin-bottom:12px"><button type="button" class="score-choice" data-action="ops-filter" data-value="pending" aria-pressed="'+(!opsShowAll)+'">未入力・要確認だけ</button><button type="button" class="score-choice" data-action="ops-filter" data-value="all" aria-pressed="'+opsShowAll+'">全種目を見る</button><span class="muted">対象外 '+c.excluded+'件</span></div>'+
+ (!r.scored?'<div class="ops-empty">得点対象の種目がありません。設定を確認してください。</div>':r.remaining===0?'<div class="ops-empty">全得点種目の入力が完了しています。配点と順位を確認してから発表してください。</div>':'')+
+ '<div class="ops-event-list">'+visible.map(e=>'<article class="ops-event '+(e.status==='error'?'error':'')+'"><div class="ops-event-head"><strong>'+String(e.index+1).padStart(2,'0')+' '+esc(e.name)+(e.grade?' ／ '+esc(e.grade):'')+'</strong>'+opsBadge(e.status)+'</div><p>'+esc(e.details)+'</p>'+(e.error?'<p class="ops-error-text">'+esc(e.error)+'</p>':'')+(e.missing.length?'<p>未入力の組：'+esc(e.missing.join('、'))+'</p>':'')+e.heatIssues.map(h=>'<div class="ops-heat"><div class="ops-heat-copy"><strong>'+esc(h.name)+'</strong> ／ '+h.entered+' / '+h.required+'人'+(h.error?'<p class="ops-error-text">'+esc(h.error)+'</p>':'')+'</div>'+button('ops-jump-heat','このレースを確認','small','data-id="'+e.id+'" data-heat="'+h.id+'"')+'</div>').join('')+'<div class="action-row">'+button('ops-jump-event','種目の入力画面を開く','soft small','data-id="'+e.id+'"','edit')+'</div></article>').join('')+'</div>';
+}
+function opsReadyMarkup(s){
+ syncOpsScope();const checks=opsReadiness(s);
+ return '<p class="ops-intro">運動会の準備に使う点検表です。自動確認と担当者による確認は別です。チェックはこのタブ内だけで保持し、設定の変更や再読み込みでリセットします。発表の許可条件には影響しません。</p><section class="ops-group"><h3>設定・保存の自動点検</h3><p class="ops-desc">アプリの状態から確認できる項目。学校の実際の運営ルールとの一致は担当者が確認してください。</p>'+checks.map(c=>'<div class="ops-check-row">'+opsBadge(c.status)+'<div class="ops-check-copy"><strong>'+esc(c.label)+'</strong><small>'+esc(c.detail)+'</small></div>'+button('ops-nav',c.action==='settings'?'設定を開く':c.action==='data'?'保存画面を開く':'入力点検へ','small','data-target="'+c.action+'"')+'</div>').join('')+'</section><section class="ops-group"><h3>担当者による確認 <span id="ops-manual-count">'+opsManual.size+' / '+OPS_MANUAL.length+'</span></h3><p class="ops-desc">'+(rehearsal?'練習中の確認項目です。本番の完了を意味しません。':'実際に確認できた項目だけにチェックしてください。')+'</p>'+OPS_MANUAL.map(([key,label])=>'<label class="ops-manual"><input type="checkbox" data-ops-check="'+key+'" '+(opsManual.has(key)?'checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</section><div class="action-row">'+button('ops-manual-reset','確認チェックを外す','small')+(rehearsal?'':'<a class="btn soft" href="#scoreboard-rehearsal" target="_blank" rel="noopener">練習画面を開く ↗</a>')+'</div>';
+}
+function renderOpsDialog(){
+ const dialog=$('#ops-dialog'),s=summary();
+ if(!dialog)return;
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">EVENT DAY CHECK</div><h2 id="ops-title">'+(opsMode==='ready'?'本番前の準備チェック':'未入力・要確認の点検')+'</h2></div>'+button('ops-close','閉じる','small','','close')+'</div><div class="dialog-body">'+(rehearsal?practiceBadge():'')+'<div class="action-row" style="margin-bottom:15px"><button type="button" class="score-choice" data-action="ops-tab" data-value="ready" aria-pressed="'+(opsMode==='ready')+'">準備チェック</button><button type="button" class="score-choice" data-action="ops-tab" data-value="review" aria-pressed="'+(opsMode==='review')+'">入力点検</button></div>'+(opsMode==='ready'?opsReadyMarkup(s):opsReviewMarkup(s))+'</div><div class="dialog-foot">'+button('ops-close','閉じる','primary')+'</div>';
+}
+function openOpsDialog(mode){opsMode=mode;opsShowAll=false;renderOpsDialog();const dialog=$('#ops-dialog');if(!dialog.open)dialog.showModal();}
+function setOpsManual(key,checked){syncOpsScope();if(!OPS_MANUAL.some(x=>x[0]===key))return false;if(checked)opsManual.add(key);else opsManual.delete(key);return true;}
+function jumpOpsEvent(id,heatId=''){
+ const e=getEvent(id);if(!e)return;$('#ops-dialog').close();selectedEvent=id;view='entry';render();
+ if(heatId){const h=e.heats.find(h=>h.id===heatId);if(h){openHeat(e,h);return;}}
+ focusEntry(e);
+}
 function focusEntry(e){
  const panel=$('.entry-panel');if(!panel)return;
  const r=eventScore(e);let target=null;
@@ -443,6 +578,7 @@ function renderSummary(){
  const s=summary(),max=Math.max(...Object.values(s.totals),1);
  $('#summary').innerHTML='<div class="summary-heading"><strong>現在の合計得点 <span class="chip '+(s.scored&&s.complete===s.scored?'good':'')+'">'+(s.scored&&s.complete===s.scored?'全種目入力済み':'暫定')+'</span></strong><span>得点種目 '+s.complete+' / '+s.scored+' 入力済み</span></div><div class="score-cards">'+state.teams.map(t=>'<div class="score-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="score-bottom"><span class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'— 位')+'</span><span>'+state.events.filter(e=>included(e)&&s.reports.get(e.id).hasCounted).length+'種目集計</span></div><div class="progress-line"><span style="width:'+(s.totals[t.id]/max*100)+'%"></span></div></div>').join('')+'</div>';
  renderActions(s);
+ renderOpsStrip(s);
  if(presenting)renderPresentation();
 }
 function render(){
@@ -548,7 +684,7 @@ function inputHandler(el,live=false){
 function download(text,name,mime){if(rehearsal||displayOnly)return;const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function datedName(suffix){return'sportsday-'+(state.settings.date||new Date().toLocaleDateString('sv-SE'))+suffix;}
 function exportJSON(settingsOnly=false){if(rehearsal||displayOnly)return;const d=clone(state);if(settingsOnly){clearResults(d);for(const e of d.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';d.audit=[];}download(JSON.stringify({app:'sports-day-scoreboard',kind:settingsOnly?'settings':'backup',schemaVersion:VERSION,exportedAt:new Date().toISOString(),data:d},null,2),datedName(settingsOnly?'-settings.json':'-backup.json'),'application/json;charset=utf-8');notify(settingsOnly?'設定ファイルを保存しました。':'バックアップを保存しました。');}
-function exportHTML(){if(rehearsal||displayOnly)return;const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#announce-dialog').removeAttribute('open');root.querySelector('#announce-dialog').innerHTML='';root.querySelector('#award-dialog').removeAttribute('open');root.querySelector('#award-dialog').innerHTML='';root.querySelector('#award-print-host').innerHTML='';root.querySelector('body').classList.remove('award-print');root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
+function exportHTML(){if(rehearsal||displayOnly)return;const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#announce-dialog').removeAttribute('open');root.querySelector('#announce-dialog').innerHTML='';root.querySelector('#ops-dialog').removeAttribute('open');root.querySelector('#ops-dialog').innerHTML='';root.querySelector('#award-dialog').removeAttribute('open');root.querySelector('#award-dialog').innerHTML='';root.querySelector('#award-print-host').innerHTML='';root.querySelector('body').classList.remove('award-print');root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
 function csvCell(v){let str=String(v??'');if(/^[=+@\-\t\r\n]/.test(str))str="'"+str;return'"'+str.replaceAll('"','""')+'"';}
 function exportCSV(){if(rehearsal||displayOnly)return;const s=summary(),rows=[['種目','対象学年','入力状況',...state.teams.map(t=>t.name)],...state.events.map(e=>{const r=s.reports.get(e.id);return[e.name,e.grade,!included(e)?'得点対象外':r.error?'要確認':r.complete?'入力済み':r.entered?'入力途中':'未入力',...state.teams.map(t=>!included(e)?'対象外':!r.hasCounted?'':s.reports.get(e.id).totals[t.id]===0?0:round(r.totals[t.id]))];}),['合計得点','',s.scored&&s.complete===s.scored?'入力済み':'暫定',...state.teams.map(t=>s.totals[t.id])],['総合順位','','',...state.teams.map(t=>s.hasScores?s.ranks[t.id]:'')]];download('\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),datedName('-scores.csv'),'text/csv;charset=utf-8');notify('CSVを保存しました。');}
 // The output snapshot is read-only and never enters the saved score schema.
@@ -854,6 +990,13 @@ function refreshViewer(){
 document.addEventListener('click',async event=>{
  const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if(displayOnly&&!['fullscreen','presentation-audio'].includes(a))return;
  if(!fileActionAllowed(a)){notify('練習画面では本番用ファイルの入出力はできません。',true);return;}
+ if(a==='ops-ready'||a==='ops-review'){openOpsDialog(a==='ops-ready'?'ready':'review');return;}
+ if(a==='ops-close'){$('#ops-dialog').close();return;}
+ if(a==='ops-tab'){opsMode=b.dataset.value==='ready'?'ready':'review';renderOpsDialog();$('#ops-dialog [data-action="ops-tab"][data-value="'+opsMode+'"]')?.focus();return;}
+ if(a==='ops-filter'){opsShowAll=b.dataset.value==='all';renderOpsDialog();$('#ops-dialog [data-action="ops-filter"][data-value="'+(opsShowAll?'all':'pending')+'"]')?.focus();return;}
+ if(a==='ops-manual-reset'){opsManual.clear();renderOpsStrip(summary());renderOpsDialog();$('#ops-dialog [data-action="ops-manual-reset"]')?.focus();return;}
+ if(a==='ops-nav'){const target=b.dataset.target;if(target==='review'){opsMode='review';renderOpsDialog();return;}if(['settings','data'].includes(target)){$('#ops-dialog').close();view=target;render();}return;}
+ if(a==='ops-jump-event'||a==='ops-jump-heat'){jumpOpsEvent(b.dataset.id,b.dataset.heat||'');return;}
  if(a==='award-open'){openAwardDialog();return;}
  if(a==='award-close'){$('#award-dialog').close();return;}
  if(a==='award-kind'||a==='award-team'||a==='award-theme'){
@@ -933,6 +1076,7 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('input',event=>{const el=event.target;if(el.matches('input[data-field]:not([type=checkbox]):not([type=color]):not([type=date])'))inputHandler(el,true);});
 document.addEventListener('change',event=>{
+ if(event.target?.matches?.('[data-ops-check]')){if(!displayOnly&&setOpsManual(event.target.dataset.opsCheck,event.target.checked)){renderOpsStrip(summary());const n=$('#ops-manual-count');if(n)n.textContent=opsManual.size+' / '+OPS_MANUAL.length;}return;}
  const el=event.target;if(el.id==='event-type'){
   const form=$('#event-form'),name=form.elements.name.value,grade=form.elements.grade.value,note=form.elements.note.value,scored=form.elements.scored.checked;eventDraft={...makeEvent(name,el.value,grade),note,scored,_new:true};dialogRender();return;
  }
@@ -949,7 +1093,7 @@ $('#import-file').addEventListener('change',async event=>{
  if(rehearsal||displayOnly){event.target.value='';return;}
  const file=event.target.files[0];if(!file)return;try{if(file.size>50*1024*1024)throw new Error('読み込めるファイルは50MBまでです。');const payload=JSON.parse(await file.text());if(!payload||payload.app!=='sports-day-scoreboard'||payload.schemaVersion!==VERSION||!['backup','settings'].includes(payload.kind))throw new Error('このアプリで保存したJSONファイルを選択してください。');const incoming=validateModeState(payload.data);if(payload.kind==='settings'){clearResults(incoming);for(const e of incoming.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';}if(!confirm((payload.kind==='settings'?'設定を読み込み、得点を未入力に戻します。':'バックアップを読み込みます。')+'現在の設定と得点が入れ替わります。よろしいですか？'))return;const ok=perform('ファイルから'+(payload.kind==='settings'?'設定':'バックアップ')+'を読み込み',()=>{state=incoming;});if(ok){view='entry';selectedEvent=state.events[0]?.id||'';render();notify('データを読み込みました。');}}catch(err){notify('読み込みに失敗しました：'+err.message,true);}
 });
-window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===ANNOUNCE_STORAGE||event.key===null)refreshViewer();return;}if(event.key===ANNOUNCE_STORAGE){if(presenting)renderPresentation();if($('#announce-dialog').open)renderAnnouncementDialog();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();if($('#award-dialog').open)renderAwardDialog();}}catch{}}});
+window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===ANNOUNCE_STORAGE||event.key===null)refreshViewer();return;}if(event.key===ANNOUNCE_STORAGE){if(presenting)renderPresentation();if($('#announce-dialog').open)renderAnnouncementDialog();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();if($('#award-dialog').open)renderAwardDialog();renderOpsStrip(summary());if($('#ops-dialog').open)renderOpsDialog();}}catch{}}});
 window.addEventListener('hashchange',()=>{const next=routeConfig(location.hash,location.protocol);if(next.rehearsal!==rehearsal||next.displayOnly!==displayOnly){stopPresentationEffects();stopAnnounceDialogTimer();location.reload();}});
 window.addEventListener('afterprint',()=>{if(document.body.classList.contains('award-print')){clearAwardPrint();return;}if(printPrevious!==null){view=printPrevious;printPrevious=null;render();}});
 $('#help-dialog').addEventListener('close',()=>{markHelpSeen();$('#help-trigger')?.focus?.();});
