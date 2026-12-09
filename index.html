@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#163f35">
 <meta name="description" content="組数・色・配点を自由に設定できる運動会の得点集計アプリ。設定と結果を自動保存し、1枚HTMLでオフラインでも使えます。">
 <title>運動会スコアボード</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23163f35%22%2F%3E%3Cpath%20fill%3D%22%23e9be60%22%20d%3D%22M20%2012h24v15c0%209-5%2014-12%2014s-12-5-12-14z%22%2F%3E%3Cpath%20d%3D%22M20%2017h-7v8c0%207%205%2011%2012%2011m19-19h7v8c0%207-5%2011-12%2011M32%2040v10m-10%204h20%22%20fill%3D%22none%22%20stroke%3D%22%23e9be60%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M26%2024l4%204%208-9%22%20stroke%3D%22%23163f35%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{--ink:#203a33;--muted:#718079;--green:#1d5947;--green-dark:#163f35;--mint:#e9f3ec;--line:#e2e7df;--paper:#f5f6f0;--white:#fff;--orange:#d68b39;--danger:#b64040;--shadow:0 6px 26px #24372c05;--radius:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:14px;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,input,select,textarea,a{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #90ba9c;outline-offset:3px}input,select,textarea{width:100%;border:1px solid #d8e1d7;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);min-height:43px}input[type=checkbox]{width:18px;min-height:18px;accent-color:var(--green);margin:0;flex-shrink:0}input[type=color]{padding:4px;min-height:43px;width:48px;flex-shrink:0}input[type=number]{font-variant-numeric:tabular-nums}label{font-size:13px;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:.02em;font-weight:750;line-height:1.4}h2{font-size:20px;line-height:1.45}h3{font-size:16px}small{font-size:12px}svg{display:block;width:20px;height:20px;flex-shrink:0}.icon{display:inline-flex;align-items:center;justify-content:center}.btn{border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--ink);padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;font-weight:600;font-size:13px;white-space:nowrap}.btn:hover{background:#f0f4ef}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:var(--green-dark)}.btn.soft{background:var(--mint);border-color:var(--mint);color:var(--green)}.btn.danger{color:var(--danger)}.btn.small{padding:5px 9px;min-height:33px;font-size:12px}.btn.icon-only{padding:7px;min-width:34px;min-height:34px}.link-btn{border:0;background:transparent;color:var(--green);font-size:12px;font-weight:600;padding:4px}.muted{color:var(--muted)}.mono{font-variant-numeric:tabular-nums}.eyebrow{font-size:11px;letter-spacing:.17em;font-weight:750;color:var(--green)}.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;font-size:11px;line-height:1.4;font-weight:600;background:#f1f3ee;color:var(--muted)}.chip svg{width:12px;height:12px}.chip.good{background:var(--mint);color:var(--green)}.chip.warn{background:#fff2df;color:#9e6821}.chip.bad{background:#ffefec;color:var(--danger)}.chip.out{background:#eef0f1;color:#748188}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:currentColor}.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:28px 18px 20px;position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;margin:0 6px 37px}.brand-mark{width:42px;height:42px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:13px}.brand-mark svg{width:25px;height:25px}.brand-name{font-size:15px;font-weight:750;line-height:1.4}.brand-name small{display:block;font-size:10px;font-weight:500;letter-spacing:.13em;color:var(--muted);margin-top:3px}.nav-label{margin:0 12px 9px;font-size:10px;color:#96a198;letter-spacing:.12em}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;border:0;background:transparent;padding:13px 14px;text-align:left;border-radius:10px;color:#7b8981;font-weight:600}.nav button:hover{background:#f3f5ef}.nav button.active{color:var(--green);background:var(--mint)}.sidebar-footer{margin-top:auto;padding-top:28px}.sidebar-note{background:#f7f8f3;border:1px solid #e9ede5;border-radius:12px;padding:14px;font-size:11px;color:var(--muted)}.sidebar-note strong{display:block;color:var(--ink);margin-bottom:5px;font-size:12px}.sidebar-bottom{font-size:10px;letter-spacing:.08em;color:#98a499;margin:18px 12px 0}.workspace{grid-column:2;padding:27px 38px 34px;max-width:1720px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:29px}.breadcrumb{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.top-actions{display:flex;align-items:center;gap:10px}.saved{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--green);white-space:nowrap}.saved.error{color:var(--danger)}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.intro .eyebrow{margin-bottom:8px}.intro p{color:var(--muted);margin-top:8px;font-size:13px}.event-date{text-align:right;font-size:12px;color:var(--muted);min-width:100px}.event-date strong{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}.summary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;font-size:12px}.summary-heading strong{font-weight:650}.summary-heading span{color:var(--muted);font-size:11px}.score-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;margin-bottom:22px}.score-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 18px 13px;box-shadow:var(--shadow);min-width:0}.score-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--team)}.score-card.leader{border-color:#c9d9c9}.team-name{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;min-width:0;overflow-wrap:anywhere}.team-dot{width:11px;height:11px;background:var(--team);border:1px solid #00000018;border-radius:50%;flex-shrink:0}.score-num{font-size:37px;line-height:1.3;letter-spacing:-.03em;font-weight:720;margin:12px 0 5px;color:var(--ink);font-variant-numeric:tabular-nums}.score-num small{font-size:12px;letter-spacing:0;color:var(--muted);margin-left:5px;font-weight:500}.score-bottom{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}.rank-badge{font-size:11px;color:var(--green);font-weight:650}.progress-line{height:4px;background:#e9eee6;border-radius:4px;margin-top:10px;overflow:hidden}.progress-line span{display:block;height:100%;background:var(--team);min-width:0}.notice{padding:12px 15px;border-radius:10px;border:1px solid #eeddbd;background:#fff9ee;color:#92632a;display:flex;align-items:flex-start;gap:9px;font-size:12px;margin-bottom:17px}.notice.error{background:#fff2ef;border-color:#eed0c8;color:var(--danger)}.notice.info{background:#eef5f0;border-color:#dce9df;color:#456e57}.notice svg{margin-top:0;width:17px;height:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 24px;border-bottom:1px solid var(--line)}.panel-head p{color:var(--muted);font-size:12px;margin-top:5px}.panel-body{padding:23px 24px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.section-head p{font-size:12px;color:var(--muted);margin-top:4px}.stack{display:grid;gap:20px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:grid;gap:6px}.field.wide{grid-column:1/-1}.field small{font-weight:400;color:var(--muted);line-height:1.55}.check-label{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px}.check-box{background:#f6f8f3;border:1px solid var(--line);padding:13px 15px;border-radius:10px}.action-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.entry-layout{display:grid;grid-template-columns:254px minmax(0,1fr);gap:19px;align-items:start}.program-panel .panel-head{padding:18px}.program-list{padding:9px;display:grid;gap:6px;max-height:650px;overflow-y:auto}.program-item{border:1px solid transparent;background:#fff;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:13px 10px;border-radius:10px;color:var(--ink);width:100%}.program-item:hover{background:#f6f8f2}.program-item.active{background:#eef5ef;border-color:#cfded0}.program-no{font-size:12px;color:#98a397;font-variant-numeric:tabular-nums;padding-top:3px;min-width:22px}.program-item.active .program-no{color:var(--green)}.program-info{min-width:0;flex:1}.program-title{font-size:12px;font-weight:650;overflow-wrap:anywhere;line-height:1.6}.program-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.program-footer{padding:12px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.entry-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.entry-title .program-no{background:var(--mint);color:var(--green);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700}.entry-panel .panel-head{align-items:flex-start}.score-rule{background:#f6f8f3;border:1px solid #e8eee5;padding:13px 15px;border-radius:10px;margin-bottom:19px;font-size:12px}.score-rule-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.points-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.point-pill{font-size:11px;color:var(--muted);background:#fff;border:1px solid #e6ece2;border-radius:6px;padding:3px 7px}.point-pill b{color:var(--ink);font-weight:650;margin-left:4px}.heat{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}.heat-head{background:#f9faf6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}.heat-head-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.heat-head strong{font-size:13px}.heat-table{padding:7px 15px 12px}.runner-head,.runner-row{display:grid;grid-template-columns:45px minmax(85px,1fr) minmax(92px,1fr) 66px 31px;gap:10px;align-items:center}.runner-head{font-size:10px;color:var(--muted);padding:9px 0}.runner-row{padding:7px 0;border-top:1px solid #f0f3eb}.lane{font-size:11px;color:var(--muted)}.runner-row select{padding:8px;min-height:39px;font-size:12px}.runner-points{text-align:right;font-weight:650;font-size:13px}.heat-footer{padding:9px 15px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:var(--muted)}.heat-error{margin:0 15px 12px;font-size:11px;color:var(--danger)}.team-entry-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,1fr) 85px;gap:17px;align-items:center;padding:16px 0;border-bottom:1px solid #eef1e8}.team-entry-row:last-child{border-bottom:0}.team-entry-row .team-name{font-size:14px}.entry-columns{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,1fr) 85px;gap:17px;padding:0 0 9px;font-size:11px;color:var(--muted)}.entry-columns>:last-child,.team-entry-row>:last-child{text-align:right}.entry-foot{border-top:1px solid var(--line);padding-top:17px;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.empty-state{padding:55px 20px;text-align:center;color:var(--muted)}.empty-state h3{color:var(--ink);margin:12px 0 7px}.empty-state svg{margin:auto;width:32px;height:32px;color:#9faf9e}.empty-state .btn{margin-top:17px}.team-settings-row{display:grid;grid-template-columns:28px 48px minmax(100px,1fr) 38px;gap:11px;align-items:center;margin-bottom:11px}.team-settings-row .index{font-size:12px;color:var(--muted)}.settings-teams{max-width:700px}.preset-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:19px;font-size:11px;color:var(--muted)}.preset-row .btn{font-size:11px}.point-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:9px}.point-inputs .field label{font-size:11px;color:var(--muted)}.point-inputs input{padding:9px;text-align:center;font-size:14px;font-weight:650}.subtle-divider{border:0;border-top:1px solid var(--line);margin:20px 0}.settings-event{display:flex;align-items:center;gap:11px;padding:15px 0;border-bottom:1px solid #edf1e8}.settings-event:last-child{border-bottom:0}.settings-event .details{flex:1;min-width:0}.settings-event .details strong{font-size:13px;overflow-wrap:anywhere}.settings-event .details small{display:block;color:var(--muted);margin-top:4px}.table-wrap{overflow-x:auto}.results-table{border-collapse:collapse;width:100%;font-size:12px}.results-table th,.results-table td{padding:15px 17px;border-bottom:1px solid #e9eee3;text-align:right;white-space:nowrap}.results-table thead th{background:#f7f9f3;font-weight:650}.results-table th:first-child,.results-table td:first-child{text-align:left;min-width:180px}.results-table th:nth-child(2),.results-table td:nth-child(2){text-align:left}.results-table td small{display:block;color:var(--muted);font-size:10px}.results-table .total-row th,.results-table .total-row td{background:#eaf3ec;font-size:18px;font-weight:750;color:var(--green);border:0}.results-table .excluded td{background:#fafbf8;color:#97a099}.table-team{display:inline-flex;align-items:center;gap:6px}.legend{display:flex;flex-wrap:wrap;gap:16px;padding:15px 20px;font-size:11px;color:var(--muted)}.ranking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.rank-card{border:1px solid var(--line);border-radius:12px;padding:19px;display:flex;align-items:center;gap:14px;background:#fff}.rank-medal{color:#a2ad9d;font-size:24px;font-weight:750;min-width:43px}.rank-card.first{background:#f6f8ee;border-color:#d3dfbf}.rank-card.first .rank-medal{color:#a88334}.rank-card .score{font-size:23px;font-weight:750;line-height:1.6}.rank-card .score small{font-size:11px;color:var(--muted);font-weight:500;margin-left:5px}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.data-card{padding:23px}.data-card .data-icon{background:var(--mint);color:var(--green);border-radius:11px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;margin-bottom:15px}.data-card h3{margin-bottom:7px}.data-card p{font-size:12px;color:var(--muted);margin-bottom:19px;min-height:39px}.data-card .action-row{margin-top:auto}.audit-row{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid #eff2e9;font-size:12px}.audit-row time{color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}.help-details summary{cursor:pointer;font-weight:600;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between}.help-details p{font-size:12px;color:var(--muted);margin-top:11px;line-height:1.9}.footer{margin-top:24px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#95a08f}.toast{position:fixed;bottom:27px;left:50%;transform:translateX(-50%);z-index:120;background:#1d3f35;color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 9px 35px #173b3526;font-size:13px;max-width:calc(100vw - 30px);display:none}.toast.show{display:block}.toast.error{background:#993d36}dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(640px,calc(100vw - 28px));max-height:90vh;color:var(--ink);background:#fff;box-shadow:0 25px 100px #233b3529}dialog::backdrop{background:#142a255f;backdrop-filter:blur(2px)}.dialog-head{padding:21px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.dialog-body{padding:22px 24px;overflow-y:auto;max-height:calc(90vh - 165px)}.dialog-foot{padding:17px 24px;background:#f9faf6;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:9px}.dialog-error{font-size:12px;color:var(--danger);margin-top:13px}.present-view{display:none;min-height:100vh;padding:35px;background:#f4f6ed}.presentation .app{display:none}.presentation .present-view{display:flex;flex-direction:column}.present-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:45px}.present-title .eyebrow{margin-bottom:8px}.present-title h1{font-size:clamp(25px,3vw,48px)}.present-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;flex:1;align-content:center}.present-card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:30px 22px;text-align:center;border-top:11px solid var(--team);min-width:0}.present-card .team-name{justify-content:center;font-size:clamp(19px,2vw,30px)}.present-card .score-num{font-size:clamp(48px,7vw,112px);margin:24px 0 20px}.present-card .score-num small{font-size:20px}.present-card .rank-badge{font-size:18px}.present-footer{display:flex;justify-content:space-between;gap:15px;font-size:13px;color:var(--muted);margin-top:40px}.print-only{display:none}
@@ -21,6 +22,228 @@
 .help-trigger{width:38px;min-width:38px;height:38px;padding:0;border:1px solid #cbdacc;border-radius:50%;background:#fff;color:var(--green);font-size:20px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;line-height:1}.help-trigger:hover{background:var(--mint)}.screen-label-small{display:none}.guide-dialog{width:min(720px,calc(100vw - 28px));max-height:90vh;max-height:90svh;overflow:hidden;border-radius:20px}.guide-dialog[open]{display:flex;flex-direction:column}.guide-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 26px 15px;flex-shrink:0;background:#f1f7ef}.guide-header-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:var(--green)}.guide-header .help-trigger{width:30px;min-width:30px;height:30px;font-size:16px;pointer-events:none}.guide-track{height:4px;background:#e2ecdf;flex-shrink:0}.guide-track span{display:block;height:100%;background:#3c795b}.guide-content{padding:25px 28px 20px;overflow:auto;min-height:0}.guide-step-number{font-size:10px;letter-spacing:.12em;color:var(--green);font-weight:700;margin-bottom:8px}.guide-content h2{font-size:25px;line-height:1.45;margin-bottom:11px;outline:none}.guide-description{font-size:14px;color:#5f7668;line-height:1.9;margin-bottom:19px}.guide-preview{padding:20px;background:#f6f8f2;border:1px solid #e3eade;border-radius:13px;margin-bottom:15px;min-height:138px;display:flex;align-items:center;justify-content:center;overflow:hidden}.guide-sample-caption{font-size:10px;color:var(--muted);margin-bottom:10px}.guide-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.guide-team-choice{background:#fff;border:1px solid #dce5d5;border-radius:10px;padding:15px;font-size:11px}.guide-team-choice strong{display:block;margin-bottom:10px;font-size:13px}.guide-team-pills{display:flex;gap:8px;flex-wrap:wrap}.guide-team-pills span{display:inline-flex;gap:5px;align-items:center}.guide-team-pills i{width:13px;height:13px;display:inline-block;border:1px solid #00000016;border-radius:50%}.guide-points{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}.guide-point{text-align:center;padding:14px 4px;border:1px solid #dce6d4;border-radius:8px;background:#fff;color:var(--muted);font-size:11px}.guide-point strong{display:block;font-size:23px;color:var(--green);margin-top:6px}.guide-point strong small{font-size:10px;margin-left:2px;font-weight:400}.guide-table-wrap{overflow:auto;width:100%}.guide-table{border-collapse:collapse;width:100%;font-size:11px;background:#fff}.guide-table th,.guide-table td{border:1px solid #dce6d5;padding:10px 8px;min-width:66px;text-align:center;white-space:nowrap}.guide-table th{background:#eaf2e5;color:var(--green)}.guide-table td:first-child{font-weight:650}.guide-key-demo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.guide-key-demo kbd{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c8d8c4;border-bottom:4px solid #b9ccb5;border-radius:10px;min-width:55px;height:55px;padding:8px 14px;background:#fff;font-size:20px;color:var(--green);font-weight:700}.guide-key-demo span{font-size:12px;color:var(--muted)}.guide-key-legend{font-size:11px;color:var(--muted);text-align:center;margin-top:16px}.guide-score-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.guide-score-demo>div{background:#fff;border:1px solid #dce5d6;border-top:4px solid var(--team);border-radius:9px;padding:14px 9px;text-align:center;overflow-wrap:anywhere;font-size:12px}.guide-score-demo strong{display:block;font-size:28px;color:var(--green);margin-top:7px}.guide-score-demo small{font-size:10px;margin-left:4px;color:var(--muted)}.guide-save-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;width:100%}.guide-save-demo>div{text-align:center;background:#fff;border:1px solid #dce5d6;border-radius:9px;padding:16px 6px;font-size:11px;color:var(--green)}.guide-save-demo svg{width:27px;height:27px;margin:0 auto 9px}.guide-note{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.8;color:#56745e}.guide-note svg{width:17px;height:17px;margin-top:2px}.guide-open-page{margin-top:12px}.guide-footer{padding:16px 24px 18px;border-top:1px solid var(--line);background:#fff;flex-shrink:0}.guide-footer-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.guide-step-nav{display:flex;align-items:center;gap:1px}.guide-dot{width:24px;height:24px;padding:7px;border:0;background:transparent;border-radius:6px;display:flex;justify-content:center;align-items:center}.guide-dot span{width:8px;height:8px;border-radius:50%;background:#d7e2d3;display:block}.guide-dot[aria-current=step] span{background:var(--green);width:10px;height:10px}.guide-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.guide-footer-bottom small{color:var(--muted);font-size:10px}.guide-footer .action-row{flex-wrap:nowrap}.guide-footer .btn{min-width:67px}.guide-footer .guide-skip{font-weight:500;color:var(--muted);padding:5px;background:transparent;border:0;font-size:11px}
 @media(max-width:700px){.screen-label-wide{display:none}.screen-label-small{display:inline}.top-actions{flex-wrap:wrap}.top-actions .help-trigger{width:34px;min-width:34px;height:34px;font-size:18px}.guide-content{padding:20px 18px 17px}.guide-content h2{font-size:21px}.guide-header{padding:15px 18px 13px}.guide-description{font-size:12px;line-height:1.85;margin-bottom:15px}.guide-preview{padding:13px;min-height:130px}.guide-teams{gap:8px}.guide-team-choice{padding:12px 9px}.guide-team-choice strong{font-size:11px}.guide-team-pills{gap:7px;font-size:10px}.guide-points{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.guide-point{padding:8px 4px}.guide-point strong{font-size:19px;margin-top:3px}.guide-key-demo{gap:8px}.guide-key-demo kbd{min-width:42px;height:45px;padding:6px 10px;font-size:17px}.guide-key-demo span{font-size:10px}.guide-note{font-size:11px}.guide-footer{padding:12px 16px 15px}.guide-footer-bottom{flex-wrap:wrap}.guide-footer-bottom>small{font-size:9px}.guide-footer-bottom .action-row{margin-left:auto}.guide-footer .btn{font-size:12px;padding:8px 12px}.guide-save-demo{gap:7px}.guide-save-demo>div{font-size:10px;padding:14px 5px}.present-head{flex-wrap:wrap}.present-head .action-row{margin-left:auto}}
 @media print{#help-dialog,.help-trigger{display:none!important}}
+
+/* v2.3 event-day console */
+:root{--muted:#4d6259;--focus:#075db2;--board:#102a40}
+.btn,.btn.small,.btn.icon-only,.help-trigger,.top-actions .btn,.top-actions .help-trigger,.link-btn{min-height:48px;min-width:48px}
+.btn,.btn.small,.link-btn{font-size:14px;white-space:normal}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn:active,.action-card:active,.score-choice:active{transform:translateY(1px)}
+.nav button,.program-item,.program-item.active{min-height:48px}.nav button{color:#4d6259}
+.program-title,.team-name,.score-card .team-name{font-size:15px}.program-meta .chip,.chip{font-size:12px}
+.score-num{overflow-wrap:anywhere}
+input,select,textarea,.race-sheet select,.runner-row select{min-height:48px;font-size:16px}
+.entry-panel .panel-head{flex-wrap:wrap}.race-layout .program-item{min-height:56px}
+.sheet-scroll{overscroll-behavior-inline:contain}.race-sheet .finish-th{min-width:118px}.race-sheet select:focus-visible{outline-offset:-3px}
+#quick-actions{margin:0 0 20px}#quick-actions:empty{display:none}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.action-card{font:inherit;text-decoration:none;text-align:left;display:flex;flex-direction:column;gap:9px;min-width:0;min-height:136px;background:#fff;color:var(--ink);border:1px solid #839b8c;border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 2px 0 #bcc9c0;overflow-wrap:anywhere}
+.action-card:hover{border-color:var(--green);background:#f3f8f4}
+.action-card.main{background:var(--green-dark);color:#fff;border-color:var(--green-dark);box-shadow:0 3px 0 #0b2b22}
+.action-card.main:hover{background:#245b49}.action-card strong{font-size:16px;line-height:1.45;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.action-card strong span{flex-shrink:0}.action-card small{font-size:12px;line-height:1.5;color:var(--muted)}.action-card.main small{color:#e6f2ea}
+.action-preview{height:35px;display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.2;min-width:0}
+.action-preview i{font-style:normal;border:1px solid #a9bbb0;background:#f4f7f1;color:#243a32;border-radius:6px;padding:6px 8px;white-space:nowrap}
+.action-preview .mini-red{border-top:4px solid #c43e35}.action-preview .mini-blue{border-top:4px solid #416db3}.action-preview .mini-white{border-top:4px solid #a0a5a4}
+.action-preview .mini-board{background:#102a40;color:#fff;border-color:#102a40}.action-preview .mini-tick{background:#d6eee1;color:#174432}
+.action-preview .mini-bar{height:10px;border:0;border-radius:2px;padding:0;background:#ae493e;flex:1;max-width:52px}.action-preview .mini-bar.short{max-width:32px;background:#315ca5}
+.score-choices{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.score-choice{min-height:48px;min-width:48px;border:1px solid #839b8c;border-radius:9px;background:#fff;color:var(--ink);padding:8px 12px;font-weight:650;font-size:15px}
+.score-choice:hover{background:#edf5ee}.score-choice[aria-pressed=true]{border:2px solid var(--green-dark);background:var(--green-dark);color:#fff}.score-choice[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+.score-choice.is-empty:not([aria-pressed=true]){color:#4d6259;border-style:dashed}
+.team-entry-row:has(.score-choices){grid-template-columns:minmax(95px,1fr) minmax(0,3fr) minmax(50px,85px)}.team-entry-row>strong{overflow-wrap:anywhere}
+.present-view{min-height:100vh;padding:clamp(15px,3vw,45px);background:var(--board);color:#fff}
+.present-head{margin-bottom:clamp(16px,3vh,38px);align-items:flex-start}.present-title .eyebrow,.present-title .muted,.present-footer{color:#d7e7f2}.present-title h1{overflow-wrap:anywhere}
+.present-state{display:inline-flex;align-items:center;border:2px solid #e2eaf1;border-radius:8px;padding:6px 12px;font-weight:750;font-size:clamp(14px,2vw,22px);margin-top:12px;color:#fff}.present-state.done{background:#fff;color:#102a40}
+.present-grid{grid-template-columns:repeat(var(--columns,2),minmax(0,1fr));gap:clamp(10px,1.8vw,24px)}
+.present-card{padding:clamp(14px,2vw,30px) 12px;color:var(--ink);border:2px solid #dce5ec;border-top:10px solid var(--team);border-radius:15px}
+.present-card .team-name{font-size:clamp(17px,2.5vw,34px)}.present-card .score-num{font-size:clamp(32px,calc(13vw / var(--columns,2)),115px);margin:12px 0;letter-spacing:-.035em}
+.present-card .score-num small{font-size:clamp(13px,1.6vw,22px)}.present-card .rank-badge{font-size:clamp(16px,2vw,25px);font-weight:750}.present-card.leader{outline:3px solid #ffde88;outline-offset:2px}
+.present-footer{margin-top:22px;flex-wrap:wrap;font-size:clamp(12px,1.4vw,18px)}.viewer-message{max-width:700px;margin:auto;padding:28px;border:2px solid #dce5ec;border-radius:14px;font-size:18px;color:#fff}
+@media(max-width:940px){.action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{gap:8px}.nav{gap:8px}}
+@media(max-width:700px){
+.sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;padding:10px 14px}.sidebar>div:nth-child(2){width:100%}.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nav button{padding:8px 2px;font-size:12px;min-width:0}
+.brand-name{font-size:14px}.brand-name br{display:none}.topbar{margin-bottom:14px}.top-actions{justify-content:flex-start;gap:8px}.saved{flex-basis:100%;font-size:12px;white-space:normal}.top-actions .btn{font-size:13px}
+.action-card{min-height:126px;padding:11px;gap:6px}.action-card strong{font-size:14px}.action-card small{font-size:12px}.action-preview{gap:4px;height:32px}.action-preview i{padding:4px 5px}.action-grid{gap:9px}.score-card .team-name{font-size:14px}
+.entry-columns{display:none}.team-entry-row,.team-entry-row:has(.score-choices){grid-template-columns:minmax(0,1fr) auto;gap:9px}.team-entry-row>strong{grid-column:2;grid-row:1}.team-entry-row>.score-choices,.team-entry-row>input,.team-entry-row>select{grid-column:1/-1;grid-row:2}
+.present-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.present-card .score-num{font-size:clamp(30px,10vw,70px)}.present-head{flex-wrap:wrap;gap:12px}}
+@media(max-width:360px){.action-preview i{font-size:10px;padding:4px}.action-card strong{font-size:14px}.present-grid{gap:12px}.present-card{padding:13px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:active,.action-card:active,.score-choice:active{transform:none}}
+@media print{#quick-actions{display:none!important}}
+
+/* Announcer console and staged awards */
+.announce-dialog{width:min(760px,calc(100vw - 24px));max-height:92vh}
+.announce-dialog .dialog-head,.announce-dialog .dialog-foot{gap:10px;flex-wrap:wrap}
+.announce-dialog .dialog-body{padding:18px;max-height:calc(92vh - 170px)}
+.announce-status{border:2px solid #789a89;background:#f0f6ef;border-radius:12px;padding:12px 15px;margin-bottom:16px}
+.announce-status strong{display:block;font-size:17px}
+.announce-status p{font-size:14px;color:#405b4e;margin-top:4px}
+.announce-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.announce-options .action-card{min-height:120px;padding:12px}
+.announce-options .action-card[aria-pressed=true]{outline:3px solid #1d5947;outline-offset:1px;border-color:#1d5947}
+.announce-options .action-card[aria-pressed=true] strong::before{content:"✓ ";font-weight:800}
+.announce-options .action-card:disabled{opacity:1;color:#58645d;background:#ecefea;border-color:#a2aaa3;box-shadow:none}
+.announce-options .action-card:disabled small{color:#4d6259}
+.announce-reveal{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #97b1a1;padding:12px;border-radius:10px;margin-top:12px}
+.announce-reveal strong{flex:1 1 100%}
+.present-stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(18px,5vw,60px) 8px;gap:18px}
+.present-stage .stage-emblem{display:grid;place-items:center;width:clamp(75px,10vw,145px);aspect-ratio:1;background:#e4b957;color:#142a3c;border-radius:50%;border:5px solid #fff0c0;box-shadow:0 0 0 8px #ffffff20}
+.stage-emblem svg{width:58%;height:58%;stroke-width:1.6}
+.present-stage h2{font-size:clamp(28px,6vw,86px);line-height:1.25;overflow-wrap:anywhere}
+.present-stage p{font-size:clamp(15px,2.2vw,30px);color:#d7e7f2}
+.winner-grid{width:100%;display:grid;grid-template-columns:repeat(var(--winner-cols,1),minmax(0,1fr));gap:18px}
+.winner-card{background:#fff;color:#132d42;border:4px solid #e4b957;border-top:14px solid var(--team);border-radius:20px;padding:clamp(16px,3vw,38px) 12px;min-width:0;box-shadow:0 0 0 4px #e4b95738}
+.winner-card .winner-name{font-weight:850;font-size:clamp(24px,5vw,75px);overflow-wrap:anywhere;line-height:1.35}
+.winner-card .winner-score{font-size:clamp(34px,7vw,100px);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2;margin-top:8px}
+.winner-card .winner-score small{font-size:clamp(14px,2vw,25px);margin-left:5px}
+.reveal-caption{font-size:clamp(17px,2.1vw,28px);text-align:center;margin:10px 0 22px;color:#d7e7f2;font-weight:700}
+@media(max-width:700px){.announce-dialog .dialog-body{padding:12px}.announce-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.announce-options .action-card{min-height:130px;padding:9px}.announce-options .action-card strong{font-size:14px}.announce-options .action-preview{gap:3px}.winner-grid{grid-template-columns:1fr}.announce-dialog .dialog-foot .btn{flex:1}.present-stage{padding:20px 4px}}
+@media(max-width:360px){.announce-options{grid-template-columns:1fr}}
+@media print{#announce-dialog{display:none!important}}
+
+/* Optional award presentation effects */
+.effects-box{border:1px solid #92a899;background:#f8faf6;border-radius:12px;padding:14px;margin:16px 0}
+.effects-box h3{font-size:17px;margin-bottom:5px}
+.effects-box p{font-size:13px;color:#405b4e;line-height:1.7}
+.effects-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.effects-row strong{min-width:100px;font-size:14px}
+.effects-row .score-choice{font-size:14px}
+.effects-panel{margin-top:12px;padding-top:12px;border-top:1px solid #cfdbce}
+.effects-box .effect-active{color:#163f35;font-weight:700}
+.announce-skip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #d8b86c;background:#fff7df;padding:12px;border-radius:10px;margin-top:12px}
+.announce-skip strong{flex:1 1 100%}
+.countdown-number{font-size:clamp(100px,24vw,300px);font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums;color:#ffe19a;text-shadow:0 5px 0 #7b5a27}
+.present-stage.countdown{gap:10px}
+.present-stage.countdown h2{font-size:clamp(25px,4vw,58px)}
+.present-view{position:relative;isolation:isolate;overflow:hidden}
+.confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti-piece{position:absolute;top:-24px;left:var(--x);width:var(--w);height:calc(var(--w)*1.5);background:var(--color);border-radius:2px;opacity:0;animation:award-fall 3.4s var(--delay) ease-in both}
+@keyframes award-fall{0%{transform:translate(0,-25px) rotate(0deg);opacity:0}8%{opacity:.8}80%{opacity:.7}100%{transform:translate(var(--drift),100vh) rotate(420deg);opacity:0}}
+.award-spotlight{animation:award-arrive .48s ease-out both}
+@keyframes award-arrive{from{transform:translateY(10px);opacity:.45}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.confetti-layer{display:none!important}.award-spotlight{animation:none!important}}
+@media(max-width:700px){.effects-box{padding:12px}.effects-row strong{flex-basis:100%}.effects-row .score-choice{min-width:48px}.present-head .action-row .btn{font-size:12px}}
+@media print{.confetti-layer,.effects-box{display:none!important}}
+
+/* Isolated practice workspace and unmistakable audience label */
+.practice-banner{display:none}
+body.rehearsal .practice-banner{display:block;border:2px solid #a44f0a;border-left-width:7px;border-radius:12px;background:#fff6e5;padding:14px 16px;margin:0 0 16px;color:#6d3103}
+.practice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.practice-head strong{font-size:18px;font-weight:850;letter-spacing:.02em}
+.practice-banner p{font-size:14px;line-height:1.6;margin-top:5px}
+.practice-banner .action-row{margin-top:12px;gap:8px}
+.practice-banner .btn{background:#fff;border-color:#b76a2b;color:#6d3103;white-space:normal;min-height:48px}
+.practice-banner .btn.primary{background:#8a410b;color:white;border-color:#8a410b}
+.practice-badge{display:inline-block;background:#ffdd9b;color:#582602;border:2px solid #f2b454;font-size:clamp(15px,2vw,23px);font-weight:850;padding:6px 14px;border-radius:8px;letter-spacing:.04em;margin-bottom:10px;line-height:1.4}
+.rehearsal #presentation{border:5px solid #f2b454;box-sizing:border-box}
+.rehearsal .present-head .practice-badge{display:table}
+.practice-data-card{max-width:760px}
+.practice-data-card .panel-body p{font-size:15px;line-height:1.8}
+.practice-data-card .action-row{margin-top:14px}
+.practice-return{color:#6d3103;font-size:13px}
+@media(max-width:700px){body.rehearsal .practice-banner{padding:12px}.practice-banner .action-row{display:grid;grid-template-columns:1fr 1fr}.practice-banner .btn{width:100%}.practice-head{gap:6px}.practice-head strong{font-size:16px}}
+@media print{body.rehearsal .app,body.rehearsal #presentation,body.rehearsal dialog{display:none!important}body.rehearsal::before{display:block;content:"リハーサル用の架空データです。本番記録としての出力はできません。";font-size:20px;color:#000;padding:24px;border:2px solid #000}}
+
+/* Result artifacts: local canvas, no external assets or saved preferences */
+.award-entry{border:1px solid #a1b5a7;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;flex-wrap:wrap}
+.award-entry .award-info{flex:1 1 210px;min-width:0}
+.award-entry h3{font-size:17px}.award-entry p{font-size:13px;color:#405b4e;margin-top:4px}
+.award-entry .action-preview{margin:0 0 6px}.award-entry .btn{flex-shrink:0}
+#award-dialog{width:min(840px,calc(100vw - 24px));max-height:92vh}
+#award-dialog[open]{display:flex;flex-direction:column}
+#award-dialog .dialog-head,#award-dialog .dialog-foot{flex-shrink:0;flex-wrap:wrap;gap:8px}
+#award-dialog .dialog-body{min-height:0;max-height:none;overflow:auto;padding:18px}
+.award-controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.award-control-label{font-size:14px;font-weight:700;color:#263c33}
+.award-controls .score-choice{overflow-wrap:anywhere;white-space:normal;text-align:center;max-width:100%}
+.award-team-choice{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.award-team-choice[aria-pressed=true]::before{flex-shrink:0}
+.award-team-choice .team-dot{border:1px solid #4d6259}
+.award-preview{background:#edf2ed;border:1px solid #a1b5a7;border-radius:12px;padding:10px;display:flex;justify-content:center;align-items:center}
+.award-preview canvas{display:block;width:auto;max-width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff;box-shadow:0 3px 14px #253d3922}
+.award-summary{margin-top:10px;color:#263c33;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.award-note{color:#405b4e;font-size:13px;margin-top:12px;line-height:1.7}
+#award-print-host{display:none}
+@media(max-width:700px){#award-dialog .dialog-body{padding:12px}.award-entry{padding:14px}.award-entry .btn{width:100%}#award-dialog .dialog-foot .btn{flex:1;min-width:90px}.award-preview canvas{max-height:300px}}
+@media print{#award-dialog,.award-entry{display:none!important}body.award-print .app,body.award-print #presentation,body.award-print dialog,body.award-print .toast{display:none!important}body.award-print #award-print-host{display:block!important}body.award-print #award-print-host canvas{display:block;width:100%;height:auto;max-height:180mm;object-fit:contain;margin:auto}}
+
+/* The expanded guide keeps navigation visible at compact widths. */
+.guide-step-nav{flex-wrap:wrap;max-width:100%;gap:3px}
+.guide-footer-top{flex-wrap:wrap}
+.guide-workflow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+.guide-workflow>div{background:white;border:1px solid #b6c7b8;border-radius:9px;padding:12px 10px;text-align:center;flex:1 1 95px;max-width:185px;min-width:0;color:#254738}
+.guide-workflow>div svg{width:26px;height:26px;margin:0 auto 8px}
+.guide-workflow>div strong{display:block;font-size:13px;line-height:1.4}
+.guide-workflow>div small{display:block;margin-top:3px;font-size:11px;color:#405b4e}
+.guide-workflow>span{font-size:18px;color:#627b6c;font-weight:750}
+.guide-workflow .practice-example{background:#fff2dc;border-color:#b76a2b;color:#834308}
+.guide-workflow .screen-example{background:#102a40;color:white;border-color:#102a40}
+.guide-workflow .screen-example small{color:#d7e7f2}
+@media(max-width:700px){.guide-step-nav{gap:0}.guide-dot{width:23px;height:26px}.guide-footer-top .guide-skip{min-height:35px}.guide-workflow>div{padding:9px 6px;flex-basis:80px}.guide-workflow>div strong{font-size:12px}}
+
+/* Event-day readiness and score review */
+.ops-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.ops-strip:empty{display:none}
+.ops-shortcut{min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:#203b33;background:white;border:1px solid #8aa395;border-radius:12px;padding:12px;min-height:72px;width:100%;cursor:pointer}
+.ops-shortcut:hover{background:#edf5ee}
+.ops-shortcut .ops-icon{background:#e6efe8;border-radius:9px;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;color:#1d5947}
+.ops-shortcut .ops-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.ops-shortcut strong{display:block;font-size:16px;line-height:1.35}
+.ops-shortcut small{display:block;font-size:12px;color:#405b4e;line-height:1.5;margin-top:4px}
+.ops-shortcut .ops-chevron{font-size:21px;font-weight:700;color:#1d5947}
+.ops-shortcut.attention{border-color:#a44f0a}
+.ops-shortcut.attention .ops-icon{background:#fff0dc;color:#834308}
+#ops-dialog{width:min(820px,calc(100vw - 24px));max-height:92vh}
+#ops-dialog[open]{display:flex;flex-direction:column}
+#ops-dialog .dialog-head,#ops-dialog .dialog-foot{flex-shrink:0;flex-wrap:wrap;gap:10px}
+#ops-dialog .dialog-body{min-height:0;max-height:none;overflow:auto;padding:18px}
+.ops-intro{font-size:14px;line-height:1.7;color:#405b4e;margin-bottom:14px}
+.ops-group{margin:16px 0;border:1px solid #adbeae;border-radius:12px;padding:13px;background:#fff}
+.ops-group h3{font-size:17px;margin-bottom:8px}
+.ops-group .ops-desc{font-size:13px;line-height:1.6;color:#405b4e;margin-bottom:8px}
+.ops-check-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #dde7de;min-width:0}
+.ops-check-row:first-of-type{border-top:0}
+.ops-status{font-size:12px;flex-shrink:0;border:1px solid #9ab6a3;border-radius:6px;background:#e8f3ea;color:#22543a;padding:4px 7px;font-weight:700;min-width:56px;text-align:center}
+.ops-status.warn{border-color:#d8b270;background:#fff1d6;color:#794006}
+.ops-status.error{border-color:#d2a0a0;background:#fff0f0;color:#8b2626}
+.ops-check-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.ops-check-copy strong{display:block;font-size:15px}
+.ops-check-copy small{display:block;font-size:13px;color:#405b4e;line-height:1.6;margin-top:4px}
+.ops-check-row .btn{flex-shrink:0}
+.ops-manual{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;border-top:1px solid #dde7de;padding:8px 0;color:#203b33}
+.ops-manual input{width:24px;height:24px;min-height:24px;accent-color:#1d5947;flex-shrink:0}
+.ops-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ops-count{background:#f4f7f3;border:1px solid #aabbad;border-radius:10px;padding:10px 6px;text-align:center;min-width:0}
+.ops-count strong{font-size:25px;display:block;line-height:1.3;color:#203b33}.ops-count span{font-size:12px}
+.ops-event-list{display:grid;gap:10px}
+.ops-event{border:1px solid #adbeae;border-radius:11px;padding:12px;background:#fff;overflow-wrap:anywhere}
+.ops-event.error{border:2px solid #b35252}
+.ops-event .ops-event-head{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.ops-event .ops-event-head strong{flex:1 1 140px;font-size:16px}
+.ops-event p{font-size:13px;line-height:1.7;color:#405b4e;margin:7px 0}
+.ops-event .ops-error-text{color:#8b2626}
+.ops-heat{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e0e7df;padding:8px 0;font-size:13px;flex-wrap:wrap}
+.ops-heat .ops-heat-copy{flex:1 1 130px;min-width:0}
+.ops-event .action-row{margin-top:8px}
+.ops-empty{background:#edf6ee;border:1px solid #a9c4ad;border-radius:10px;padding:14px;color:#28513a;font-size:14px}
+@media(max-width:700px){.ops-strip{gap:8px}.ops-shortcut{padding:9px;gap:6px;align-items:flex-start;min-height:94px}.ops-shortcut .ops-icon{width:30px;height:30px}.ops-shortcut .ops-icon svg{width:19px;height:19px}.ops-shortcut strong{font-size:13px}.ops-shortcut small{font-size:11px}.ops-shortcut .ops-chevron{display:none}#ops-dialog .dialog-body{padding:12px}.ops-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-check-row{flex-wrap:wrap}.ops-check-row .btn{margin-left:65px}}
+@media print{#ops-dialog,.ops-strip{display:none!important}}
+
+/* Read-only backup inspection */
+#backup-check-dialog{width:min(760px,calc(100vw - 24px));max-height:92vh}
+#backup-check-dialog[open]{display:flex;flex-direction:column}
+#backup-check-dialog .dialog-head,#backup-check-dialog .dialog-foot{flex-shrink:0;flex-wrap:wrap;gap:8px}
+#backup-check-dialog .dialog-body{min-height:0;max-height:none;overflow:auto;padding:18px}
+.backup-check-result{overflow-wrap:anywhere}
+.backup-check-result h3{font-size:16px;margin:12px 0 6px}
+.backup-check-result p{font-size:14px;line-height:1.65;color:#405b4e}
+.backup-check-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.backup-check-info>div{background:#f4f7f3;border:1px solid #aabbad;padding:12px;border-radius:9px;min-width:0;overflow-wrap:anywhere}
+.backup-check-info small{display:block;color:#405b4e;font-size:12px}
+.backup-check-info strong{display:block;font-size:16px;margin-top:4px}
+.backup-check-score{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:1px solid #d6e1d7;padding:10px 0}
+@media(max-width:700px){#backup-check-dialog .dialog-body{padding:12px}.backup-check-info>div{padding:9px}.backup-check-info strong{font-size:14px}}
+@media print{#backup-check-dialog{display:none!important}}
 </style>
 </head>
 <body>
@@ -39,6 +262,9 @@
   <div class="topbar"><div class="breadcrumb">運動会スコアボード <span> / </span><span id="current-page">得点入力</span></div><div class="top-actions"><span class="saved" id="save-status" role="status"></span><button class="help-trigger" data-action="help" id="help-trigger" title="使い方ガイド" aria-label="使い方ガイドを開く" aria-haspopup="dialog">?</button><button class="btn small" data-action="undo" id="undo-btn"><span data-icon="undo"></span>取り消し</button><button class="btn small" data-action="presentation"><span data-icon="screen"></span><span class="screen-label-wide">得点を大きく表示</span><span class="screen-label-small">得点表示</span></button></div></div>
   <div class="intro"><div><div class="eyebrow">SPORTS DAY / SCORE MANAGER</div><h1 id="meeting-title">運動会</h1><p id="meeting-subtitle">みんなのがんばりを、得点に。</p></div><div class="event-date" id="meeting-date"></div></div>
   <div id="global-notice"></div>
+  <section id="practice-banner" class="practice-banner" aria-label="リハーサルモード"></section>
+  <section id="quick-actions" aria-label="運動会の主要操作"></section>
+  <section id="ops-strip" class="ops-strip no-print" aria-label="準備と入力の確認"></section>
   <div class="summary-wrap" id="summary"></div>
   <div class="print-only" id="print-heading"></div>
   <div id="view"></div>
@@ -49,14 +275,37 @@
 <dialog id="event-dialog" aria-labelledby="dialog-title"></dialog>
 <dialog id="heat-dialog" aria-labelledby="heat-dialog-title"></dialog>
 <dialog id="help-dialog" class="guide-dialog" aria-labelledby="help-title" aria-describedby="help-description"></dialog>
+<dialog id="announce-dialog" class="announce-dialog" aria-labelledby="announce-title"></dialog>
+<dialog id="award-dialog" aria-labelledby="award-title"></dialog>
+<dialog id="ops-dialog" aria-labelledby="ops-title"></dialog>
+<dialog id="backup-check-dialog" aria-labelledby="backup-check-title"></dialog>
+<div id="award-print-host" aria-hidden="true"></div>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
+<input type="file" id="backup-check-file" accept=".json,application/json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="embedded-state">null</script>
 <script>
 (()=>{
 'use strict';
-const VERSION=1, STORAGE='sports-day-scoreboard:v1', MAX_TEAMS=20;
-const HELP_STORAGE='sports-day-scoreboard:guide:v1';
+const VERSION=1, MAX_TEAMS=20;
+function routeConfig(hash,protocol){
+ const webMode=/^https?:$/.test(protocol),rehearsal=hash==='#scoreboard-rehearsal'||hash==='#scoreboard-rehearsal-display';
+ const displayOnly=webMode&&(hash==='#scoreboard-display'||hash==='#scoreboard-rehearsal-display');
+ const prefix='sports-day-scoreboard:'+(rehearsal?'rehearsal:':'');
+ return {webMode,rehearsal,displayOnly,storage:prefix+'v1',helpStorage:prefix+'guide:v1',announcementStorage:prefix+'announcement:v1',displayHref:rehearsal?'#scoreboard-rehearsal-display':'#scoreboard-display'};
+}
+const ROUTE=routeConfig(location.hash,location.protocol);
+const {webMode,rehearsal,displayOnly}=ROUTE,STORAGE=ROUTE.storage,HELP_STORAGE=ROUTE.helpStorage,ANNOUNCE_STORAGE=ROUTE.announcementStorage,DISPLAY_HREF=ROUTE.displayHref;
+const FILE_ACTIONS=new Set(['backup','export-settings','html','csv','import','print','award-open','award-png','award-print','backup-check-open','backup-check-pick']);
+function fileActionAllowed(action){return !rehearsal||!FILE_ACTIONS.has(action);}
+function practiceBadge(){return rehearsal?'<div class="practice-badge">リハーサル中 ／ 架空の得点</div>':'';}
+let localAnnouncement=null;
+let opsMode='review',opsScope='',opsManual=new Set(),opsShowAll=false;
+let backupCheckToken=0;
+let awardDraft=null,awardExportBusy=false;
+const SIMPLE_EFFECTS=Object.freeze({countdown:0,confetti:false,sound:false});
+const FESTIVE_EFFECTS=Object.freeze({countdown:5,confetti:true,sound:false});
+let effectDraft={...SIMPLE_EFFECTS},presentationTimer=null,announceDialogTimer=null,lastPresentationHtml='',audioContext=null,audioEnabled=false,activeAudioNodes=[],audioPhaseKey='',audioTogglePending=false;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID().replaceAll('-',''):'id'+Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -75,6 +324,32 @@ function makeEvent(name,type,grade=''){
 function makeHeat(count){return{id:uid(),name:'',runners:Array.from({length:count},()=>({id:uid(),teamId:'',place:null}))};}
 let state=null;
 function defaults(){state={schemaVersion:VERSION,id:uid(),revision:uid(),updatedAt:Date.now(),settings:{title:'運動会',school:'',date:'',raceScored:true,racePoints:[6,5,4,3,2,1],raceTie:'same'},teams:palette.slice(0,5).map(t=>({...t,id:uid()})),events:[],audit:[]};state.events=[makeEvent('徒競走','race'),makeEvent('玉入れ','rank'),makeEvent('リレー','rank')];return state;}
+const PRACTICE_SCENARIOS={partial:'入力練習（途中）',complete:'発表練習（入力済み）',tie:'同点優勝の練習',blank:'最初から入力'};
+function makeRehearsalSample(kind='partial'){
+ if(!Object.hasOwn(PRACTICE_SCENARIOS,kind))throw Error('練習サンプルが不明です。');
+ const previous=state;
+ const sample={schemaVersion:VERSION,rehearsal:true,id:'rehearsal_'+uid(),revision:uid(),updatedAt:Date.now(),settings:{title:'練習用 運動会',school:'リハーサル（架空のデータ）',date:'',raceScored:true,racePoints:[6,5,4,3,2,1],raceTie:'same'},teams:[{name:'赤組',color:'#d74b42',id:uid()},{name:'白組',color:'#dedede',id:uid()},{name:'青組',color:'#3474c7',id:uid()}],events:[],audit:[]};
+ try{
+  state=sample;
+  const race=makeEvent('徒競走','race','練習'),rank=makeEvent('玉入れ','rank','練習'),match=makeEvent('綱引き','match','練習'),direct=makeEvent('大玉送り（点数）','direct','練習');
+  race.heats.push(makeHeat(6));
+  race.heats.forEach((h,i)=>{h.name='第'+(i+1)+'レース';if(kind!=='blank'){const orders=i===0?[0,1,2,0,1,2]:[1,2,0,0,1,2];h.runners.forEach((r,j)=>{r.teamId=sample.teams[orders[j]].id;r.place=j+1;});}});
+  if(kind!=='blank'){
+   sample.teams.forEach((team,i)=>{rank.results[team.id]=i+1;match.results[team.id]=['win','loss','draw'][i];});
+   const values=[24,kind==='tie'?45:35,30];
+   sample.teams.forEach((team,i)=>{if(kind!=='partial'||i!==2)direct.results[team.id]=values[i];});
+  }
+  sample.events=[race,rank,match,direct];
+  sample.audit=[{time:Date.now(),label:'リハーサルサンプル：'+PRACTICE_SCENARIOS[kind]}];
+  return sample;
+ }finally{state=previous;}
+}
+function validateModeState(d){
+ const clean=validateState(d),practice=clean.rehearsal===true||clean.id.startsWith('rehearsal_');
+ if(rehearsal!==practice)throw Error(rehearsal?'本番データは練習画面では読み込めません。':'リハーサルのデータは本番画面では読み込めません。');
+ if(rehearsal&&!(clean.rehearsal===true&&clean.id.startsWith('rehearsal_')))throw Error('練習データの識別情報が不正です。');
+ return clean;
+}
 function validateState(d){
  const bad=msg=>{throw new Error(msg)};
  if(!d||typeof d!=='object'||Array.isArray(d)||d.schemaVersion!==VERSION)bad('対応していないデータ形式です。');
@@ -100,39 +375,40 @@ function validateState(d){
 let saveError='',bootError='',storageAvailable=true,loadedRevision=null,externalConflict=false;
 function init(){
  let seed=null,stored=null;
- try{const raw=JSON.parse($('#embedded-state').textContent);if(raw)seed=validateState(raw);}catch{bootError='HTMLに含まれるデータを読み込めませんでした。初期設定で開始します。';}
- try{const raw=localStorage.getItem(STORAGE);if(raw){stored=validateState(JSON.parse(raw));loadedRevision=stored.revision;}}catch{storageAvailable=false;bootError='自動保存データを読み込めませんでした。保存・出力からバックアップしてください。';}
+ if(!rehearsal)try{const raw=JSON.parse($('#embedded-state').textContent);if(raw)seed=validateModeState(raw);}catch{bootError='HTMLに含まれるデータを読み込めませんでした。初期設定で開始します。';}
+ try{const raw=localStorage.getItem(STORAGE);if(raw){stored=validateModeState(JSON.parse(raw));loadedRevision=stored.revision;}}catch{storageAvailable=false;bootError=rehearsal?'練習データを読み込めませんでした。新しい練習サンプルで開始します。':'自動保存データを読み込めませんでした。保存・出力からバックアップしてください。';}
  const useSeed=seed&&(!stored||seed.id!==stored.id||seed.updatedAt>stored.updatedAt);
- state=useSeed?seed:stored||seed||defaults();
+ state=useSeed?seed:stored||seed||(rehearsal?makeRehearsalSample('partial'):defaults());
  if(useSeed&&stored)loadedRevision=stored.revision;
  if(!stored||useSeed)persist();
 }
-function included(e){return e.scored&&(e.type!=='race'||state.settings.raceScored);}
+function includedFor(e,data){return e.scored&&(e.type!=='race'||data.settings.raceScored);}
+function included(e){return includedFor(e,state);}
 function rankValues(entries,points,tie,partial=false){
  const places=entries.map(r=>r.place).filter(p=>p!==null&&p>0),counts=new Map();for(const p of places)counts.set(p,(counts.get(p)||0)+1);
  let expected=1;for(const p of [...counts.keys()].sort((a,b)=>a-b)){if(p<expected||(!partial&&p!==expected))return{error:'着順は1位から入力してください。同着の次は人数分の順位を空けます（例：1位・1位・3位）。'};expected=p+counts.get(p);}
  const values={};for(const r of entries){let v=0;if(r.place>0){const n=counts.get(r.place)||1;if(r.place+n-1>points.length)return{error:r.place+'位以降の配点が不足しています。種目設定で配点を追加してください。'};v=tie==='average'?points.slice(r.place-1,r.place-1+n).reduce((a,b)=>a+b,0)/n:points[r.place-1];}values[r.id]=v;}return{values,error:''};
 }
-function heatScore(e,h){
+function heatScore(e,h,data=state){
  const entries=h.runners.filter(r=>r.teamId&&r.place!==null),entered=entries.length;
  const res=rankValues(entries,e.points,e.tie,entered<h.runners.length);
- const totals=Object.fromEntries(state.teams.map(t=>[t.id,0]));
+ const totals=Object.fromEntries(data.teams.map(t=>[t.id,0]));
  if(!res.error)for(const r of entries)totals[r.teamId]+=res.values[r.id];
  return{complete:entered===h.runners.length&&!res.error,entered,values:res.values||{},totals,hasCounted:entered>0&&!res.error,error:res.error||''};
 }
-function eventScore(e){
- const totals=Object.fromEntries(state.teams.map(t=>[t.id,0]));let entered=0,required=state.teams.length,complete=false,error='',unitsDone=0,countedRows=0;
+function eventScore(e,data=state){
+ const totals=Object.fromEntries(data.teams.map(t=>[t.id,0]));let entered=0,required=data.teams.length,complete=false,error='',unitsDone=0,countedRows=0;
  if(e.type==='race'){
-  required=e.heats.reduce((a,h)=>a+h.runners.length,0);for(const h of e.heats){const hs=heatScore(e,h);entered+=hs.entered;if(hs.error)error=hs.error;if(hs.complete)unitsDone++;if(hs.hasCounted){countedRows++;for(const t of state.teams)totals[t.id]+=hs.totals[t.id];}}complete=e.heats.length>0&&unitsDone===e.heats.length;
+  required=e.heats.reduce((a,h)=>a+h.runners.length,0);for(const h of e.heats){const hs=heatScore(e,h,data);entered+=hs.entered;if(hs.error)error=hs.error;if(hs.complete)unitsDone++;if(hs.hasCounted){countedRows++;for(const t of data.teams)totals[t.id]+=hs.totals[t.id];}}complete=e.heats.length>0&&unitsDone===e.heats.length;
  }else{
-  entered=state.teams.filter(t=>e.results[t.id]!==null&&e.results[t.id]!==undefined).length;
-  if(e.type==='rank'){if(entered===required){const res=rankValues(state.teams.map(t=>({id:t.id,place:e.results[t.id]})),e.points,e.tie);error=res.error;complete=!error;if(complete)for(const t of state.teams)totals[t.id]=res.values[t.id];}}
-  else{for(const t of state.teams){const v=e.results[t.id];if(v!==null&&v!==undefined)totals[t.id]=e.type==='match'?e.winPoints[v]:v;}complete=entered===required;}
+  entered=data.teams.filter(t=>e.results[t.id]!==null&&e.results[t.id]!==undefined).length;
+  if(e.type==='rank'){if(entered===required){const res=rankValues(data.teams.map(t=>({id:t.id,place:e.results[t.id]})),e.points,e.tie);error=res.error;complete=!error;if(complete)for(const t of data.teams)totals[t.id]=res.values[t.id];}}
+  else{for(const t of data.teams){const v=e.results[t.id];if(v!==null&&v!==undefined)totals[t.id]=e.type==='match'?e.winPoints[v]:v;}complete=entered===required;}
  }
  const hasCounted=e.type==='race'?countedRows>0:e.type==='rank'?complete:entered>0;
  return{totals,entered,required,complete,error,unitsDone,hasCounted,status:error?'error':complete?'complete':entered?'partial':'empty'};
 }
-function summary(){const totals=Object.fromEntries(state.teams.map(t=>[t.id,0])),reports=new Map();let scored=0,complete=0,partial=0;for(const e of state.events){const report=eventScore(e);reports.set(e.id,report);if(included(e)){scored++;if(report.complete)complete++;else if(report.entered)partial++;for(const t of state.teams)totals[t.id]+=report.totals[t.id];}}for(const k of Object.keys(totals))totals[k]=round(totals[k]);const sorted=[...state.teams].sort((a,b)=>totals[b.id]-totals[a.id]);const ranks=Object.fromEntries(sorted.map(t=>[t.id,1+sorted.filter(other=>totals[other.id]>totals[t.id]).length]));return{totals,reports,scored,complete,partial,sorted,ranks,hasScores:[...reports.entries()].some(([id,r])=>included(state.events.find(e=>e.id===id))&&r.hasCounted)};}
+function summary(data=state){const totals=Object.fromEntries(data.teams.map(t=>[t.id,0])),reports=new Map();let scored=0,complete=0,partial=0;for(const e of data.events){const report=eventScore(e,data);reports.set(e.id,report);if(includedFor(e,data)){scored++;if(report.complete)complete++;else if(report.entered)partial++;for(const t of data.teams)totals[t.id]+=report.totals[t.id];}}for(const k of Object.keys(totals))totals[k]=round(totals[k]);const sorted=[...data.teams].sort((a,b)=>totals[b.id]-totals[a.id]);const ranks=Object.fromEntries(sorted.map(t=>[t.id,1+sorted.filter(other=>totals[other.id]>totals[t.id]).length]));return{totals,reports,scored,complete,partial,sorted,ranks,hasScores:[...reports.entries()].some(([id,r])=>includedFor(data.events.find(e=>e.id===id),data)&&r.hasCounted)};}
 function statusChip(e,r=eventScore(e)){if(!included(e))return'<span class="chip out">得点対象外</span>';return r.error?'<span class="chip bad">要確認</span>':r.complete?'<span class="chip good">'+icon('check')+'入力済み</span>':r.entered?'<span class="chip warn">入力途中</span>':'<span class="chip">未入力</span>';}
 const button=(action,label,kind='',attrs='',i='')=>'<button class="btn '+kind+'" data-action="'+action+'" '+attrs+'>'+(i?icon(i):'')+label+'</button>';
 function notify(message,error=false){const el=$('#toast');el.textContent=message;el.className='toast show'+(error?' error':'');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.className='toast',4000);}
@@ -143,7 +419,10 @@ const HELP_STEPS=[
  {title:'種目と配点を設定する',description:'「設定」で徒競走を得点に含めるかを選び、着順ごとの配点を決めます。玉入れやリレーなども追加し、種目ごとに順位・勝敗・直接入力の方式を選べます。',note:'徒競走の標準配点を変えたら、「登録済みの徒競走にも適用」で既存の種目に反映できます。配点を変えると得点も再計算されます。',target:'settings',link:'種目・配点の設定画面を開く'},
  {title:'徒競走は「1行＝1レース」',description:'表の列は1位〜6位、行は各レースです。それぞれの着順のセルで、入った組を選びます。「レース数」で行をまとめて増やし、レースごとの出走人数も変更できます。',note:'同じ組を複数の着順に入力できます。同着・棄権やレース名は、各行の「詳細」で設定してください。',target:'entry',link:'徒競走の入力画面を開く'},
  {title:'数字キーとTabで続けて入力',description:'セルを選び、画面に表示された組番号の数字キーで組を入力します。Tabで右の着順へ進み、行末の次は次のレースへ移れます。入力したセルから合計得点に反映します。',note:'Shift＋Tabで前のセルへ、0・Deleteで消去できます。組は選択欄からも選べます。数字キーは1〜9に対応しています。',target:'entry',link:'徒競走の入力画面を開く'},
- {title:'合計と入力状況を確認する',description:'画面上部には各組の合計得点が表示されます。「集計表」で種目ごとの内訳と、未入力・入力途中・要確認の種目を確認しましょう。得点を大きく表示することもできます。',note:'入力途中の合計は暫定です。順位方式は全組の順位がそろってから集計します。要確認のレースは「詳細」で修正してください。',target:'results',link:'集計表を開く'},
+ {title:'合計と入力状況を確認する',description:'画面上部には各組の合計得点が表示されます。「集計表」で種目ごとの内訳と、未入力・入力途中・要確認の種目を確認しましょう。得点を大きく表示することもできます。Web版では「観覧用を別画面で開く」から、同じブラウザで保存済み得点を表示できます。',note:'入力途中の合計は暫定です。順位方式は全組の順位がそろってから集計します。要確認のレースは「詳細」で修正してください。',target:'results',link:'集計表を開く'},
+ {title:'本番前にリハーサルする',description:'得点入力の入口から「リハーサルを始める」を選ぶと、架空の赤・白・青組を使って練習できます。入力途中・入力済み・同点優勝・全未入力の4サンプルを選べます。',note:'練習の保存先・観覧画面は本番と別です。練習結果は本番用ファイルとして出力できません。',target:'entry',link:'得点入力の入口を開く'},
+ {title:'発表を操作する',description:'集計表または入口の「発表を操作する」で、待機・途中経過・順位発表・優勝・最終結果・ライブを選びます。優勝時はカウントダウン、紙吹雪、効果音を選択できます。',note:'最終発表は全得点種目の入力完了後。別画面で音を出すには観覧画面側で音を有効にしてください。訂正後は再発表が必要です。',target:'results',link:'集計・発表画面を開く'},
+ {title:'表彰状と結果画像を作る',description:'本番の集計表・保存と出力から「出力内容を選ぶ」を開きます。組別の表彰状（A4横向け）や、全組の結果画像を確認してPNG保存できます。表彰状は印刷も選べます。',note:'全得点種目の入力完了が必要です。得点・順位は集計から反映され、出力しても元のデータは変更されません。練習・観覧専用では出力できません。',target:'results',link:'集計・出力の入口を開く'},
  {title:'バックアップを残して完了',description:'設定と得点はこの端末・ブラウザに自動保存されます。「保存・出力」からJSONバックアップを残すと、別の端末への引き継ぎや復元ができます。',note:'CSV出力・印刷・1枚HTMLの保存にも対応しています。ブラウザのデータを消す前や、作業の区切りにバックアップしましょう。',target:'data',link:'保存・出力を開く'}
 ];
 function shouldShowHelp(){if(helpSeen)return false;try{return localStorage.getItem(HELP_STORAGE)!=='1';}catch{return true;}}
@@ -154,6 +433,9 @@ function helpPreview(index){
  if(index===2)return'<div class="guide-table-wrap"><div class="guide-sample-caption">入力例（実際の得点は変わりません）</div><table class="guide-table"><thead><tr><th scope="col">レース</th>'+Array.from({length:6},(_,i)=>'<th scope="col">'+(i+1)+'位</th>').join('')+'</tr></thead><tbody>'+Array.from({length:2},(_,row)=>'<tr><td>第'+(row+1)+'レース</td>'+Array.from({length:6},(_,i)=>'<td>'+esc(state.teams[(i+row)%state.teams.length].name)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(index===3)return'<div><div class="guide-key-demo"><kbd>1</kbd><span>組を入力</span><kbd>Tab</kbd><span>次の着順へ</span></div><div class="guide-key-legend">'+state.teams.slice(0,3).map((t,i)=>(i+1)+'＝'+esc(t.name)).join('　')+'</div></div>';
  if(index===4){const s=summary();return'<div style="width:100%"><div class="guide-sample-caption">現在の合計得点</div><div class="guide-score-demo">'+state.teams.slice(0,3).map(t=>'<div style="--team:'+t.color+'">'+esc(t.name)+'<strong>'+fmt(s.totals[t.id])+'<small>点</small></strong></div>').join('')+'</div></div>';}
+ if(index===5)return'<div class="guide-workflow"><div>'+icon('folder')+'<strong>本番の入力</strong><small>変更なし</small></div><span aria-hidden="true">／</span><div class="practice-example">'+icon('edit')+'<strong>リハーサル</strong><small>架空データ</small></div><div class="practice-example">'+icon('screen')+'<strong>練習の観覧</strong><small>専用の別画面</small></div></div>';
+ if(index===6)return'<div class="guide-workflow"><div class="screen-example">'+icon('flag')+'<strong>待機</strong><small>発表前</small></div><span aria-hidden="true">›</span><div class="screen-example"><strong style="font-size:25px">5</strong><small>カウントダウン</small></div><span aria-hidden="true">›</span><div class="screen-example">'+icon('trophy')+'<strong>優勝発表</strong><small>全入力完了後</small></div></div>';
+ if(index===7)return'<div class="guide-workflow"><div>'+icon('chart')+'<strong>集計結果</strong><small>確認済みの得点</small></div><span aria-hidden="true">›</span><div>'+icon('trophy')+'<strong>表彰状</strong><small>A4横・PNG</small></div><div>'+icon('file')+'<strong>全組の結果</strong><small>PNG</small></div></div>';
  return'<div class="guide-save-demo"><div>'+icon('download')+'JSONバックアップ</div><div>'+icon('printer')+'CSV・印刷</div><div>'+icon('file')+'HTMLで持ち出す</div></div>';
 }
 function renderHelp(focusId=''){
@@ -165,7 +447,8 @@ function closeHelp(){markHelpSeen();$('#help-dialog').close();}
 function moveHelp(index,focusId='help-next'){if(!Number.isInteger(index)||index<0||index>=HELP_STEPS.length)return;helpStep=index;renderHelp(focusId);}
 function goFromHelp(){const target=HELP_STEPS[helpStep].target;closeHelp();if(presenting){presenting=false;document.body.classList.remove('presentation');}view=target;if(target==='entry'){const race=state.events.find(e=>e.type==='race');if(race)selectedEvent=race.id;}render();}
 function persist(){
- if(externalConflict)return false;
+ if(displayOnly||externalConflict)return false;
+ if(!state||rehearsal!==(state.rehearsal===true||state.id.startsWith('rehearsal_'))){saveError='データ区分が一致しません';return false;}
  try{const raw=localStorage.getItem(STORAGE);if(raw){const current=JSON.parse(raw);if(loadedRevision&&current.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';return false;}}
   localStorage.setItem(STORAGE,JSON.stringify(state));loadedRevision=state.revision;storageAvailable=true;saveError='';return true;
  }catch{saveError='自動保存できません';storageAvailable=false;return false;}
@@ -182,18 +465,147 @@ function perform(label,fn,{renderAll=true,merge=''}={}){
  lastMerge=merge;lastMergeTime=now;if(renderAll)render();else{renderSummary();updateSaveStatus();renderNotices();}return true;
 }
 function renderIcons(){for(const el of $$('[data-icon]'))el.innerHTML=icon(el.dataset.icon);}
-function renderNotices(){let html='';if(externalConflict)html='<div class="notice error">'+icon('alert')+'<div>別の画面で得点が更新されました。この画面の入力を止めています。'+button('reload-external','最新のデータを読み込む','small')+'</div></div>';else if(!storageAvailable)html='<div class="notice error">'+icon('alert')+'<div>このブラウザでは自動保存ができません。<strong>「保存・出力」からバックアップしてください。</strong></div></div>';else if(bootError)html='<div class="notice">'+icon('alert')+'<div>'+esc(bootError)+'</div></div>';$('#global-notice').innerHTML=html;}
+function renderNotices(){let html='';if(externalConflict)html='<div class="notice error">'+icon('alert')+'<div>別の画面で得点が更新されました。この画面の入力を止めています。'+button('reload-external','最新のデータを読み込む','small')+'</div></div>';else if(!storageAvailable)html='<div class="notice error">'+icon('alert')+'<div>このブラウザでは自動保存ができません。<strong>'+(rehearsal?'練習データはこの画面内のみで使えます。':'「保存・出力」からバックアップしてください。')+'</strong></div></div>';else if(bootError)html='<div class="notice">'+icon('alert')+'<div>'+esc(bootError)+'</div></div>';$('#global-notice').innerHTML=html;}
 function dateText(){if(!state.settings.date)return'日付未設定';const d=new Date(state.settings.date+'T00:00:00');return Number.isNaN(d.getTime())?state.settings.date:d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});}
+function nextPending(s=summary()){
+ const eligible=state.events.filter(included);
+ return eligible.find(e=>s.reports.get(e.id).error)||eligible.find(e=>!s.reports.get(e.id).complete)||null;
+}
+function actionCard(action,title,desc,preview,primary=false,attrs=''){
+ return '<button type="button" class="action-card '+(primary?'main':'')+'" data-action="'+action+'" '+attrs+'><span class="action-preview" aria-hidden="true">'+preview+'</span><strong>'+esc(title)+'<span aria-hidden="true">›</span></strong><small>'+esc(desc)+'</small></button>';
+}
+function renderPracticeBanner(){
+ if(!rehearsal)return;
+ const host=$('#practice-banner');
+ host.innerHTML='<div class="practice-head"><strong>リハーサル中 ／ 本番とは別のデータ</strong>'+button('practice-close','練習タブを閉じる','small')+'</div><p>架空の得点で入力・訂正・観覧・発表を試せます。本番への反映や本番用ファイルの出力はできません。サンプルを選ぶと練習データだけが置き換わります。</p><div class="action-row">'+Object.entries(PRACTICE_SCENARIOS).map(([k,label])=>button('practice-reset',label,k==='complete'?'primary':'','data-sample="'+k+'"')).join('')+'</div>';
+}
+function renderActions(s){
+ const host=$('#quick-actions');if(view!=='entry'){host.innerHTML='';return;}
+ const pending=nextPending(s),report=pending?s.reports.get(pending.id):null;
+ const inputPreview='<i class="mini-red">1位</i><i class="mini-blue">2位</i><i>入力</i>';
+ const resultPreview='<i class="mini-tick">合計</i><i class="mini-bar"></i><i class="mini-bar short"></i>';
+ const displayPreview='<i class="mini-board">得点</i><i class="mini-red">赤</i><i class="mini-white">白</i>';
+ const settingPreview='<i>組編成</i><i>配点</i>';
+ let cards=pending?actionCard('next-pending',report.error?'要確認の種目を開く':'次の未入力を開く',pending.name+' ／ '+(report.error?'入力内容を確認':report.entered+'/'+report.required+' 入力'),inputPreview,true):
+ !state.events.length?actionCard('new-event','種目を登録する','最初のプログラムを作成',inputPreview,true):
+ actionCard('nav','集計表を確認する',s.scored?'全得点種目の入力完了':'得点対象の種目を確認',resultPreview,true,'data-view="results" data-quick');
+ if(pending||!state.events.length)cards+=actionCard('nav','集計表を確認する','得点の内訳・順位を確認',resultPreview,false,'data-view="results" data-quick');
+ if(/^https?:$/.test(location.protocol)){
+  cards+='<a class="action-card" href="'+DISPLAY_HREF+'" target="_blank" rel="noopener"><span class="action-preview" aria-hidden="true">'+displayPreview+'</span><strong>観覧用を別画面で開く<span aria-hidden="true">↗</span></strong><small>同じブラウザの保存済み得点を表示</small></a>';
+ }else cards+=actionCard('presentation','得点を大きく表示する','この画面を観覧用に切り替え',displayPreview);
+ cards+=actionCard('announce-open','発表を操作する','途中経過・順位・優勝の発表','<i class="mini-board">発表</i><i class="mini-tick">1位</i>');
+ cards+=actionCard('nav','組・種目・配点を設定する','運動会の前に準備',settingPreview,false,'data-view="settings" data-quick');
+ if(!rehearsal)cards+='<a class="action-card" href="#scoreboard-rehearsal" target="_blank" rel="noopener"><span class="action-preview" aria-hidden="true"><i class="mini-board">練習</i><i class="mini-tick">本番と別</i></span><strong>リハーサルを始める<span aria-hidden="true">↗</span></strong><small>架空の得点で入力・発表を練習</small></a>';
+ const html='<div class="action-grid">'+cards+'</div>';if(host.innerHTML!==html)host.innerHTML=html;
+}
+const OPS_MANUAL=[
+ ['rules','組編成・種目・配点を担当者と照合した'],
+ ['backup','本番の設定・結果のバックアップを別の場所に保管した'],
+ ['display','観覧用画面を学校の機材で表示確認した'],
+ ['rehearsal','入力・訂正・発表を練習した'],
+ ['handoff','集計・放送・確認担当と発表手順を共有した']
+];
+// Manual readiness checks are memory-only, scoped to the configuration.
+function opsConfigFingerprint(){
+ return JSON.stringify([state.id,state.settings,state.teams,state.events.map(e=>[e.id,e.name,e.grade,e.type,e.scored,e.points,e.tie,e.winPoints,e.heats.map(h=>[h.id,h.name,h.runners.length])])]);
+}
+function syncOpsScope(){const key=opsConfigFingerprint();if(key!==opsScope){opsScope=key;opsManual.clear();}}
+function opsInspection(s=summary()){
+ const counts={error:0,empty:0,partial:0,complete:0,excluded:0},items=[];
+ state.events.forEach((e,index)=>{
+  const r=s.reports.get(e.id),eligible=included(e),status=!eligible?'excluded':r.error?'error':r.complete?'complete':r.entered?'partial':'empty';counts[status]++;
+  const heatIssues=e.type==='race'?e.heats.map((h,i)=>{
+   const hs=heatScore(e,h);return{id:h.id,name:h.name||'第'+(i+1)+'レース',index:i,entered:hs.entered,required:h.runners.length,error:hs.error,complete:hs.complete};
+  }).filter(h=>!h.complete||h.error):[];
+  const missing=e.type==='race'?[]:state.teams.filter(t=>e.results[t.id]===null||e.results[t.id]===undefined).map(t=>t.name);
+  const details=e.type==='race'?(e.heats.length?r.unitsDone+' / '+e.heats.length+'レース入力済み':'レースが登録されていません'):r.entered+' / '+r.required+'組入力済み';
+  items.push({id:e.id,index,name:e.name,grade:e.grade,type:e.type,status,eligible,error:r.error||'',entered:r.entered,required:r.required,details,heatIssues,missing});
+ });
+ const order={error:0,empty:1,partial:2,complete:3,excluded:4};
+ items.sort((a,b)=>order[a.status]-order[b.status]||a.index-b.index);
+ return{counts,items,remaining:counts.error+counts.empty+counts.partial,scored:s.scored,complete:s.complete};
+}
+function opsStorageStatus(){
+ if(externalConflict)return {status:'error',detail:'別画面の更新があります。最新データを読み込んで確認してください。'};
+ if(saveError||!storageAvailable)return {status:'error',detail:'自動保存に問題があります。操作を続ける前に保存状態を確認してください。'};
+ try{
+  const raw=localStorage.getItem(STORAGE),saved=raw?validateModeState(JSON.parse(raw)):null;
+  if(saved&&saved.id===state.id&&saved.revision===state.revision)return {status:'ok',detail:'この画面のデータと端末内の保存済みデータが一致しています。'};
+ }catch{return {status:'error',detail:'端末内の保存データを確認できません。'};}
+ return {status:'warn',detail:'現在のデータが保存済みであることを確認できません。'};
+}
+function opsReadiness(s=summary()){
+ const duplicate=state.teams.length!==new Set(state.teams.map(t=>t.name.trim())).size;
+ const noRace=state.events.filter(e=>included(e)&&e.type==='race'&&!e.heats.length);
+ const short=state.events.filter(e=>included(e)&&(e.type==='rank'&&e.points.length<state.teams.length||e.type==='race'&&e.heats.some(h=>h.runners.length>e.points.length)));
+ return [
+ {label:'開催情報',status:state.settings.date&&state.settings.school?'ok':'warn',detail:state.settings.date&&state.settings.school?'学校名・開催日が設定されています。':'学校名・開催日が未設定です。必要に応じて設定してください。',action:'settings'},
+ {label:'組の編成',status:duplicate?'warn':'ok',detail:duplicate?'同じ名前の組があります。表示や集計の読み間違いを防ぐため確認してください。':state.teams.length+'組が登録されています。',action:'settings'},
+ {label:'得点対象の種目',status:!s.scored||noRace.length?'error':'ok',detail:!s.scored?'得点対象の種目がありません。':noRace.length?'レース未登録の種目：'+noRace.map(e=>e.name).join('、'):s.scored+'種目が集計対象です。',action:'settings'},
+ {label:'配点の確認',status:short.length?'warn':'ok',detail:short.length?'人数に対して配点が少ない種目：'+short.map(e=>e.name).join('、')+'。設定と同着ルールを確認してください。':'登録人数分の配点があります。配点の正しさは担当者が照合してください。',action:'settings'},
+ {label:'端末内の保存状態',...opsStorageStatus(),action:rehearsal?'review':'data'}
+ ];
+}
+function opsStatusName(status){return({error:'要確認',empty:'未入力',partial:'入力途中',complete:'入力済み',excluded:'得点対象外',ok:'確認済み',warn:'確認推奨'})[status]||'要確認';}
+function opsBadge(status){return '<span class="ops-status '+(status==='error'?'error':['warn','empty','partial','excluded'].includes(status)?'warn':'')+'">'+opsStatusName(status)+'</span>';}
+function opsShortcut(action,title,detail,iconName,attention=false){
+ return '<button class="ops-shortcut '+(attention?'attention':'')+'" data-action="'+action+'" type="button"><span class="ops-icon">'+icon(iconName)+'</span><span class="ops-copy"><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="ops-chevron" aria-hidden="true">›</span></button>';
+}
+function renderOpsStrip(s){
+ if(displayOnly)return;
+ const host=$('#ops-strip');if(!host)return;
+ if(view!=='entry'&&view!=='results'&&view!=='settings'){host.innerHTML='';return;}
+ syncOpsScope();const review=opsInspection(s),ready=opsReadiness(s),warnings=ready.filter(x=>x.status!=='ok').length;
+ const html=opsShortcut('ops-ready','本番前の準備を確認',opsManual.size+' / '+OPS_MANUAL.length+'項目を確認'+(warnings?' ／ 設定・保存 '+warnings+'件要確認':''),'settings',warnings>0)+
+ opsShortcut('ops-review','未入力・要確認を点検',review.scored?review.complete+' / '+review.scored+'種目入力済み ／ 残り '+review.remaining+'件':'得点対象の種目がありません','check',review.remaining>0||!review.scored);
+ if(host.innerHTML!==html)host.innerHTML=html;
+}
+function opsReviewMarkup(s){
+ const r=opsInspection(s),c=r.counts,visible=r.items.filter(e=>opsShowAll||['error','empty','partial'].includes(e.status));
+ return '<p class="ops-intro">得点対象の種目を点検します。0点・棄権を入力済みとして扱い、得点対象外は未入力件数に含めません。集計内容は変更しません。</p><div class="ops-counts">'+[['要確認',c.error],['未入力',c.empty],['入力途中',c.partial],['入力済み',c.complete]].map(([label,n])=>'<div class="ops-count"><strong>'+n+'</strong><span>'+label+'</span></div>').join('')+'</div><div class="action-row" style="margin-bottom:12px"><button type="button" class="score-choice" data-action="ops-filter" data-value="pending" aria-pressed="'+(!opsShowAll)+'">未入力・要確認だけ</button><button type="button" class="score-choice" data-action="ops-filter" data-value="all" aria-pressed="'+opsShowAll+'">全種目を見る</button><span class="muted">対象外 '+c.excluded+'件</span></div>'+
+ (!r.scored?'<div class="ops-empty">得点対象の種目がありません。設定を確認してください。</div>':r.remaining===0?'<div class="ops-empty">全得点種目の入力が完了しています。配点と順位を確認してから発表してください。</div>':'')+
+ '<div class="ops-event-list">'+visible.map(e=>'<article class="ops-event '+(e.status==='error'?'error':'')+'"><div class="ops-event-head"><strong>'+String(e.index+1).padStart(2,'0')+' '+esc(e.name)+(e.grade?' ／ '+esc(e.grade):'')+'</strong>'+opsBadge(e.status)+'</div><p>'+esc(e.details)+'</p>'+(e.error?'<p class="ops-error-text">'+esc(e.error)+'</p>':'')+(e.missing.length?'<p>未入力の組：'+esc(e.missing.join('、'))+'</p>':'')+e.heatIssues.map(h=>'<div class="ops-heat"><div class="ops-heat-copy"><strong>'+esc(h.name)+'</strong> ／ '+h.entered+' / '+h.required+'人'+(h.error?'<p class="ops-error-text">'+esc(h.error)+'</p>':'')+'</div>'+button('ops-jump-heat','このレースを確認','small','data-id="'+e.id+'" data-heat="'+h.id+'"')+'</div>').join('')+'<div class="action-row">'+button('ops-jump-event','種目の入力画面を開く','soft small','data-id="'+e.id+'"','edit')+'</div></article>').join('')+'</div>';
+}
+function opsReadyMarkup(s){
+ syncOpsScope();const checks=opsReadiness(s);
+ return '<p class="ops-intro">運動会の準備に使う点検表です。自動確認と担当者による確認は別です。チェックはこのタブ内だけで保持し、設定の変更や再読み込みでリセットします。発表の許可条件には影響しません。</p><section class="ops-group"><h3>設定・保存の自動点検</h3><p class="ops-desc">アプリの状態から確認できる項目。学校の実際の運営ルールとの一致は担当者が確認してください。</p>'+checks.map(c=>'<div class="ops-check-row">'+opsBadge(c.status)+'<div class="ops-check-copy"><strong>'+esc(c.label)+'</strong><small>'+esc(c.detail)+'</small></div>'+button('ops-nav',c.action==='settings'?'設定を開く':c.action==='data'?'保存画面を開く':'入力点検へ','small','data-target="'+c.action+'"')+'</div>').join('')+'</section><section class="ops-group"><h3>担当者による確認 <span id="ops-manual-count">'+opsManual.size+' / '+OPS_MANUAL.length+'</span></h3><p class="ops-desc">'+(rehearsal?'練習中の確認項目です。本番の完了を意味しません。':'実際に確認できた項目だけにチェックしてください。')+'</p>'+OPS_MANUAL.map(([key,label])=>'<label class="ops-manual"><input type="checkbox" data-ops-check="'+key+'" '+(opsManual.has(key)?'checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</section><div class="action-row">'+button('ops-manual-reset','確認チェックを外す','small')+(rehearsal?'':'<a class="btn soft" href="#scoreboard-rehearsal" target="_blank" rel="noopener">練習画面を開く ↗</a>')+'</div>';
+}
+function renderOpsDialog(){
+ const dialog=$('#ops-dialog'),s=summary();
+ if(!dialog)return;
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">EVENT DAY CHECK</div><h2 id="ops-title">'+(opsMode==='ready'?'本番前の準備チェック':'未入力・要確認の点検')+'</h2></div>'+button('ops-close','閉じる','small','','close')+'</div><div class="dialog-body">'+(rehearsal?practiceBadge():'')+'<div class="action-row" style="margin-bottom:15px"><button type="button" class="score-choice" data-action="ops-tab" data-value="ready" aria-pressed="'+(opsMode==='ready')+'">準備チェック</button><button type="button" class="score-choice" data-action="ops-tab" data-value="review" aria-pressed="'+(opsMode==='review')+'">入力点検</button></div>'+(opsMode==='ready'?opsReadyMarkup(s):opsReviewMarkup(s))+'</div><div class="dialog-foot">'+button('ops-close','閉じる','primary')+'</div>';
+}
+function openOpsDialog(mode){opsMode=mode;opsShowAll=false;renderOpsDialog();const dialog=$('#ops-dialog');if(!dialog.open)dialog.showModal();}
+function setOpsManual(key,checked){syncOpsScope();if(!OPS_MANUAL.some(x=>x[0]===key))return false;if(checked)opsManual.add(key);else opsManual.delete(key);return true;}
+function jumpOpsEvent(id,heatId=''){
+ const e=getEvent(id);if(!e)return;$('#ops-dialog').close();selectedEvent=id;view='entry';render();
+ if(heatId){const h=e.heats.find(h=>h.id===heatId);if(h){openHeat(e,h);return;}}
+ focusEntry(e);
+}
+function focusEntry(e){
+ const panel=$('.entry-panel');if(!panel)return;
+ const r=eventScore(e);let target=null;
+ if(e.type==='race'){
+  const h=e.heats.find(h=>heatScore(e,h).error);
+  if(h)target=$('[data-action="heat-details"][data-heat="'+h.id+'"]');
+  if(!target)target=$$('select[data-field="race-cell"]:not(:disabled)').find(el=>el.value==='');
+  if(!target&&!r.complete){const incomplete=e.heats.find(h=>!heatScore(e,h).complete);if(incomplete)target=$('[data-action="heat-details"][data-heat="'+incomplete.id+'"]');}
+ }else target=$$('.score-choice.is-empty[aria-pressed="true"]').at(0)||$$('[data-field="event-result"]').find(el=>el.value==='');
+ if(!target){target=panel.querySelector('h2');target?.setAttribute('tabindex','-1');}
+ target?.focus({preventScroll:true});target?.scrollIntoView({block:'center',inline:'nearest'});
+}
 function renderSummary(){
  const s=summary(),max=Math.max(...Object.values(s.totals),1);
  $('#summary').innerHTML='<div class="summary-heading"><strong>現在の合計得点 <span class="chip '+(s.scored&&s.complete===s.scored?'good':'')+'">'+(s.scored&&s.complete===s.scored?'全種目入力済み':'暫定')+'</span></strong><span>得点種目 '+s.complete+' / '+s.scored+' 入力済み</span></div><div class="score-cards">'+state.teams.map(t=>'<div class="score-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="score-bottom"><span class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'— 位')+'</span><span>'+state.events.filter(e=>included(e)&&s.reports.get(e.id).hasCounted).length+'種目集計</span></div><div class="progress-line"><span style="width:'+(s.totals[t.id]/max*100)+'%"></span></div></div>').join('')+'</div>';
+ renderActions(s);
+ renderOpsStrip(s);
  if(presenting)renderPresentation();
 }
 function render(){
  if(!state.events.some(e=>e.id===selectedEvent))selectedEvent=state.events[0]?.id||'';
  const labels={entry:'得点入力',results:'集計表',settings:'設定',data:'保存・出力'};$('#current-page').textContent=labels[view];for(const b of $$('.nav button')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false');}
  $('#meeting-title').textContent=state.settings.title||'運動会';$('#meeting-subtitle').textContent=state.settings.school||'みんなのがんばりを、得点に。';$('#meeting-date').innerHTML='<strong>'+esc(dateText())+'</strong>'+state.teams.length+'組 / '+state.events.length+'種目';
- renderSummary();renderNotices();$('#view').innerHTML=view==='entry'?renderEntry():view==='results'?renderResults():view==='settings'?renderSettings():renderData();$('#print-heading').innerHTML='<h1>'+esc(state.settings.title)+' 得点集計表</h1><p>'+esc(state.settings.school)+'　'+esc(dateText())+'　作成：'+esc(new Date().toLocaleString('ja-JP'))+'</p>';updateSaveStatus();renderIcons();
+ renderPracticeBanner();renderSummary();renderNotices();$('#view').innerHTML=view==='entry'?renderEntry():view==='results'?renderResults():view==='settings'?renderSettings():renderData();$('#print-heading').innerHTML='<h1>'+esc(state.settings.title)+' 得点集計表</h1><p>'+esc(state.settings.school)+'　'+esc(dateText())+'　作成：'+esc(new Date().toLocaleString('ja-JP'))+'</p>';updateSaveStatus();renderIcons();
 }
 function teamOptions(value){return'<option value="">組を選択</option>'+state.teams.map(t=>'<option value="'+t.id+'" '+(value===t.id?'selected':'')+'>'+esc(t.name)+'</option>').join('');}
 function placeOptions(value,n){return'<option value="" '+(value===null||value===undefined?'selected':'')+'>未入力</option>'+Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'" '+(value===i+1?'selected':'')+'>'+(i+1)+'位</option>').join('')+'<option value="0" '+(value===0?'selected':'')+'>棄権・失格（0点）</option>';}
@@ -239,6 +651,11 @@ function openHeat(e,h){
  heatDraft={eventId:e.id,heat:clone(h)};const hi=e.heats.indexOf(h);
  $('#heat-dialog').innerHTML='<form id="heat-form"><div class="dialog-head"><h2 id="heat-dialog-title">第'+(hi+1)+'レースの詳細</h2><button type="button" class="btn icon-only" data-action="close-heat-dialog" aria-label="閉じる">'+icon('close')+'</button></div><div class="dialog-body"><div class="field"><label for="heat-name">レース名（任意）</label><input id="heat-name" name="heatName" maxlength="60" value="'+esc(h.name)+'" placeholder="例：男子 第1レース"></div><p class="muted" style="font-size:11px;margin-top:14px">同着は1位・1位・3位のように設定します。棄権・失格は0点です。所属組だけ入力していた結果もここで確認できます。</p><div class="heat-detail-grid head"><span>番号</span><span>所属組</span><span>着順</span></div>'+h.runners.map((r,i)=>'<div class="heat-detail-grid"><span class="muted">'+(i+1)+'</span><select name="team-'+i+'" aria-label="出走者'+(i+1)+'の所属組">'+teamOptions(r.teamId)+'</select><select name="place-'+i+'" aria-label="出走者'+(i+1)+'の着順">'+placeOptions(r.place,h.runners.length)+'</select></div>').join('')+'<p class="dialog-error" id="heat-dialog-error" role="alert"></p></div><div class="dialog-foot">'+button('remove-heat','レースを削除','small danger','type="button" data-id="'+e.id+'" data-heat="'+h.id+'"')+'<button type="button" class="btn" data-action="close-heat-dialog">キャンセル</button><button type="submit" class="btn primary">保存</button></div></form>';$('#heat-dialog').showModal();
 }
+function resultChoices(e,t,v){
+ const options=e.type==='rank'?[...Array.from({length:state.teams.length},(_,i)=>[String(i+1),(i+1)+'位']),['0','棄権・失格']]:[['win','勝ち'],['draw','引き分け'],['loss','負け']];
+ options.push(['','未入力']);
+ return '<div class="score-choices" role="group" aria-label="'+esc(t.name)+(e.type==='rank'?'の順位':'の勝敗')+'">'+options.map(([value,label])=>'<button type="button" class="score-choice '+(value===''?'is-empty':'')+'" data-action="set-result" data-id="'+e.id+'" data-team="'+t.id+'" data-value="'+value+'" aria-pressed="'+(String(v??'')===value)+'">'+label+'</button>').join('')+'</div>';
+}
 function renderEntry(){
  const e=state.events.find(e=>e.id===selectedEvent);
  const list='<aside class="panel program-panel"><div class="panel-head"><h3>プログラム</h3>'+button('new-event','追加','small','', 'plus')+'</div><div class="program-list">'+state.events.map((ev,i)=>'<button class="program-item '+(selectedEvent===ev.id?'active':'')+'" data-action="select-event" data-id="'+ev.id+'"><span class="program-no">'+String(i+1).padStart(2,'0')+'</span><span class="program-info"><span class="program-title">'+esc(ev.name)+'</span><span class="program-meta">'+(ev.grade?'<span class="chip">'+esc(ev.grade)+'</span>':'')+statusChip(ev)+'</span></span></button>').join('')+'</div><div class="program-footer">'+state.events.length+'種目登録 / '+summary().scored+'種目が得点対象</div></aside>';
@@ -246,24 +663,63 @@ function renderEntry(){
  const r=eventScore(e),count=state.events.indexOf(e)+1;
  let input='';
  if(e.type==='race')input=renderRaceSheet(e);
- else input='<div class="entry-columns"><span>組</span><span>'+({rank:'順位',match:'結果',direct:'点数'}[e.type])+'</span><span>加算得点</span></div>'+state.teams.map(t=>{const v=e.results[t.id]??null;const attrs='data-field="event-result" data-id="'+e.id+'" data-team="'+t.id+'" aria-label="'+esc(t.name)+' '+({rank:'順位',match:'勝敗',direct:'得点'}[e.type])+'"';let field=e.type==='direct'?'<input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="未入力" value="'+(v===null?'':v)+'" '+attrs+'>':e.type==='rank'?'<select '+attrs+'>'+placeOptions(v,state.teams.length)+'</select>':'<select '+attrs+'><option value="">未入力</option>'+['win','draw','loss'].map((k,i)=>'<option value="'+k+'" '+(v===k?'selected':'')+'>'+['勝ち','引き分け','負け'][i]+'</option>').join('')+'</select>';return'<div class="team-entry-row"><span class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span>'+field+'<strong>'+((e.type==='rank'&&!r.complete)||v===null?'—':fmt(r.totals[t.id])+'<small>点</small>')+'</strong></div>';}).join('');
- const tip=e.type==='race'?'列が着順、行がレースです。各着順のセルで組を選び、Tabキーで次のセルへ進めます。':e.type==='rank'?'全組の順位がそろうと集計します。同着の次は人数分の順位を空けてください。':'入力した組から合計に加算します。0点の場合も「0」または「負け」を入力してください。';
- return'<div class="entry-layout '+(e.type==='race'?'race-layout':'')+'">'+list+'<section class="panel entry-panel"><div class="panel-head"><div><div class="entry-title"><span class="program-no">'+String(count).padStart(2,'0')+'</span><h2>'+esc(e.name)+'</h2></div><p>'+(e.grade?esc(e.grade)+' / ':'')+typeNames[e.type]+'方式</p></div><div class="action-row"><span id="entry-status">'+statusChip(e,r)+'</span>'+button('clear-event','入力を消す','small','data-id="'+e.id+'"')+'</div></div><div class="panel-body">'+(!included(e)?'<div class="notice">'+icon('alert')+'<span>この種目は得点対象外です。入力した結果は保存されますが、合計には加算されません。</span></div>':'')+ruleHtml(e)+'<p class="muted" style="font-size:11px;margin-bottom:16px">'+tip+'</p>'+input+(r.error&&e.type!=='race'?'<div class="notice error" style="margin-top:16px">'+icon('alert')+esc(r.error)+'</div>':'')+(e.note?'<div class="notice info" style="margin-top:18px">'+icon('file')+'<span>'+esc(e.note)+'</span></div>':'')+'<div class="entry-foot"><span id="entry-progress">'+(e.type==='race'?r.unitsDone+' / '+e.heats.length+'レース入力済み':r.entered+' / '+r.required+'組入力')+'</span><span>入力内容は自動保存されます</span></div></div></section></div>';
+ else input='<div class="entry-columns"><span>組</span><span>'+({rank:'順位',match:'結果',direct:'点数'}[e.type])+'</span><span>加算得点</span></div>'+state.teams.map(t=>{const v=e.results[t.id]??null;const attrs='data-field="event-result" data-id="'+e.id+'" data-team="'+t.id+'" aria-label="'+esc(t.name)+' '+({rank:'順位',match:'勝敗',direct:'得点'}[e.type])+'"';let field=e.type==='direct'?'<input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="未入力" value="'+(v===null?'':v)+'" '+attrs+'>':e.type==='rank'?'<select '+attrs+'>'+placeOptions(v,state.teams.length)+'</select>':'<select '+attrs+'><option value="">未入力</option>'+['win','draw','loss'].map((k,i)=>'<option value="'+k+'" '+(v===k?'selected':'')+'>'+['勝ち','引き分け','負け'][i]+'</option>').join('')+'</select>';if(e.type==='match'||(e.type==='rank'&&state.teams.length<=6))field=resultChoices(e,t,v);return'<div class="team-entry-row"><span class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span>'+field+'<strong>'+((e.type==='rank'&&!r.complete)||v===null?'—':fmt(r.totals[t.id])+'<small>点</small>')+'</strong></div>';}).join('');
+ const tip=e.type==='race'?'列が着順、行がレースです。各着順のセルで組を選び、Tabキーで次のセルへ進めます。':e.type==='rank'?'全組の順位がそろうと集計します。同着の次は人数分の順位を空けてください。':e.type==='direct'?'点数は入力を確定すると加算します。0点も「0」と入力してください。':'勝敗を選ぶと合計に加算します。';
+ return'<div class="entry-layout '+(e.type==='race'?'race-layout':'')+'">'+list+'<section class="panel entry-panel"><div class="panel-head"><div><div class="entry-title"><span class="program-no">'+String(count).padStart(2,'0')+'</span><h2>'+esc(e.name)+'</h2></div><p>'+(e.grade?esc(e.grade)+' / ':'')+typeNames[e.type]+'方式</p></div><div class="action-row"><span id="entry-status">'+statusChip(e,r)+'</span>'+button('clear-event','この種目の入力を消す','small danger','data-id="'+e.id+'"')+'</div></div><div class="panel-body">'+(!included(e)?'<div class="notice">'+icon('alert')+'<span>この種目は得点対象外です。入力した結果は保存されますが、合計には加算されません。</span></div>':'')+ruleHtml(e)+'<p class="muted" style="font-size:11px;margin-bottom:16px">'+tip+'</p>'+input+(r.error&&e.type!=='race'?'<div class="notice error" style="margin-top:16px">'+icon('alert')+esc(r.error)+'</div>':'')+(e.note?'<div class="notice info" style="margin-top:18px">'+icon('file')+'<span>'+esc(e.note)+'</span></div>':'')+'<div class="entry-foot"><span id="entry-progress">'+(e.type==='race'?r.unitsDone+' / '+e.heats.length+'レース入力済み':r.entered+' / '+r.required+'組入力')+'</span><span>入力内容は自動保存されます</span></div></div></section></div>';
 }
-function renderResults(){const s=summary();return'<div class="stack"><section class="ranking-section"><div class="section-head"><div><h2>総合順位</h2><p>'+((s.scored&&s.complete===s.scored)?'すべての得点種目が入力済みです。':'入力済みの得点をもとにした暫定順位です。')+'</p></div>'+button('presentation','得点表示','small','','screen')+'</div><div class="ranking-grid">'+s.sorted.map(t=>'<div class="rank-card '+(s.hasScores&&s.ranks[t.id]===1?'first':'')+'"><div class="rank-medal">'+(s.hasScores?s.ranks[t.id]:'—')+'<small style="font-size:10px">位</small></div><div><div class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score">'+fmt(s.totals[t.id])+'<small>点</small></div></div></div>').join('')+'</div></section><section class="panel results-panel"><div class="panel-head"><div><h2>種目別の得点一覧</h2><p>組ごとの内訳と入力状況を確認できます。</p></div><div class="action-row">'+button('csv','CSV','small','','download')+button('print','印刷','small','','printer')+'</div></div><div class="table-wrap"><table class="results-table"><thead><tr><th>種目</th><th>入力状況</th>'+state.teams.map(t=>'<th><span class="table-team" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span></th>').join('')+'</tr></thead><tbody>'+state.events.map((e,i)=>{const r=s.reports.get(e.id);return'<tr class="'+(included(e)?'':'excluded')+'"><td><button class="link-btn no-print" data-action="select-event" data-id="'+e.id+'">'+String(i+1).padStart(2,'0')+' '+esc(e.name)+'</button><span class="print-only" style="margin:0">'+(i+1)+' '+esc(e.name)+'</span>'+(e.grade?'<small>'+esc(e.grade)+'</small>':'')+'</td><td>'+statusChip(e,r)+(e.type==='race'?'<small>'+r.unitsDone+'/'+e.heats.length+'レース</small>':'')+'</td>'+state.teams.map(t=>'<td>'+(!included(e)?'対象外':!r.hasCounted?'—':fmt(r.totals[t.id]))+'</td>').join('')+'</tr>';}).join('')+'<tr class="total-row"><th>合計得点</th><td>'+(s.scored&&s.complete===s.scored?'入力済み':'暫定')+'</td>'+state.teams.map(t=>'<td>'+fmt(s.totals[t.id])+'</td>').join('')+'</tr></tbody></table></div><div class="legend"><span>—：集計できる結果が未入力</span><span>0：入力済みの0点</span><span>対象外：合計に加算しない種目</span></div></section></div>';}
+function renderResults(){const s=summary();return'<div class="stack">'+awardEntryHtml(s)+'<section class="ranking-section"><div class="section-head"><div><h2>総合順位</h2><p>'+((s.scored&&s.complete===s.scored)?'すべての得点種目が入力済みです。':'入力済みの得点をもとにした暫定順位です。')+'</p></div>'+button('announce-open','発表を操作する','primary','','trophy')+button('presentation','得点表示','small','','screen')+'</div><div class="ranking-grid">'+s.sorted.map(t=>'<div class="rank-card '+(s.hasScores&&s.ranks[t.id]===1?'first':'')+'"><div class="rank-medal">'+(s.hasScores?s.ranks[t.id]:'—')+'<small style="font-size:10px">位</small></div><div><div class="team-name" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score">'+fmt(s.totals[t.id])+'<small>点</small></div></div></div>').join('')+'</div></section><section class="panel results-panel"><div class="panel-head"><div><h2>種目別の得点一覧</h2><p>組ごとの内訳と入力状況を確認できます。</p></div><div class="action-row">'+(rehearsal?'<span class="chip">練習用 ／ 出力不可</span>':button('csv','CSV','small','','download')+button('print','印刷','small','','printer'))+'</div></div><div class="table-wrap"><table class="results-table"><thead><tr><th>種目</th><th>入力状況</th>'+state.teams.map(t=>'<th><span class="table-team" style="--team:'+t.color+'"><span class="team-dot"></span>'+esc(t.name)+'</span></th>').join('')+'</tr></thead><tbody>'+state.events.map((e,i)=>{const r=s.reports.get(e.id);return'<tr class="'+(included(e)?'':'excluded')+'"><td><button class="link-btn no-print" data-action="select-event" data-id="'+e.id+'">'+String(i+1).padStart(2,'0')+' '+esc(e.name)+'</button><span class="print-only" style="margin:0">'+(i+1)+' '+esc(e.name)+'</span>'+(e.grade?'<small>'+esc(e.grade)+'</small>':'')+'</td><td>'+statusChip(e,r)+(e.type==='race'?'<small>'+r.unitsDone+'/'+e.heats.length+'レース</small>':'')+'</td>'+state.teams.map(t=>'<td>'+(!included(e)?'対象外':!r.hasCounted?'—':fmt(r.totals[t.id]))+'</td>').join('')+'</tr>';}).join('')+'<tr class="total-row"><th>合計得点</th><td>'+(s.scored&&s.complete===s.scored?'入力済み':'暫定')+'</td>'+state.teams.map(t=>'<td>'+fmt(s.totals[t.id])+'</td>').join('')+'</tr></tbody></table></div><div class="legend"><span>—：集計できる結果が未入力</span><span>0：入力済みの0点</span><span>対象外：合計に加算しない種目</span></div></section></div>';}
 function renderSettings(){return'<div class="stack settings-page"><section class="panel"><div class="panel-head"><div><h2>運動会の基本設定</h2><p>変更すると自動で保存されます。</p></div><span class="chip good">設定は翌年度も利用可能</span></div><div class="panel-body form-grid"><div class="field"><label for="title-input">運動会の名前</label><input id="title-input" data-field="setting" data-key="title" value="'+esc(state.settings.title)+'" maxlength="100"></div><div class="field"><label for="school-input">学校名・会場名</label><input id="school-input" data-field="setting" data-key="school" value="'+esc(state.settings.school)+'" maxlength="100" placeholder="例：〇〇小学校"></div><div class="field"><label for="date-input">開催日</label><input id="date-input" type="date" data-field="setting" data-key="date" value="'+esc(state.settings.date)+'"></div></div></section><section class="panel"><div class="panel-head"><div><h2>組の編成</h2><p>組数・名前・色を自由に設定できます（1〜20組）。</p></div><span class="chip">'+state.teams.length+'組</span></div><div class="panel-body"><div class="preset-row"><span>よく使う編成</span>'+button('team-preset','2組：赤・白','small','data-count="2"')+button('team-preset','3組：赤・黄・青','small','data-count="3"')+button('team-preset','5組','small','data-count="5"')+'</div><div class="settings-teams">'+state.teams.map((t,i)=>'<div class="team-settings-row"><span class="index">'+String(i+1).padStart(2,'0')+'</span><input type="color" data-field="team-color" data-team="'+t.id+'" value="'+t.color+'" aria-label="'+esc(t.name)+'の色"><input data-field="team-name" data-team="'+t.id+'" value="'+esc(t.name)+'" maxlength="40" aria-label="'+(i+1)+'組目の名前">'+button('remove-team',icon('trash'),'icon-only danger','data-team="'+t.id+'" aria-label="'+esc(t.name)+'を削除" '+(state.teams.length===1?'disabled':''))+'</div>').join('')+button('add-team','組を追加','soft',(state.teams.length>=MAX_TEAMS?'disabled':''),'plus')+'</div><p class="muted" style="font-size:11px;margin-top:15px">組を追加すると、順位種目は新しい組の入力が必要になります。出走人数は組数と別に設定できます。</p></div></section><section class="panel"><div class="panel-head"><div><h2>徒競走の得点設定</h2><p>得点対象の切り替えと、標準の配点を設定します。</p></div></div><div class="panel-body"><div class="check-box"><label class="check-label"><input type="checkbox" data-field="race-scored" '+(state.settings.raceScored?'checked':'')+'>徒競走を合計得点に含める</label></div><div class="section-head" style="margin-top:21px"><div><h3>標準の着順別配点</h3><p>新しく追加する徒競走に使用します。</p></div><div class="action-row">'+button('remove-race-point','順位を減らす','small',state.settings.racePoints.length===1?'disabled':'')+button('add-race-point','順位を追加','small',state.settings.racePoints.length>=20?'disabled':'')+'</div></div><div class="point-inputs">'+state.settings.racePoints.map((p,i)=>'<div class="field"><label for="race-point-'+i+'">'+(i+1)+'位</label><input id="race-point-'+i+'" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" data-field="race-point" data-index="'+i+'" value="'+p+'"></div>').join('')+'</div><div class="form-grid" style="margin-top:18px"><div class="field"><label for="race-tie">同着時の得点</label><select id="race-tie" data-field="race-tie"><option value="same" '+(state.settings.raceTie==='same'?'selected':'')+'>同順位に同じ点数を付与</option><option value="average" '+(state.settings.raceTie==='average'?'selected':'')+'>同着が占める順位の点数を平均</option></select></div></div><div class="action-row" style="margin-top:18px">'+button('apply-race-points','登録済みの徒競走にも適用','soft')+'<span class="muted" style="font-size:11px">入力済みの結果も再計算します。</span></div></div></section><section class="panel"><div class="panel-head"><div><h2>種目と配点</h2><p>プログラム順に並び替えできます。配点変更は入力済みの結果にも反映されます。</p></div>'+button('new-event','種目を追加','primary small','','plus')+'</div><div class="panel-body">'+(state.events.length?state.events.map((e,i)=>'<div class="settings-event"><span class="program-no">'+String(i+1).padStart(2,'0')+'</span><div class="details"><strong>'+esc(e.name)+'</strong><small>'+(e.grade?esc(e.grade)+' / ':'')+typeNames[e.type]+'方式 / '+(included(e)?'得点対象':'得点対象外')+'</small></div><div class="action-row">'+button('move-event',icon('up'),'icon-only','data-id="'+e.id+'" data-direction="-1" aria-label="種目を上へ移動" '+(i===0?'disabled':''))+button('move-event',icon('down'),'icon-only','data-id="'+e.id+'" data-direction="1" aria-label="種目を下へ移動" '+(i===state.events.length-1?'disabled':''))+button('edit-event','設定','small','data-id="'+e.id+'"')+button('remove-event',icon('trash'),'icon-only danger','data-id="'+e.id+'" aria-label="'+esc(e.name)+'を削除"')+'</div></div>').join(''):'<p class="muted">種目がありません。「種目を追加」から登録してください。</p>')+'</div></section></div>';}
-function renderData(){return'<div class="stack data-page"><div class="section-head" style="margin-bottom:0"><div><h2>保存と出力</h2><p>設定も途中の得点も、いつでも持ち出せます。</p></div></div><div class="data-grid"><section class="panel data-card"><div class="data-icon">'+icon('download')+'</div><h3>バックアップ</h3><p>設定・種目・入力結果をまとめてJSONファイルに保存します。作業の区切りや終了時におすすめです。</p><div class="action-row">'+button('backup','バックアップを保存','primary','','download')+button('export-settings','設定だけ保存','small')+'</div></section><section class="panel data-card"><div class="data-icon">'+icon('upload')+'</div><h3>データを読み込む</h3><p>保存したバックアップや設定を復元します。現在の内容と入れ替わるので、必要なら先にバックアップしてください。</p>'+button('import','JSONを読み込む','','','upload')+'</section><section class="panel data-card"><div class="data-icon">'+icon('file')+'</div><h3>1枚HTMLで持ち出す</h3><p>今の設定・得点を含むHTMLを保存できます。ファイルをブラウザで開けば、インターネットなしでも使用できます。</p>'+button('html','HTMLファイルを保存','','','download')+'</section><section class="panel data-card"><div class="data-icon">'+icon('printer')+'</div><h3>記録用に出力する</h3><p>種目別の得点と合計を印刷、またはCSVで出力します。CSVはExcelやスプレッドシートで開けます。</p><div class="action-row">'+button('print','集計表を印刷','','','printer')+button('csv','CSVを保存','','','download')+'</div></section></div><section class="panel"><div class="panel-body"><details class="help-details"><summary>使い方と保存について<span>'+icon('down')+'</span></summary><p>①「設定」で組編成と配点を決める → ②「得点入力」で結果を入力する → ③「集計表」で合計と未入力を確認する、の順に使います。<br>入力はこの端末・このブラウザに自動保存されます。別端末との自動共有はありません。複数の端末で入力する場合は、集計担当の1台へ結果をまとめてください。<br>ブラウザのデータを消すと自動保存内容も消えます。JSONバックアップを残してください。HTMLファイルを移動・改名すると保存の扱いが変わる場合があるため、バックアップの読み込みで引き継げます。<br>徒競走は各着順の列に組を入力し、Tabキーで次の着順・次のレースへ移動できます。入力したセルから暫定得点に反映します。同着・棄権は各行の「詳細」で設定してください。順位方式は、全組の順位がそろってから集計します。点数・勝敗方式は入力した組から加算します。<br>配点は0以上、小数第2位まで入力できます。同点の組には同じ総合順位を表示します。順位は比較できる結果が入力された後に表示します。</p></details></div></section><section class="panel"><div class="panel-head"><div><h3>最近の操作</h3><p>「取り消し」はこの画面を開いてからの操作に使えます。</p></div></div><div class="panel-body">'+(state.audit.length?state.audit.slice(0,12).map(a=>'<div class="audit-row"><time>'+esc(new Date(a.time).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))+'</time><span>'+esc(a.label)+'</span></div>').join(''):'<p class="muted" style="font-size:12px">操作履歴はまだありません。</p>')+'</div></section><section class="panel"><div class="panel-head"><div><h3>翌年度の準備</h3><p>組編成・種目・配点を残して、入力結果だけ消します。</p></div>'+button('reset-scores','得点をすべて消す','danger small','','trash')+'</div></section></div>';}
+function renderData(){
+ if(rehearsal)return '<section class="panel practice-data-card"><div class="panel-head"><h2>リハーサル用の保存・出力</h2></div><div class="panel-body"><p>練習の入力結果は本番とは別の保存領域に記録します。誤配布・誤復元を防ぐため、練習画面ではJSONの入出力、CSV、HTMLの保存と印刷は無効です。</p><p>練習を続ける場合は同じ練習画面を開いてください。本番は元のタブで操作してください。</p><div class="action-row">'+button('nav','得点入力へ戻る','primary','data-view="entry"')+button('practice-close','練習タブを閉じる','')+'</div></div></section>';
+ return'<div class="stack data-page">'+awardEntryHtml(summary())+'<div class="section-head" style="margin-bottom:0"><div><h2>保存と出力</h2><p>設定も途中の得点も、いつでも持ち出せます。</p></div></div><div class="data-grid"><section class="panel data-card"><div class="data-icon">'+icon('download')+'</div><h3>バックアップ</h3><p>設定・種目・入力結果をまとめてJSONファイルに保存します。作業の区切りや終了時におすすめです。</p><div class="action-row">'+button('backup','バックアップを保存','primary','','download')+button('export-settings','設定だけ保存','small')+'</div></section><section class="panel data-card"><div class="data-icon">'+icon('upload')+'</div><h3>データを読み込む</h3><p>保存したバックアップや設定を復元します。現在の内容と入れ替わるので、必要なら先にバックアップしてください。</p>'+button('import','JSONを読み込む','','','upload')+button('backup-check-open','復元せず内容を確認','soft','','check')+'</section><section class="panel data-card"><div class="data-icon">'+icon('file')+'</div><h3>1枚HTMLで持ち出す</h3><p>今の設定・得点を含むHTMLを保存できます。ファイルをブラウザで開けば、インターネットなしでも使用できます。</p>'+button('html','HTMLファイルを保存','','','download')+'</section><section class="panel data-card"><div class="data-icon">'+icon('printer')+'</div><h3>記録用に出力する</h3><p>種目別の得点と合計を印刷、またはCSVで出力します。CSVはExcelやスプレッドシートで開けます。</p><div class="action-row">'+button('print','集計表を印刷','','','printer')+button('csv','CSVを保存','','','download')+'</div></section></div><section class="panel"><div class="panel-body"><details class="help-details"><summary>使い方と保存について<span>'+icon('down')+'</span></summary><p>①「設定」で組編成と配点を決める → ②「得点入力」で結果を入力する → ③「集計表」で合計と未入力を確認する、の順に使います。<br>入力はこの端末・このブラウザに自動保存されます。観覧専用画面はWeb版の同じブラウザ内で保存済み得点を表示します。別端末との自動共有はありません。複数の端末で入力する場合は、集計担当の1台へ結果をまとめてください。<br>ブラウザのデータを消すと自動保存内容も消えます。JSONバックアップを残してください。HTMLファイルを移動・改名すると保存の扱いが変わる場合があるため、バックアップの読み込みで引き継げます。<br>徒競走は各着順の列に組を入力し、Tabキーで次の着順・次のレースへ移動できます。入力したセルから暫定得点に反映します。同着・棄権は各行の「詳細」で設定してください。順位方式は、全組の順位がそろってから集計します。点数・勝敗方式は入力した組から加算します。<br>配点は0以上、小数第2位まで入力できます。同点の組には同じ総合順位を表示します。順位は比較できる結果が入力された後に表示します。</p></details></div></section><section class="panel"><div class="panel-head"><div><h3>最近の操作</h3><p>「取り消し」はこの画面を開いてからの操作に使えます。</p></div></div><div class="panel-body">'+(state.audit.length?state.audit.slice(0,12).map(a=>'<div class="audit-row"><time>'+esc(new Date(a.time).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}))+'</time><span>'+esc(a.label)+'</span></div>').join(''):'<p class="muted" style="font-size:12px">操作履歴はまだありません。</p>')+'</div></section><section class="panel"><div class="panel-head"><div><h3>翌年度の準備</h3><p>組編成・種目・配点を残して、入力結果だけ消します。</p></div>'+button('reset-scores','得点をすべて消す','danger small','','trash')+'</div></section></div>';}
 function ensurePoints(e,n){while(e.points.length<n)e.points.push(Math.max(0,(e.points.at(-1)||0)-1));}
 function dialogRender(){const e=eventDraft;$('#event-dialog').innerHTML='<form id="event-form"><div class="dialog-head"><h2 id="dialog-title">'+(e._new?'種目を追加':'種目と配点の設定')+'</h2><button type="button" class="btn icon-only" data-action="close-dialog" aria-label="閉じる">'+icon('close')+'</button></div><div class="dialog-body"><div class="form-grid"><div class="field wide"><label for="event-name">種目名</label><input id="event-name" name="name" required maxlength="100" value="'+esc(e.name)+'" placeholder="例：3・4年 玉入れ"></div><div class="field"><label for="event-grade">対象学年・区分</label><input id="event-grade" name="grade" maxlength="40" value="'+esc(e.grade)+'" placeholder="例：3・4年 / 全校"></div><div class="field"><label for="event-type">入力方式</label><select id="event-type" name="type" '+(!e._new?'disabled':'')+'>'+Object.keys(typeNames).map(k=>'<option value="'+k+'" '+(e.type===k?'selected':'')+'>'+({race:'徒競走：レースごとの着順',rank:'順位：組の順位',match:'勝敗：組ごとの勝敗',direct:'点数：直接入力'}[k])+'</option>').join('')+'</select></div><div class="field wide check-box"><label class="check-label"><input type="checkbox" name="scored" '+(e.scored?'checked':'')+'>この種目を得点対象にする</label>'+(e.type==='race'&&!state.settings.raceScored?'<small>徒競走全体の得点設定は現在OFFです。「設定」でONにすると加算されます。</small>':'')+'</div></div><div id="dialog-points" style="margin-top:19px">'+(['race','rank'].includes(e.type)?'<h3 style="margin-bottom:12px">着順別の配点</h3><div class="point-inputs">'+e.points.map((p,i)=>'<div class="field"><label for="event-point-'+i+'">'+(i+1)+'位</label><input id="event-point-'+i+'" name="point-'+i+'" type="number" min="0" max="1000000" step="0.01" value="'+p+'" required></div>').join('')+'</div><div class="field" style="margin-top:16px"><label for="event-tie">同着時の得点</label><select id="event-tie" name="tie"><option value="same" '+(e.tie==='same'?'selected':'')+'>同順位に同じ点数を付与</option><option value="average" '+(e.tie==='average'?'selected':'')+'>同着が占める順位の点数を平均</option></select><small>例：1位10点・2位6点で2人が同着1位なら、「同じ点数」は各10点、「平均」は各8点。</small></div>':e.type==='match'?'<div class="point-inputs">'+['win','draw','loss'].map((k,i)=>'<div class="field"><label for="event-win-'+k+'">'+['勝ち','引き分け','負け'][i]+'</label><input id="event-win-'+k+'" name="win-'+k+'" type="number" min="0" max="1000000" step="0.01" value="'+e.winPoints[k]+'" required></div>').join('')+'</div>':'<div class="notice info">'+icon('file')+'各組の得点をそのまま合計に加算します。</div>')+'</div><div class="field" style="margin-top:17px"><label for="event-note">メモ（任意）</label><textarea id="event-note" name="note" rows="2" maxlength="500" placeholder="例：各学年の得点を合計して入力">'+esc(e.note)+'</textarea></div>'+(!e._new?'<p class="muted" style="font-size:11px;margin-top:14px">配点を変えると、入力済みの結果も自動で再計算されます。</p>':'')+'<div class="dialog-error" id="dialog-error" role="alert"></div></div><div class="dialog-foot"><button type="button" class="btn" data-action="close-dialog">キャンセル</button><button type="submit" class="btn primary">'+(e._new?'種目を追加':'設定を保存')+'</button></div></form>';}
 function openEvent(id){const found=state.events.find(e=>e.id===id);eventDraft=found?clone(found):{...makeEvent('','rank'),_new:true};if(eventDraft.type==='rank')ensurePoints(eventDraft,state.teams.length);if(eventDraft.type==='race')ensurePoints(eventDraft,Math.max(...eventDraft.heats.map(h=>h.runners.length),1));dialogRender();$('#event-dialog').showModal();}
 function clearResults(d){for(const e of d.events){e.results={};for(const h of e.heats)for(const r of h.runners)r.place=null;}return d;}
+function parseBackupPayload(raw){
+ if(typeof raw!=='string')throw Error('JSONファイルを選択してください。');
+ let payload;try{payload=JSON.parse(raw);}catch{throw Error('JSONの形式が正しくありません。');}
+ if(!payload||payload.app!=='sports-day-scoreboard'||payload.schemaVersion!==VERSION||!['backup','settings'].includes(payload.kind))throw Error('このアプリで保存した対応形式のJSONファイルを選択してください。');
+ const incoming=validateModeState(payload.data);
+ if(payload.kind==='settings'){clearResults(incoming);for(const e of incoming.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';}
+ return {kind:payload.kind,incoming};
+}
+function inspectBackup(raw,current=state){
+ if(rehearsal||displayOnly)throw Error('本番の保存・出力画面で確認してください。');
+ const {kind,incoming}=parseBackupPayload(raw),s=summary(incoming);
+ const errors=incoming.events.filter(e=>includedFor(e,incoming)&&s.reports.get(e.id).error).map(e=>e.name);
+ return {kind,title:incoming.settings.title,school:incoming.settings.school,date:incoming.settings.date,updatedAt:incoming.updatedAt,
+  teams:incoming.teams.map(t=>({name:t.name,score:s.totals[t.id],rank:s.hasScores?s.ranks[t.id]:null})),
+  events:incoming.events.length,scored:s.scored,complete:s.complete,missing:s.scored-s.complete,errors,hasScores:s.hasScores,
+  sameEvent:!!current&&incoming.id===current.id,sameRevision:!!current&&incoming.id===current.id&&incoming.revision===current.revision,
+  older:!!current&&incoming.updatedAt<current.updatedAt};
+}
+function backupCheckMarkup(result,filename,error=''){
+ if(error)return '<div class="backup-check-result"><span class="ops-status error">要確認</span><h3>ファイルを確認できません</h3><p>'+esc(filename||'選択ファイル')+'</p><p>'+esc(error)+'</p><p>現在の得点や設定は変更していません。</p></div>';
+ if(!result)return '<p class="ops-intro">このアプリで保存したJSONを選び、内容と対応形式を確認します。ここでは復元せず、現在の得点・設定・発表画面を変更しません。ファイルは端末内で読み取ります。</p>';
+ const r=result,fields=[['ファイルの種類',r.kind==='settings'?'設定のみ':'結果入りバックアップ'],['運動会名',r.title],['学校名',r.school||'未設定'],['開催日',r.date||'未設定'],['組数',r.teams.length+'組'],['種目数',r.events+'種目'],['入力完了',r.complete+' / '+r.scored+'得点種目'],['現在のデータとの関係',r.sameRevision?'同じ保存版':r.sameEvent?'同じ運動会の別の保存版':'別の運動会データ']];
+ return '<div class="backup-check-result"><span class="ops-status">形式確認済み</span><h3>'+esc(filename||'選択ファイル')+'</h3><p>このアプリの対応形式です。得点の正しさや本番のルールとの一致は別に確認してください。</p><div class="backup-check-info">'+fields.map(([label,value])=>'<div><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></div>').join('')+'</div>'+
+ (r.older?'<p><span class="ops-status warn">確認推奨</span> 現在より古い更新日時のファイルです。</p>':'')+
+ (r.kind==='settings'?'<p><span class="ops-status warn">設定のみ</span> 復元すると得点は未入力になります。</p>':'')+
+ (r.errors.length?'<p><span class="ops-status error">要確認</span> 着順・配点等に確認が必要な種目：'+esc(r.errors.join('、'))+'</p>':'')+
+ '<h3>組別の集計（'+(r.scored&&r.complete===r.scored?'入力完了':'未完了・暫定')+'）</h3>'+
+ r.teams.map(t=>'<div class="backup-check-score"><span>'+esc(t.name)+(t.rank===null?'':' ／ '+t.rank+'位')+'</span><strong>'+fmt(t.score)+'点</strong></div>').join('')+
+ '<p style="margin-top:12px">ファイルの内容を確認しただけです。復元する場合は、この画面を閉じて「JSONを読み込む」から別途操作してください。先に現在のバックアップを保存してください。</p></div>';
+}
+function renderBackupCheck(result=null,filename='',error=''){
+ const dialog=$('#backup-check-dialog');
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">BACKUP CHECK</div><h2 id="backup-check-title">復元せずバックアップを確認</h2></div>'+button('backup-check-close','閉じる','small','','close')+'</div><div class="dialog-body">'+backupCheckMarkup(result,filename,error)+'</div><div class="dialog-foot">'+button('backup-check-pick','JSONファイルを選ぶ','primary','','folder')+'</div>';
+}
+function openBackupCheck(){if(rehearsal||displayOnly)return;backupCheckToken++;renderBackupCheck();const dialog=$('#backup-check-dialog');if(!dialog.open)dialog.showModal();}
+
 function anyResults(){return state.events.some(e=>Object.values(e.results).some(v=>v!==null)||e.heats.some(h=>h.runners.some(r=>r.place!==null)));}
 function numberValue(el,allowEmpty=false){if(el.value===''){if(allowEmpty)return null;throw new Error('配点を入力してください。0点も設定できます。');}const v=Number(el.value);if(!Number.isFinite(v)||v<0||v>1000000||Math.abs(v*100-Math.round(v*100))>0.0001)throw new Error('点数は0〜1,000,000の範囲で、小数第2位まで入力してください。');return v;}
-function getEvent(id){return state.events.find(e=>e.id===id);}
+function getEvent(id){return state?.events.find(e=>e.id===id);}
 function inputHandler(el,live=false){
  const f=el.dataset.field;if(!f)return;const e=getEvent(el.dataset.id),merge=[f,el.dataset.key,el.dataset.team,el.dataset.index,e?.id,el.dataset.heat,el.dataset.runner].join(':');let label='',fn;
  if(f==='race-cell'){
   if(el.value==='__tie__')return;const h=e.heats.find(h=>h.id===el.dataset.heat),place=Number(el.dataset.place),teamId=el.value;
+   if(finishCell(h,place).entries.length>1&&!confirm('同着の結果を上書きしますか？同着を保ったまま変更するには「詳細」を使ってください。')){refreshRaceSheet(e,h.id);return;}
   perform(e.name+'：第'+(e.heats.indexOf(h)+1)+'レース '+place+'位を入力',()=>setFinishCell(h,place,teamId),{renderAll:false});refreshRaceSheet(getEvent(e.id),h.id);return;
  }
  if(f==='heat-size'){
@@ -277,26 +733,374 @@ function inputHandler(el,live=false){
  if(f==='race-scored'){label='徒競走の得点対象を変更';fn=()=>state.settings.raceScored=el.checked;}
  if(f==='race-point'){let v;try{v=numberValue(el);}catch(err){if(!live){notify(err.message,true);render();}return;}label='徒競走の標準配点を変更';fn=()=>state.settings.racePoints[Number(el.dataset.index)]=v;}
  if(f==='race-tie'){label='徒競走の同着ルールを変更';fn=()=>state.settings.raceTie=el.value;}
- if(f==='event-result'){let v;if(e.type==='direct'){try{v=numberValue(el,true);}catch(err){if(!live){notify(err.message,true);render();}return;}}else v=el.value===''?null:e.type==='rank'?Number(el.value):el.value;label=e.name+'：'+state.teams.find(t=>t.id===el.dataset.team).name+'の結果を入力';fn=()=>e.results[el.dataset.team]=v;}
+ if(f==='event-result'){let v;if(e.type==='direct'){if(live)return;try{v=numberValue(el,true);}catch(err){if(!live){notify(err.message,true);render();}return;}}else v=el.value===''?null:e.type==='rank'?Number(el.value):el.value;label=e.name+'：'+state.teams.find(t=>t.id===el.dataset.team).name+'の結果を入力';fn=()=>e.results[el.dataset.team]=v;}
  if(f==='runner-team'||f==='runner-place'){const h=e.heats.find(h=>h.id===el.dataset.heat),r=h.runners.find(r=>r.id===el.dataset.runner);label=e.name+'：第'+(e.heats.indexOf(h)+1)+'レースを入力';fn=()=>f==='runner-team'?r.teamId=el.value:r.place=el.value===''?null:Number(el.value);}
  if(fn){const ok=perform(label,fn,{renderAll:!live,merge});if(!live&&!ok)render();}
 }
-function download(text,name,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function download(text,name,mime){if(rehearsal||displayOnly)return;const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function datedName(suffix){return'sportsday-'+(state.settings.date||new Date().toLocaleDateString('sv-SE'))+suffix;}
-function exportJSON(settingsOnly=false){const d=clone(state);if(settingsOnly){clearResults(d);for(const e of d.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';d.audit=[];}download(JSON.stringify({app:'sports-day-scoreboard',kind:settingsOnly?'settings':'backup',schemaVersion:VERSION,exportedAt:new Date().toISOString(),data:d},null,2),datedName(settingsOnly?'-settings.json':'-backup.json'),'application/json;charset=utf-8');notify(settingsOnly?'設定ファイルを保存しました。':'バックアップを保存しました。');}
-function exportHTML(){const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
+function exportJSON(settingsOnly=false){if(rehearsal||displayOnly)return;const d=clone(state);if(settingsOnly){clearResults(d);for(const e of d.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';d.audit=[];}download(JSON.stringify({app:'sports-day-scoreboard',kind:settingsOnly?'settings':'backup',schemaVersion:VERSION,exportedAt:new Date().toISOString(),data:d},null,2),datedName(settingsOnly?'-settings.json':'-backup.json'),'application/json;charset=utf-8');notify(settingsOnly?'設定ファイルを保存しました。':'バックアップを保存しました。');}
+function exportHTML(){if(rehearsal||displayOnly)return;const root=document.documentElement.cloneNode(true);root.querySelector('#embedded-state').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('&','\\u0026').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');root.querySelector('body').classList.remove('presentation');root.querySelector('#event-dialog').removeAttribute('open');root.querySelector('#event-dialog').innerHTML='';root.querySelector('#heat-dialog').removeAttribute('open');root.querySelector('#heat-dialog').innerHTML='';root.querySelector('#help-dialog').removeAttribute('open');root.querySelector('#help-dialog').innerHTML='';root.querySelector('#announce-dialog').removeAttribute('open');root.querySelector('#announce-dialog').innerHTML='';root.querySelector('#backup-check-dialog').removeAttribute('open');root.querySelector('#backup-check-dialog').innerHTML='';root.querySelector('#ops-dialog').removeAttribute('open');root.querySelector('#ops-dialog').innerHTML='';root.querySelector('#award-dialog').removeAttribute('open');root.querySelector('#award-dialog').innerHTML='';root.querySelector('#award-print-host').innerHTML='';root.querySelector('body').classList.remove('award-print');root.querySelector('#toast').className='toast';download('<!doctype html>\n'+root.outerHTML,'sports-day-scoreboard.html','text/html;charset=utf-8');notify('今の設定・得点を含むHTMLを保存しました。');}
 function csvCell(v){let str=String(v??'');if(/^[=+@\-\t\r\n]/.test(str))str="'"+str;return'"'+str.replaceAll('"','""')+'"';}
-function exportCSV(){const s=summary(),rows=[['種目','対象学年','入力状況',...state.teams.map(t=>t.name)],...state.events.map(e=>{const r=s.reports.get(e.id);return[e.name,e.grade,!included(e)?'得点対象外':r.error?'要確認':r.complete?'入力済み':r.entered?'入力途中':'未入力',...state.teams.map(t=>!included(e)?'対象外':!r.hasCounted?'':s.reports.get(e.id).totals[t.id]===0?0:round(r.totals[t.id]))];}),['合計得点','',s.scored&&s.complete===s.scored?'入力済み':'暫定',...state.teams.map(t=>s.totals[t.id])],['総合順位','','',...state.teams.map(t=>s.hasScores?s.ranks[t.id]:'')]];download('\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),datedName('-scores.csv'),'text/csv;charset=utf-8');notify('CSVを保存しました。');}
-function renderPresentation(){const s=summary();$('#presentation').innerHTML='<div class="present-head"><div class="present-title"><div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p></div><div class="action-row"><button class="help-trigger" data-action="help" title="使い方ガイド" aria-label="使い方ガイドを開く" aria-haspopup="dialog">?</button>'+button('fullscreen','全画面','small','','expand')+button('exit-presentation','入力へ戻る','small','','close')+'</div></div><div class="present-grid">'+state.teams.map(t=>'<article class="present-card" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'集計待ち')+'</div></article>').join('')+'</div><div class="present-footer"><span>'+esc(dateText())+'</span><span>'+s.complete+' / '+s.scored+'得点種目 入力済み'+(s.scored&&s.complete===s.scored?'':' / 暫定得点')+'</span></div>';}
+function exportCSV(){if(rehearsal||displayOnly)return;const s=summary(),rows=[['種目','対象学年','入力状況',...state.teams.map(t=>t.name)],...state.events.map(e=>{const r=s.reports.get(e.id);return[e.name,e.grade,!included(e)?'得点対象外':r.error?'要確認':r.complete?'入力済み':r.entered?'入力途中':'未入力',...state.teams.map(t=>!included(e)?'対象外':!r.hasCounted?'':s.reports.get(e.id).totals[t.id]===0?0:round(r.totals[t.id]))];}),['合計得点','',s.scored&&s.complete===s.scored?'入力済み':'暫定',...state.teams.map(t=>s.totals[t.id])],['総合順位','','',...state.teams.map(t=>s.hasScores?s.ranks[t.id]:'')]];download('\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),datedName('-scores.csv'),'text/csv;charset=utf-8');notify('CSVを保存しました。');}
+// The output snapshot is read-only and never enters the saved score schema.
+const AWARD_THEMES={
+ classic:{paper:'#fffdf5',ink:'#203b33',accent:'#896321',muted:'#4a5f54',line:'#c9ad6c',card:'#ffffff'},
+ stadium:{paper:'#102a40',ink:'#ffffff',accent:'#f4cf77',muted:'#d7e7f2',line:'#b9ccde',card:'#193b56'}
+};
+function awardAvailability(s=summary()){
+ if(rehearsal||displayOnly)return '練習・観覧専用画面からは本番記録を出力できません。';
+ if(!finalReady(s))return '全得点種目の入力を終え、要確認を解消すると作成できます。';
+ return announcementAvailability('final',s);
+}
+function awardSnapshot(s=summary()){
+ const reason=awardAvailability(s);if(reason)throw Error(reason);
+ return {stateId:state.id,revision:state.revision,title:state.settings.title,school:state.settings.school,date:state.settings.date,
+  scored:s.scored,teams:s.sorted.map(t=>({id:t.id,name:t.name,color:t.color,rank:s.ranks[t.id],score:s.totals[t.id],tied:s.sorted.filter(other=>s.ranks[other.id]===s.ranks[t.id]).length>1}))};
+}
+function awardRankLabel(t){return t.rank===1?(t.tied?'同点優勝':'優勝'):t.rank===2?(t.tied?'同順位 準優勝':'準優勝'):'第'+t.rank+'位'+(t.tied?'（同順位）':'');}
+function awardEntryHtml(s){
+ if(rehearsal||displayOnly)return '';
+ const reason=awardAvailability(s);
+ return '<section class="award-entry no-print"><div class="award-info"><div class="action-preview" aria-hidden="true"><i class="mini-tick">表彰状</i><i class="mini-board">全順位</i></div><h3>表彰状・結果画像を作る</h3><p>'+esc(reason||'集計結果から組別の表彰状と全組の記念画像を作成します。')+'</p></div>'+button('award-open','出力内容を選ぶ','soft','','trophy')+'</section>';
+}
+function awardDimensions(kind,count){
+ if(kind==='certificate')return {width:3508,height:2480,columns:1,rows:1};
+ if(kind!=='poster')throw Error('出力形式が不明です。');
+ const columns=Math.min(count,count<=4?2:count<=9?3:4),rows=Math.ceil(count/columns);
+ return {width:1920,height:Math.max(1080,260+rows*225+100),columns,rows};
+}
+const awardFont='"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif';
+function awardWrap(ctx,value,maxWidth){
+ const chars=Array.from(String(value??'').replace(/[\r\n\t]/g,' ')),lines=[];let line='';
+ for(const c of chars){if(line&&ctx.measureText(line+c).width>maxWidth){lines.push(line);line=c;}else line+=c;}
+ if(line||!lines.length)lines.push(line);return lines;
+}
+function awardText(ctx,value,x,y,maxWidth,options={}){
+ const {size=70,min=22,lines=1,color='#203b33',weight=700,align='center',lineHeight=1.2}=options;
+ let fontSize=size,wrapped=[];
+ for(;;){ctx.font=weight+' '+fontSize+'px '+awardFont;wrapped=awardWrap(ctx,value,maxWidth);if(wrapped.length<=lines||fontSize<=min)break;fontSize=Math.max(min,fontSize-3);}
+ if(wrapped.length>lines){const chars=Array.from(String(value??'').replace(/[\r\n\t]/g,' '));const stride=Math.ceil(chars.length/lines);wrapped=[];for(let i=0;i<chars.length;i+=stride)wrapped.push(chars.slice(i,i+stride).join(''));}
+ ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;
+ wrapped.forEach((line,i)=>ctx.fillText(line,x,y+(i-(wrapped.length-1)/2)*fontSize*lineHeight,maxWidth));
+ return {fontSize,lines:wrapped};
+}
+function awardRect(ctx,x,y,w,h,fill,stroke='',lineWidth=2){
+ ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.strokeRect(x,y,w,h);}
+}
+function awardDateText(value){return value&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value.split('-').map(Number).map((n,i)=>n+['年','月','日'][i]).join(''):'';}
+function drawAwardOutput(canvas,snap,kind,teamId,theme='classic'){
+ if(!snap||!Array.isArray(snap.teams)||!snap.teams.length||snap.teams.length>MAX_TEAMS)throw Error('出力する集計結果がありません。');
+ const p=AWARD_THEMES[theme]||AWARD_THEMES.classic,dim=awardDimensions(kind,snap.teams.length);
+ const {width:W,height:H}=dim;canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('このブラウザでは画像を作成できません。');
+ awardRect(ctx,0,0,W,H,p.paper);
+ if(kind==='certificate'){
+  const team=snap.teams.find(t=>t.id===teamId);if(!team)throw Error('対象の組を選んでください。');
+  const c=AWARD_THEMES.classic,ink=c.ink,center=W/2;
+  awardRect(ctx,0,0,W,H,c.paper);awardRect(ctx,95,95,W-190,H-190,c.paper,c.line,15);
+  awardRect(ctx,133,133,W-266,H-266,c.paper,c.line,3);
+  awardRect(ctx,180,178,W-360,30,team.color);
+  awardText(ctx,'表 彰 状',center,390,W-650,{size:180,min:150,color:c.accent,weight:800});
+  awardText(ctx,snap.title,center,635,W-650,{size:94,min:32,lines:2,color:ink});
+  awardText(ctx,awardRankLabel(team),center,880,W-650,{size:180,min:92,color:c.accent,weight:800});
+  awardText(ctx,team.name,center,1210,W-620,{size:188,min:65,lines:2,color:ink,weight:800});
+  awardText(ctx,fmt(team.score)+' 点',center,1500,W-650,{size:130,min:60,color:ink});
+  awardText(ctx,'上記の成績を収めたことをここに表彰します。',center,1730,W-650,{size:74,min:35,lines:2,color:ink,weight:500});
+  if(snap.date)awardText(ctx,awardDateText(snap.date),center,1970,W-700,{size:66,min:35,color:ink,weight:500});
+  if(snap.school)awardText(ctx,snap.school,center,2150,W-650,{size:76,min:30,lines:2,color:ink,weight:600});
+ }else{
+  const margin=80,gap=24,top=245,bottom=82,cellW=(W-margin*2-gap*(dim.columns-1))/dim.columns,cellH=(H-top-bottom-gap*(dim.rows-1))/dim.rows;
+  awardText(ctx,'運動会　最終結果',W/2,72,W-180,{size:68,min:36,color:p.accent,weight:800});
+  awardText(ctx,snap.title,W/2,156,W-180,{size:58,min:24,lines:2,color:p.ink});
+  snap.teams.forEach((team,i)=>{
+   const col=i%dim.columns,row=Math.floor(i/dim.columns),x=margin+col*(cellW+gap),y=top+row*(cellH+gap),cx=x+cellW/2;
+   awardRect(ctx,x,y,cellW,cellH,p.card,p.line,2);awardRect(ctx,x,y,cellW,11,team.color);
+   awardText(ctx,awardRankLabel(team),cx,y+cellH*.22,cellW-36,{size:Math.min(42,cellH*.17),min:17,color:p.accent});
+   awardText(ctx,team.name,cx,y+cellH*.49,cellW-38,{size:Math.min(64,cellH*.25),min:15,lines:2,color:p.ink,weight:750});
+   awardText(ctx,fmt(team.score)+' 点',cx,y+cellH*.82,cellW-36,{size:Math.min(76,cellH*.25),min:21,color:p.ink,weight:800});
+  });
+  awardText(ctx,[snap.school,awardDateText(snap.date),snap.scored+'種目 入力完了'].filter(Boolean).join('　／　'),W/2,H-37,W-140,{size:29,min:17,lines:2,color:p.muted,weight:500});
+ }
+ return dim;
+}
+function awardButton(action,value,label,selected,extra=''){
+ return '<button type="button" class="score-choice '+(action==='award-team'?'award-team-choice':'')+'" data-action="'+action+'" data-value="'+esc(value)+'" aria-pressed="'+selected+'">'+extra+esc(label)+'</button>';
+}
+function outputCurrent(snapshot){
+ return !!snapshot&&!!state&&snapshot.stateId===state.id&&snapshot.revision===state.revision&&!awardAvailability(summary());
+}
+function renderAwardDialog(focusAction='',focusValue=''){
+ const dialog=$('#award-dialog'),reason=awardAvailability(summary());
+ if(reason||!awardDraft||!outputCurrent(awardDraft.snapshot)){
+  dialog.innerHTML='<div class="dialog-head"><h2 id="award-title">表彰状・結果画像</h2>'+button('award-close','閉じる','small','','close')+'</div><div class="dialog-body"><p role="status">'+esc(reason||'集計内容が変更されました。閉じてからもう一度開いてください。')+'</p></div>';return;
+ }
+ const a=awardDraft,snap=a.snapshot,team=snap.teams.find(t=>t.id===a.teamId),certificate=a.kind==='certificate';
+ const title=certificate?'表彰状を作る':'結果記念画像を作る';
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">RESULT EXPORT</div><h2 id="award-title">'+title+'</h2></div>'+button('award-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="award-control-label">出力形式</div><div class="award-controls" role="group" aria-label="出力形式">'+awardButton('award-kind','certificate','組別の表彰状',certificate)+awardButton('award-kind','poster','全組の結果画像',!certificate)+'</div>'+(certificate?'<div class="award-control-label">表彰する組</div><div class="award-controls" role="group" aria-label="表彰する組">'+snap.teams.map(t=>awardButton('award-team',t.id,t.name+' ／ '+awardRankLabel(t),a.teamId===t.id,'<span class="team-dot" style="--team:'+t.color+'"></span>')).join('')+'</div>':'<div class="award-control-label">デザイン</div><div class="award-controls" role="group" aria-label="結果画像のデザイン">'+awardButton('award-theme','classic','明るい・印刷向け',a.theme==='classic')+awardButton('award-theme','stadium','濃紺・掲示向け',a.theme==='stadium')+'</div>')+'<div class="award-preview"><canvas id="award-canvas" aria-label="'+(certificate?'表彰状のプレビュー':'結果画像のプレビュー')+'"></canvas></div><div class="award-summary">'+(certificate&&team?esc(team.name+' ／ '+awardRankLabel(team)+' ／ '+fmt(team.score)+'点'):snap.teams.map(t=>esc(t.rank+'位 '+t.name+' '+fmt(t.score)+'点')).join(' ／ '))+'</div><p class="award-note" id="award-size"></p><p class="award-note">現在の集計結果を元に作成します。得点や保存データは変更しません。学校名・開催日は基本設定を使用し、未設定なら表示しません。</p></div><div class="dialog-foot">'+button('award-png','PNG画像を保存','primary',awardExportBusy?'disabled':'','download')+(certificate?button('award-print','A4横で印刷','',awardExportBusy?'disabled':'','printer'):'')+'</div>';
+ try{
+  const dim=drawAwardOutput($('#award-canvas'),snap,a.kind,a.teamId,a.theme);
+  $('#award-size').textContent=dim.width+' × '+dim.height+' px'+(certificate?' ／ A4横の印刷用（実際の用紙・余白は印刷ダイアログで確認）':' ／ 掲示・共有用');
+ }catch(err){$('#award-size').textContent=err.message;for(const b of dialog.querySelectorAll('[data-action="award-png"],[data-action="award-print"]'))b.disabled=true;}
+ if(focusAction){const target=[...dialog.querySelectorAll('[data-action]')].find(b=>b.dataset.action===focusAction&&(focusValue===''||b.dataset.value===focusValue));target?.focus();}
+}
+function openAwardDialog(){
+ if(rehearsal||displayOnly)return;
+ const dialog=$('#award-dialog');awardDraft=null;
+ try{const snapshot=awardSnapshot();awardDraft={snapshot,kind:'certificate',teamId:snapshot.teams[0].id,theme:'classic'};}catch{}
+ renderAwardDialog();if(!dialog.open)dialog.showModal();
+}
+function awardFilename(a){
+ const index=a.snapshot.teams.findIndex(t=>t.id===a.teamId)+1;
+ return datedName(a.kind==='certificate'?'-certificate-'+String(index).padStart(2,'0')+'.png':'-final-results.png');
+}
+function saveAwardPNG(){
+ const a=awardDraft;if(awardExportBusy||!a||!outputCurrent(a.snapshot)){notify('集計結果を確認してから作成してください。',true);return;}
+ const canvas=$('#award-canvas');if(!canvas||typeof canvas.toBlob!=='function'){notify('PNG保存に対応していません。',true);return;}
+ awardExportBusy=true;const buttonEl=$('#award-dialog [data-action="award-png"]');if(buttonEl)buttonEl.disabled=true;
+ try{canvas.toBlob(blob=>{
+  awardExportBusy=false;if(buttonEl?.isConnected)buttonEl.disabled=false;
+  if(!blob||!outputCurrent(a.snapshot)){notify('画像作成に失敗、または集計結果が変更されました。',true);return;}
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=awardFilename(a);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notify('PNG画像を保存しました。');
+ },'image/png');}catch{awardExportBusy=false;if(buttonEl)buttonEl.disabled=false;notify('画像を保存できませんでした。',true);}
+}
+function clearAwardPrint(){document.body.classList.remove('award-print');$('#award-print-host').innerHTML='';}
+function printAward(){
+ const a=awardDraft;if(awardExportBusy||!a||a.kind!=='certificate'||!outputCurrent(a.snapshot)){notify('表彰状の集計結果を確認してください。',true);return;}
+ try{const host=$('#award-print-host');host.innerHTML='';const canvas=document.createElement('canvas');host.append(canvas);drawAwardOutput(canvas,a.snapshot,'certificate',a.teamId,a.theme);document.body.classList.add('award-print');window.print();}catch(err){clearAwardPrint();notify('印刷できませんでした：'+err.message,true);}
+}
+const ANNOUNCE_LABELS={live:'リアルタイム表示',standby:'発表前の待機',interim:'途中経過発表',reveal:'順位を順番に発表',final:'最終結果発表',winner:'優勝発表'};
+const finalModes=new Set(['reveal','final','winner']);
+function finalReady(s){return s.scored>0&&s.scored===s.complete&&s.hasScores;}
+function rankGroups(s){return [...new Set(s.sorted.map(t=>s.ranks[t.id]))].sort((a,b)=>b-a);}
+function normalizeEffects(value){
+ if(!value||typeof value!=='object')return {...SIMPLE_EFFECTS};
+ return {countdown:[0,3,5,10].includes(value.countdown)?value.countdown:0,confetti:value.confetti===true,sound:value.sound===true};
+}
+function winnerPhase(effective,now=Date.now()){
+ if(effective.mode!=='winner')return {phase:'none',remaining:0,revealAt:0};
+ const effects=normalizeEffects(effective.effects),revealAt=effective.issuedAt+effects.countdown*1000;
+ return {phase:now<revealAt?'countdown':'winner',remaining:Math.max(0,Math.ceil((revealAt-now)/1000)),revealAt};
+}
+function confettiMarkup(){
+ const colors=['#d74b42','#e4b957','#4a82cd','#5baf8b','#ffffff','#b69adf'];
+ return '<div class="confetti-layer" aria-hidden="true">'+Array.from({length:44},(_,i)=>'<span class="confetti-piece" style="--x:'+((i*37+11)%100)+'%;--w:'+(7+i%7)+'px;--color:'+colors[i%colors.length]+';--delay:'+((i%8)*.055).toFixed(2)+'s;--drift:'+((i%2?1:-1)*(20+(i*13)%75))+'px"></span>').join('')+'</div>';
+}
+function parseAnnouncement(raw){
+ if(raw===null)return null;
+ try{const c=JSON.parse(raw);if(!c||!Object.hasOwn(ANNOUNCE_LABELS,c.mode)||typeof c.stateId!=='string'||typeof c.revision!=='string'||!Number.isFinite(c.issuedAt)||!Number.isInteger(c.step)||c.step<0||c.step>MAX_TEAMS)throw Error('invalid');return c;}catch{return {invalid:true};}
+}
+function currentAnnouncement(){
+ if(!webMode)return localAnnouncement;
+ try{return parseAnnouncement(localStorage.getItem(ANNOUNCE_STORAGE));}catch{return {invalid:true};}
+}
+function effectiveAnnouncement(s,c=currentAnnouncement()){
+ const standby=reason=>({mode:'standby',step:0,reason});
+ if(!c)return {mode:'live',step:0,reason:''};
+ if(c.invalid||c.stateId!==state.id)return standby('発表設定を確認してください');
+ if(c.mode==='standby')return standby('');
+ if(c.mode==='live')return {mode:'live',step:0,reason:''};
+ if(c.revision!==state.revision)return standby('得点・設定が更新されたため再発表をお待ちください');
+ if(finalModes.has(c.mode)&&!finalReady(s))return standby('得点の入力状況をご確認ください');
+ if(c.mode==='interim'&&!s.hasScores)return standby('集計できる得点がまだありません');
+ if(c.mode==='reveal'&&(c.step<1||c.step>rankGroups(s).length))return standby('発表順序を確認してください');
+ return {mode:c.mode,step:c.step,issuedAt:c.issuedAt,effects:c.mode==='winner'?normalizeEffects(c.effects):{...SIMPLE_EFFECTS},reason:''};
+}
+function announcementAvailability(mode,s){
+ if(!Object.hasOwn(ANNOUNCE_LABELS,mode))return '不明な発表モードです。';
+ if(displayOnly)return '観覧画面からは発表を操作できません。';
+ if(mode==='standby')return '';
+ if(externalConflict)return '別の画面の更新を読み込んでください。';
+ if(webMode){
+  try{const raw=localStorage.getItem(STORAGE),saved=raw?validateModeState(JSON.parse(raw)):null;if(!saved||saved.id!==state.id||saved.revision!==state.revision||saveError)return '自動保存済みの得点を確認してから発表してください。';}catch{return '自動保存データを確認できません。';}
+ }
+ if(mode==='interim'&&!s.hasScores)return '集計できる得点がまだありません。';
+ if(finalModes.has(mode)&&!finalReady(s))return '全得点種目の入力を完了し、要確認を解消してください。';
+ return '';
+}
+function writeAnnouncement(mode,step=0,effects=SIMPLE_EFFECTS){
+ const s=summary(),reason=announcementAvailability(mode,s);if(reason)return {ok:false,reason};
+ if(mode==='reveal'&&(!Number.isInteger(step)||step<1||step>rankGroups(s).length))return {ok:false,reason:'発表順序が不正です。'};
+ const c={mode,stateId:state.id,revision:state.revision,step:mode==='reveal'?step:0,issuedAt:Date.now(),effects:mode==='winner'?normalizeEffects(effects):{...SIMPLE_EFFECTS}};
+ try{if(webMode)localStorage.setItem(ANNOUNCE_STORAGE,JSON.stringify(c));else localAnnouncement=c;}catch{return {ok:false,reason:'観覧画面の発表設定を保存できません。'};}
+ return {ok:true,command:c};
+}
+function announcementCard(mode,preview,description,s,effective){
+ const reason=announcementAvailability(mode,s);
+ return '<button type="button" class="action-card" data-action="announce-set" data-mode="'+mode+'" aria-pressed="'+(effective.mode===mode)+'" '+(reason?'disabled aria-disabled="true"':'')+'><span class="action-preview" aria-hidden="true">'+preview+'</span><strong>'+ANNOUNCE_LABELS[mode]+'</strong><small>'+esc(reason||description)+'</small></button>';
+}
+function effectButton(action,value,label,selected){
+ return '<button type="button" class="score-choice" data-action="'+action+'" data-value="'+value+'" aria-pressed="'+selected+'">'+label+'</button>';
+}
+function effectsHtml(){
+ const e=normalizeEffects(effectDraft),simple=e.countdown===0&&!e.confetti&&!e.sound,festive=e.countdown===5&&e.confetti&&!e.sound;
+ return '<section class="effects-box" aria-label="優勝発表の演出設定"><h3>優勝発表の演出を選ぶ</h3><p>設定は次の優勝発表から適用。得点には影響しません。</p><div class="effects-row" role="group" aria-label="演出プリセット">'+effectButton('effect-preset','simple','シンプル（無音）',simple)+effectButton('effect-preset','festive','華やか（無音）',festive)+'</div><div class="effects-panel"><div class="effects-row" role="group" aria-label="カウントダウン"><strong>カウントダウン</strong>'+[0,3,5,10].map(n=>effectButton('effect-countdown',n,n===0?'なし':n+'秒',e.countdown===n)).join('')+'</div><div class="effects-row" role="group" aria-label="紙吹雪"><strong>紙吹雪</strong>'+effectButton('effect-confetti','off','なし',!e.confetti)+effectButton('effect-confetti','on','あり',e.confetti)+'</div><div class="effects-row" role="group" aria-label="効果音"><strong>効果音</strong>'+effectButton('effect-sound','off','無音',!e.sound)+effectButton('effect-sound','on','ドラム・祝福音',e.sound)+'</div><p style="margin-top:10px">音を出すには、観覧する画面で「音を有効にする」を先に押してください。動きの軽減設定では紙吹雪を表示しません。</p></div></section>';
+}
+function stopAnnounceDialogTimer(){
+ if(typeof window!=='undefined'&&announceDialogTimer!==null){window.clearTimeout(announceDialogTimer);announceDialogTimer=null;}
+}
+function scheduleAnnounceDialog(effective,phase){
+ stopAnnounceDialogTimer();if(typeof window==='undefined'||phase.phase!=='countdown')return;
+ // Refresh only when the countdown ends, not once per second, to preserve keyboard focus.
+ announceDialogTimer=window.setTimeout(()=>{announceDialogTimer=null;const dialog=$('#announce-dialog');if(!dialog.open)return;const focus=document.activeElement;const wasSkip=['announce-skip','announce-cancel'].includes(focus?.dataset?.action);const selector=focus?.dataset?.action?'[data-action="'+focus.dataset.action+'"]'+(focus.dataset.value!==undefined?'[data-value="'+focus.dataset.value+'"]':'')+(focus.dataset.mode?'[data-mode="'+focus.dataset.mode+'"]':''):'';renderAnnouncementDialog();if(wasSkip)dialog.querySelector('[data-action="announce-close"]')?.focus();else if(selector)dialog.querySelector(selector)?.focus();},Math.max(20,phase.revealAt-Date.now()+40));
+}
+function renderAnnouncementDialog(){
+ const dialog=$('#announce-dialog'),s=summary(),effective=effectiveAnnouncement(s),ranks=rankGroups(s),phase=winnerPhase(effective);
+ const options=[['standby','<i class="mini-board">待機</i>','得点を隠して発表まで待機'],['interim','<i class="mini-tick">途中経過</i>','現在の集計を途中経過として発表'],['reveal','<i>3位</i><i>2位</i><i class="mini-tick">1位</i>','下位から同順位の組ごとに発表'],['winner','<i class="mini-board">優勝</i>','1位の全組を発表・演出を適用'],['final','<i class="mini-tick">全順位</i>','全組の最終得点と順位を表示'],['live','<i>LIVE</i><i class="mini-bar"></i>','保存に合わせて得点を更新']];
+ dialog.innerHTML='<div class="dialog-head"><div><div class="eyebrow">ANNOUNCER</div><h2 id="announce-title">'+(rehearsal?'練習の発表を操作する':'発表を操作する')+'</h2></div>'+button('announce-close','閉じる','small','','close')+'</div><div class="dialog-body"><div class="announce-status" role="status"><strong>現在：'+ANNOUNCE_LABELS[effective.mode]+'</strong><p>'+esc(effective.reason||s.complete+' / '+s.scored+'得点種目入力済み')+'</p><p>'+(webMode?'観覧用の別画面を開いている場合、同じブラウザ内で発表が切り替わります。':'この端末の観覧画面だけを切り替えます。')+'</p></div><div class="announce-options">'+options.map(([m,p,desc])=>announcementCard(m,p,desc,s,effective)).join('')+'</div>'+effectsHtml()+(phase.phase==='countdown'?'<div class="announce-skip"><strong>優勝発表のカウントダウン中</strong>'+button('announce-skip','今すぐ優勝を発表','primary')+button('announce-cancel','待機に戻す','')+'</div>':'')+(effective.mode==='reveal'?'<div class="announce-reveal"><strong>発表済み '+effective.step+' / '+ranks.length+' 順位グループ</strong>'+button('announce-prev','ひとつ戻す','',effective.step<=1?'disabled':'')+button('announce-next','次の順位を発表','primary',effective.step>=ranks.length?'disabled':'')+'</div>':'')+'<p class="muted" style="margin-top:14px;font-size:13px">発表後に得点・設定を変更すると、リアルタイム表示以外の発表は待機へ戻ります。順位・優勝・最終結果は必ず確認してから発表してください。</p></div><div class="dialog-foot">'+(webMode?'<a class="btn" href="'+DISPLAY_HREF+'" target="_blank" rel="noopener">'+(rehearsal?'練習の観覧画面を開く':'観覧用を別画面で開く')+' ↗</a>':'')+button('announce-show','この画面で観覧する','primary','','screen')+'</div>';
+ scheduleAnnounceDialog(effective,phase);
+}
+function publishAnnouncement(mode,step=0,confirmFinal=true,effects=SIMPLE_EFFECTS){
+ const s=summary(),reason=announcementAvailability(mode,s);if(reason){notify(reason,true);return;}
+ if(finalModes.has(mode)&&confirmFinal&&!confirm(ANNOUNCE_LABELS[mode]+'を開始しますか？ 全得点種目の入力が完了しています。得点と順位を確認してから発表してください。'))return;
+ const result=writeAnnouncement(mode,step,effects);if(!result.ok){notify(result.reason,true);return;}
+ if(presenting)renderPresentation();
+ if($('#announce-dialog').open){renderAnnouncementDialog();const focus=mode==='reveal'&&step<rankGroups(s).length?'announce-next':'announce-close';$('#announce-dialog [data-action="'+focus+'"]')?.focus();}
+ notify(ANNOUNCE_LABELS[mode]+'に切り替えました。');
+}
+function cancelAudio(){
+ for(const n of activeAudioNodes){try{n.stop();}catch{}}
+ activeAudioNodes=[];
+}
+function scheduleTone(start,duration,from,to,gain,type='sine'){
+ if(!audioContext||!audioEnabled)return;
+ try{
+  const o=audioContext.createOscillator(),v=audioContext.createGain();
+  o.type=type;o.frequency.setValueAtTime(from,start);o.frequency.exponentialRampToValueAtTime(Math.max(1,to),start+duration);
+  v.gain.setValueAtTime(.0001,start);v.gain.exponentialRampToValueAtTime(gain,start+.012);v.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  o.connect(v);v.connect(audioContext.destination);o.start(start);o.stop(start+duration+.02);
+  activeAudioNodes.push(o);o.onended=()=>{try{o.disconnect();v.disconnect();}catch{}activeAudioNodes=activeAudioNodes.filter(n=>n!==o);};
+ }catch{}
+}
+function updateWinnerAudio(effective,phase,now=Date.now()){
+ const key=effective.mode==='winner'?effective.issuedAt+':'+phase.phase+':'+JSON.stringify(effective.effects):effective.mode;
+ if(key!==audioPhaseKey){cancelAudio();audioPhaseKey=key;}else return;
+ if(!audioEnabled||!audioContext||audioContext.state!=='running'||!effective.effects?.sound)return;
+ const start=audioContext.currentTime+.035;
+ if(phase.phase==='countdown'){
+  const remaining=Math.min(10,Math.max(0,(phase.revealAt-now)/1000));
+  for(let j=0;j<Math.floor(remaining*8);j++)scheduleTone(start+j/8,.085,115+(j%3)*18,46,.055,'triangle');
+ }else if(phase.phase==='winner'&&now-phase.revealAt<1800){
+  [523.25,659.25,783.99,1046.5].forEach((hz,i)=>scheduleTone(start+i*.15,.32,hz,hz,.045,'sine'));
+ }
+}
+async function togglePresentationAudio(){
+ if(audioTogglePending)return;
+ if(audioEnabled){audioEnabled=false;cancelAudio();audioPhaseKey='';renderPresentation();return;}
+ audioTogglePending=true;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)throw Error('音声に対応していません');
+  audioContext=audioContext||new Audio();await audioContext.resume();
+  if(audioContext.state!=='running')throw Error('音声を有効にできません');
+  audioEnabled=true;audioPhaseKey='';
+ }catch{audioEnabled=false;notify('このブラウザでは効果音を有効にできません。無音で利用できます。',true);}
+ finally{audioTogglePending=false;renderPresentation();}
+}
+function stopPresentationEffects(){
+ if(typeof window!=='undefined'&&presentationTimer!==null){window.clearTimeout(presentationTimer);presentationTimer=null;}
+ cancelAudio();audioPhaseKey='';lastPresentationHtml='';
+}
+function schedulePresentation(effective,phase,now=Date.now()){
+ if(typeof window==='undefined')return;
+ if(presentationTimer!==null){window.clearTimeout(presentationTimer);presentationTimer=null;}
+ updateWinnerAudio(effective,phase,now);
+ if(effective.mode!=='winner')return;
+ // Reread storage on viewer ticks; a correction or cancellation supersedes the countdown.
+ let delay=0;
+ if(phase.phase==='countdown')delay=Math.max(20,Math.min(1000,phase.revealAt-now-(phase.remaining-1)*1000+18));
+ else if(effective.effects?.confetti&&now-phase.revealAt<4000)delay=Math.max(20,4000-(now-phase.revealAt)+20);
+ if(delay)presentationTimer=window.setTimeout(()=>{presentationTimer=null;if(!presenting)return;if(displayOnly)refreshViewer();else renderPresentation();},delay);
+}
+function renderPresentation(){
+ const host=$('#presentation');
+ if(!state){stopPresentationEffects();host.innerHTML='<div class="viewer-message">'+practiceBadge()+'<h1>保存済み得点を待っています</h1><p>入力担当の画面で自動保存できているか確認してください。この画面からは入力できません。</p></div>';return;}
+ const s=summary(),effective=effectiveAnnouncement(s),mode=effective.mode,complete=finalReady(s),now=Date.now(),phase=winnerPhase(effective,now);
+ const controls=button('fullscreen','全画面を切り替える','','','expand')+button('presentation-audio',audioEnabled?'音をオフにする':'音を有効にする','', 'aria-pressed="'+audioEnabled+'"')+(displayOnly?'':button('announce-open','発表を操作する','','','trophy')+button('exit-presentation','入力へ戻る','','','close'));
+ const status=phase.phase==='countdown'?'優勝発表まで':mode==='live'?(!s.scored?'得点対象の種目なし':complete?'全得点種目 入力完了':'暫定得点'):ANNOUNCE_LABELS[mode];
+ let body='';
+ if(mode==='standby'){
+  body='<div class="present-stage"><div class="stage-emblem">'+icon('flag')+'</div><h2>発表まで<br>お待ちください</h2><p>'+esc(effective.reason||'まもなく得点を発表します')+'</p></div>';
+ }else if(mode==='winner'&&phase.phase==='countdown'){
+  body='<div class="present-stage countdown"><div class="stage-emblem">'+icon('trophy')+'</div><h2>優勝発表まで</h2><div class="countdown-number" role="status" aria-live="polite">'+phase.remaining+'</div><p>まもなく発表します</p></div>';
+ }else if(mode==='winner'){
+  const winners=s.sorted.filter(t=>s.ranks[t.id]===1);
+  body='<div class="present-stage '+(effective.effects.confetti&&now-phase.revealAt<4000?'award-spotlight':'')+'"><div class="stage-emblem">'+icon('trophy')+'</div><h2>'+(winners.length>1?'同順位 優勝！':'優勝おめでとう！')+'</h2><div class="winner-grid" style="--winner-cols:'+Math.min(winners.length,3)+'">'+winners.map(t=>'<article class="winner-card" style="--team:'+t.color+'"><div class="winner-name">'+esc(t.name)+'</div><div class="winner-score">'+fmt(s.totals[t.id])+'<small>点</small></div></article>').join('')+'</div></div>';
+ }else{
+  const groups=rankGroups(s),visibleRanks=new Set(groups.slice(0,effective.step));
+  const teams=mode==='reveal'?s.sorted.filter(t=>visibleRanks.has(s.ranks[t.id])):mode==='final'?s.sorted:state.teams;
+  const columns=Math.min(4,Math.max(1,teams.length));
+  if(mode==='reveal')body='<p class="reveal-caption">'+(effective.step===groups.length?'全順位 発表済み':'順位発表 '+effective.step+' / '+groups.length+' ／ 次の発表をお待ちください')+'</p>';
+  body+='<div class="present-grid" style="--columns:'+columns+'">'+teams.map(t=>'<article class="present-card '+(s.hasScores&&s.ranks[t.id]===1?'leader':'')+'" style="--team:'+t.color+'"><div class="team-name"><span class="team-dot"></span>'+esc(t.name)+'</div><div class="score-num">'+fmt(s.totals[t.id])+'<small>点</small></div><div class="rank-badge">'+(s.hasScores?s.ranks[t.id]+'位':'集計待ち')+'</div></article>').join('')+'</div>';
+ }
+ if(mode==='winner'&&phase.phase==='winner'&&effective.effects.confetti&&now-phase.revealAt<4000)body+=confettiMarkup();
+ const footer=mode==='standby'||phase.phase==='countdown'?'発表準備中':s.complete+' / '+s.scored+'種目入力済み';
+ const html='<div class="present-head"><div class="present-title">'+practiceBadge()+'<div class="eyebrow">SPORTS DAY SCOREBOARD</div><h1>'+esc(state.settings.title)+'</h1><p class="muted">'+esc(state.settings.school)+'</p><div class="present-state '+(finalModes.has(mode)||mode==='live'&&complete?'done':'')+'">'+status+'</div></div><div class="action-row">'+controls+'</div></div>'+body+'<div class="present-footer"><span>'+esc(dateText())+' ／ '+footer+'</span><span>'+(displayOnly?'観覧専用 ／ 保存済みデータ':saveError?'自動保存できていません（画面上の得点）':'入力担当画面')+(effective.issuedAt?' ／ 発表 '+esc(new Date(effective.issuedAt).toLocaleTimeString('ja-JP')):'')+'</span></div>';
+ if(lastPresentationHtml!==html){host.innerHTML=html;lastPresentationHtml=html;}
+ schedulePresentation(effective,phase,now);
+}
+function refreshViewer(){
+ try{const raw=localStorage.getItem(STORAGE);state=raw?validateModeState(JSON.parse(raw)):null;}catch{state=null;}
+ renderPresentation();
+}
 document.addEventListener('click',async event=>{
- const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,e=getEvent(b.dataset.id);
+ const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if(displayOnly&&!['fullscreen','presentation-audio'].includes(a))return;
+ if(!fileActionAllowed(a)){notify('練習画面では本番用ファイルの入出力はできません。',true);return;}
+ if(a==='backup-check-open'){openBackupCheck();return;}
+ if(a==='backup-check-close'){backupCheckToken++;$('#backup-check-dialog').close();return;}
+ if(a==='backup-check-pick'){const input=$('#backup-check-file');input.value='';input.click();return;}
+ if(a==='ops-ready'||a==='ops-review'){openOpsDialog(a==='ops-ready'?'ready':'review');return;}
+ if(a==='ops-close'){$('#ops-dialog').close();return;}
+ if(a==='ops-tab'){opsMode=b.dataset.value==='ready'?'ready':'review';renderOpsDialog();$('#ops-dialog [data-action="ops-tab"][data-value="'+opsMode+'"]')?.focus();return;}
+ if(a==='ops-filter'){opsShowAll=b.dataset.value==='all';renderOpsDialog();$('#ops-dialog [data-action="ops-filter"][data-value="'+(opsShowAll?'all':'pending')+'"]')?.focus();return;}
+ if(a==='ops-manual-reset'){opsManual.clear();renderOpsStrip(summary());renderOpsDialog();$('#ops-dialog [data-action="ops-manual-reset"]')?.focus();return;}
+ if(a==='ops-nav'){const target=b.dataset.target;if(target==='review'){opsMode='review';renderOpsDialog();return;}if(['settings','data'].includes(target)){$('#ops-dialog').close();view=target;render();}return;}
+ if(a==='ops-jump-event'||a==='ops-jump-heat'){jumpOpsEvent(b.dataset.id,b.dataset.heat||'');return;}
+ if(a==='award-open'){openAwardDialog();return;}
+ if(a==='award-close'){$('#award-dialog').close();return;}
+ if(a==='award-kind'||a==='award-team'||a==='award-theme'){
+  if(!awardDraft||!outputCurrent(awardDraft.snapshot)){renderAwardDialog();return;}
+  const value=b.dataset.value;
+  if(a==='award-kind'&&['certificate','poster'].includes(value))awardDraft.kind=value;
+  if(a==='award-team'&&awardDraft.snapshot.teams.some(t=>t.id===value))awardDraft.teamId=value;
+  if(a==='award-theme'&&Object.hasOwn(AWARD_THEMES,value))awardDraft.theme=value;
+  renderAwardDialog(a,value);return;
+ }
+ if(a==='award-png'){saveAwardPNG();return;}
+ if(a==='award-print'){printAward();return;}
+ if(a==='practice-close'){if(!rehearsal)return;window.close();notify('練習タブを閉じ、元の本番タブに戻ってください。');return;}
+ if(a==='practice-reset'){
+  if(!rehearsal||!Object.hasOwn(PRACTICE_SCENARIOS,b.dataset.sample))return;
+  if(!confirm('練習データだけを「'+PRACTICE_SCENARIOS[b.dataset.sample]+'」に置き換えますか？ 本番には影響しません。'))return;
+  const ok=perform('練習サンプルを変更',()=>{state=makeRehearsalSample(b.dataset.sample);},{renderAll:false});
+  if(ok){writeAnnouncement('standby');view='entry';selectedEvent=state.events.find(ev=>included(ev)&&!eventScore(ev).complete)?.id||state.events[0]?.id||'';render();notify('練習データを切り替えました。');}
+  return;
+ }
+ const e=getEvent(b.dataset.id);
+ if(a==='announce-open'){renderAnnouncementDialog();const dialog=$('#announce-dialog');if(!dialog.open)dialog.showModal();return;}
+ if(a==='announce-close'){$('#announce-dialog').close();if(presenting)$('#presentation [data-action="announce-open"]')?.focus();return;}
+ if(a==='announce-show'){$('#announce-dialog').close();presenting=true;document.body.classList.add('presentation');renderPresentation();$('#presentation [data-action="announce-open"]')?.focus();return;}
+ if(a==='announce-set'){publishAnnouncement(b.dataset.mode,b.dataset.mode==='reveal'?1:0,true,b.dataset.mode==='winner'?effectDraft:SIMPLE_EFFECTS);return;}
+ if(a==='presentation-audio'){await togglePresentationAudio();$('#presentation [data-action="presentation-audio"]')?.focus();return;}
+ if(a==='effect-preset'||a==='effect-countdown'||a==='effect-confetti'||a==='effect-sound'){
+  if(a==='effect-preset')effectDraft={...(b.dataset.value==='festive'?FESTIVE_EFFECTS:SIMPLE_EFFECTS)};
+  else if(a==='effect-countdown')effectDraft=normalizeEffects({...effectDraft,countdown:Number(b.dataset.value)});
+  else if(a==='effect-confetti')effectDraft={...effectDraft,confetti:b.dataset.value==='on'};
+  else effectDraft={...effectDraft,sound:b.dataset.value==='on'};
+  const value=b.dataset.value;renderAnnouncementDialog();$('#announce-dialog [data-action="'+a+'"][data-value="'+value+'"]')?.focus();return;
+ }
+ if(a==='announce-skip'){const c=effectiveAnnouncement(summary());if(winnerPhase(c).phase==='countdown')publishAnnouncement('winner',0,false,{...c.effects,countdown:0});return;}
+ if(a==='announce-cancel'){publishAnnouncement('standby',0,false);return;}
+ if(a==='announce-next'||a==='announce-prev'){const s=summary(),c=effectiveAnnouncement(s);if(c.mode==='reveal')publishAnnouncement('reveal',c.step+(a==='announce-next'?1:-1),false);return;}
  if(a==='help'){openHelp();return;}
  if(a==='help-close'||a==='help-finish'){closeHelp();return;}
  if(a==='help-next'){moveHelp(helpStep+1);return;}
  if(a==='help-back'){moveHelp(helpStep-1,'help-back');return;}
  if(a==='help-step'){moveHelp(Number(b.dataset.step));return;}
  if(a==='help-go'){goFromHelp();return;}
- if(a==='nav'){view=b.dataset.view;render();return;}
+ if(a==='nav'){view=b.dataset.view;render();if(b.hasAttribute('data-quick')){const target=$('#view h2')||$('#view h3');target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});}return;}
+ if(a==='next-pending'){const pending=nextPending();if(!pending){view='results';render();return;}selectedEvent=pending.id;view='entry';render();focusEntry(pending);return;}
+ if(a==='set-result'){if(!e||!state.teams.some(t=>t.id===b.dataset.team)||!['rank','match'].includes(e.type))return;const value=b.dataset.value;const v=value===''?null:e.type==='rank'?Number(value):value;if(v!==null&&(e.type==='rank'?(!Number.isInteger(v)||v<0||v>state.teams.length):!['win','draw','loss'].includes(v)))return;const team=state.teams.find(t=>t.id===b.dataset.team);const ok=perform(e.name+'：'+team.name+'の結果を入力',()=>e.results[team.id]=v);if(ok)$('[data-action="set-result"][data-id="'+e.id+'"][data-team="'+team.id+'"][data-value="'+value+'"]')?.focus({preventScroll:true});return;}
  if(a==='select-event'){selectedEvent=b.dataset.id;view='entry';render();return;}
  if(a==='close-dialog'){$('#event-dialog').close();return;}
  if(a==='close-heat-dialog'){$('#heat-dialog').close();return;}
@@ -308,12 +1112,12 @@ document.addEventListener('click',async event=>{
  }
  if(a==='new-event'||a==='edit-event'){if(state.events.length>=100&&a==='new-event'){notify('種目は100件まで登録できます。',true);return;}openEvent(b.dataset.id);return;}
  if(a==='presentation'){presenting=true;document.body.classList.add('presentation');renderPresentation();return;}
- if(a==='exit-presentation'){presenting=false;document.body.classList.remove('presentation');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return;}
+ if(a==='exit-presentation'){stopPresentationEffects();presenting=false;document.body.classList.remove('presentation');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return;}
  if(a==='fullscreen'){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notify('このブラウザは全画面表示に対応していません。');}catch{notify('全画面表示を開始できませんでした。',true);}return;}
  if(a==='undo'){if(!history.length)return;if(externalConflict){notify('最新のデータを読み込んでください。',true);return;}const before=clone(state),entry=history.pop();state=clone(entry.data);state.audit.unshift({time:Date.now(),label:'取り消し：'+entry.label});state.audit=state.audit.slice(0,40);state.updatedAt=Date.now();state.revision=uid();lastMerge='';if(!persist()&&externalConflict){state=before;history.push(entry);}render();notify('直前の操作を取り消しました。');return;}
  if(a==='backup'){exportJSON();return;}if(a==='export-settings'){exportJSON(true);return;}if(a==='html'){exportHTML();return;}if(a==='csv'){exportCSV();return;}if(a==='import'){$('#import-file').value='';$('#import-file').click();return;}
  if(a==='print'){printPrevious=view;view='results';render();window.print();return;}
- if(a==='reload-external'){try{const latest=validateState(JSON.parse(localStorage.getItem(STORAGE)));state=latest;loadedRevision=latest.revision;externalConflict=false;saveError='';history=[];render();notify('最新のデータを読み込みました。');}catch{notify('最新のデータを読み込めませんでした。先にバックアップしてください。',true);}return;}
+ if(a==='reload-external'){try{const latest=validateModeState(JSON.parse(localStorage.getItem(STORAGE)));state=latest;loadedRevision=latest.revision;externalConflict=false;saveError='';history=[];render();notify('最新のデータを読み込みました。');}catch{notify('最新のデータを読み込めませんでした。先にバックアップしてください。',true);}return;}
  if(a==='add-team'){if(state.teams.length>=MAX_TEAMS)return;perform('組を追加',()=>{const p=palette[state.teams.length%palette.length];state.teams.push({id:uid(),name:state.teams.some(t=>t.name===p.name)?'第'+(state.teams.length+1)+'組':p.name,color:p.color});for(const ev of state.events)if(ev.type==='rank')ensurePoints(ev,state.teams.length);});return;}
  if(a==='remove-team'){if(state.teams.length===1)return;const t=state.teams.find(t=>t.id===b.dataset.team);if(!confirm(t.name+'を削除しますか？この組の得点と出走者の所属組は消えます。順位方式の種目は全組の順位が未入力に戻ります。'))return;perform(t.name+'を削除',()=>{state.teams=state.teams.filter(t=>t.id!==b.dataset.team);for(const ev of state.events){delete ev.results[b.dataset.team];if(ev.type==='rank')ev.results={};for(const h of ev.heats)for(const r of h.runners)if(r.teamId===b.dataset.team)r.teamId='';}});return;}
  if(a==='team-preset'){if(!confirm(b.dataset.count+'組の編成に変更しますか？組の設定と入力結果を入れ替えます。種目と配点は残ります。'))return;perform('組編成を'+b.dataset.count+'組に変更',()=>{const n=Number(b.dataset.count),p=n===3?[palette[0],palette[2],palette[3]]:palette.slice(0,n);state.teams=p.map(t=>({...t,id:uid()}));clearResults(state);for(const ev of state.events){if(ev.type==='rank')ensurePoints(ev,n);for(const h of ev.heats)for(const r of h.runners)r.teamId='';}});return;}
@@ -331,6 +1135,7 @@ document.addEventListener('click',async event=>{
 });
 document.addEventListener('input',event=>{const el=event.target;if(el.matches('input[data-field]:not([type=checkbox]):not([type=color]):not([type=date])'))inputHandler(el,true);});
 document.addEventListener('change',event=>{
+ if(event.target?.matches?.('[data-ops-check]')){if(!displayOnly&&setOpsManual(event.target.dataset.opsCheck,event.target.checked)){renderOpsStrip(summary());const n=$('#ops-manual-count');if(n)n.textContent=opsManual.size+' / '+OPS_MANUAL.length;}return;}
  const el=event.target;if(el.id==='event-type'){
   const form=$('#event-form'),name=form.elements.name.value,grade=form.elements.grade.value,note=form.elements.note.value,scored=form.elements.scored.checked;eventDraft={...makeEvent(name,el.value,grade),note,scored,_new:true};dialogRender();return;
  }
@@ -343,14 +1148,31 @@ document.addEventListener('submit',event=>{
  }
  if(event.target.id!=='event-form')return;event.preventDefault();const form=event.target,e=clone(eventDraft);try{e.name=form.elements.name.value.trim();e.grade=form.elements.grade.value.trim();e.note=form.elements.note.value.trim();e.scored=form.elements.scored.checked;if(!e.name)throw new Error('種目名を入力してください。');if(['race','rank'].includes(e.type)){e.points=e.points.map((p,i)=>numberValue(form.elements['point-'+i]));e.tie=form.elements.tie.value;}if(e.type==='match')for(const k of ['win','draw','loss'])e.winPoints[k]=numberValue(form.elements['win-'+k]);const isNew=e._new;delete e._new;const ok=perform(e.name+'の'+(isNew?'種目を追加':'設定を変更'),()=>{if(isNew){state.events.push(e);selectedEvent=e.id;}else state.events[state.events.findIndex(ev=>ev.id===e.id)]=e;});if(ok){$('#event-dialog').close();notify('種目の設定を保存しました。');}}catch(err){$('#dialog-error').textContent=err.message;}
 });
-$('#import-file').addEventListener('change',async event=>{
- const file=event.target.files[0];if(!file)return;try{if(file.size>50*1024*1024)throw new Error('読み込めるファイルは50MBまでです。');const payload=JSON.parse(await file.text());if(!payload||payload.app!=='sports-day-scoreboard'||payload.schemaVersion!==VERSION||!['backup','settings'].includes(payload.kind))throw new Error('このアプリで保存したJSONファイルを選択してください。');const incoming=validateState(payload.data);if(payload.kind==='settings'){clearResults(incoming);for(const e of incoming.events)for(const h of e.heats)for(const r of h.runners)r.teamId='';}if(!confirm((payload.kind==='settings'?'設定を読み込み、得点を未入力に戻します。':'バックアップを読み込みます。')+'現在の設定と得点が入れ替わります。よろしいですか？'))return;const ok=perform('ファイルから'+(payload.kind==='settings'?'設定':'バックアップ')+'を読み込み',()=>{state=incoming;});if(ok){view='entry';selectedEvent=state.events[0]?.id||'';render();notify('データを読み込みました。');}}catch(err){notify('読み込みに失敗しました：'+err.message,true);}
+$('#backup-check-dialog').addEventListener('close',()=>{backupCheckToken++;});
+$('#backup-check-file').addEventListener('change',async event=>{
+ if(rehearsal||displayOnly){event.target.value='';return;}
+ const file=event.target.files[0];if(!file)return;
+ const token=++backupCheckToken,dialog=$('#backup-check-dialog');
+ try{
+  if(file.size>50*1024*1024)throw Error('読み込めるファイルは50MBまでです。');
+  const raw=await file.text();if(token!==backupCheckToken||!dialog.open)return;
+  const result=inspectBackup(raw);renderBackupCheck(result,file.name);
+ }catch(err){if(token===backupCheckToken&&dialog.open)renderBackupCheck(null,file.name,err.message);}
+ event.target.value='';
 });
-window.addEventListener('storage',event=>{if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();}}catch{}}});
-window.addEventListener('afterprint',()=>{if(printPrevious!==null){view=printPrevious;printPrevious=null;render();}});
+$('#import-file').addEventListener('change',async event=>{
+ if(rehearsal||displayOnly){event.target.value='';return;}
+ const file=event.target.files[0];if(!file)return;try{if(file.size>50*1024*1024)throw new Error('読み込めるファイルは50MBまでです。');const {kind,incoming}=parseBackupPayload(await file.text());const payload={kind};if(!confirm((payload.kind==='settings'?'設定を読み込み、得点を未入力に戻します。':'バックアップを読み込みます。')+'現在の設定と得点が入れ替わります。よろしいですか？'))return;const ok=perform('ファイルから'+(payload.kind==='settings'?'設定':'バックアップ')+'を読み込み',()=>{state=incoming;});if(ok){view='entry';selectedEvent=state.events[0]?.id||'';render();notify('データを読み込みました。');}}catch(err){notify('読み込みに失敗しました：'+err.message,true);}
+});
+window.addEventListener('storage',event=>{if(displayOnly){if(event.key===STORAGE||event.key===ANNOUNCE_STORAGE||event.key===null)refreshViewer();return;}if(event.key===ANNOUNCE_STORAGE){if(presenting)renderPresentation();if($('#announce-dialog').open)renderAnnouncementDialog();return;}if(event.key===STORAGE&&event.newValue){try{const data=JSON.parse(event.newValue);if(data.revision!==loadedRevision){externalConflict=true;saveError='別の画面で更新されています';renderNotices();updateSaveStatus();if($('#award-dialog').open)renderAwardDialog();renderOpsStrip(summary());if($('#ops-dialog').open)renderOpsDialog();}}catch{}}});
+window.addEventListener('hashchange',()=>{const next=routeConfig(location.hash,location.protocol);if(next.rehearsal!==rehearsal||next.displayOnly!==displayOnly){stopPresentationEffects();stopAnnounceDialogTimer();location.reload();}});
+window.addEventListener('afterprint',()=>{if(document.body.classList.contains('award-print')){clearAwardPrint();return;}if(printPrevious!==null){view=printPrevious;printPrevious=null;render();}});
 $('#help-dialog').addEventListener('close',()=>{markHelpSeen();$('#help-trigger')?.focus?.();});
+$('#announce-dialog').addEventListener('close',stopAnnounceDialogTimer);
+$('#award-dialog').addEventListener('close',()=>{awardDraft=null;});
 document.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&presenting){presenting=false;document.body.classList.remove('presentation');}
+ if(displayOnly)return;
+ if(event.key==='Escape'&&presenting&&!$('#announce-dialog').open&&!$('#help-dialog').open){stopPresentationEffects();presenting=false;document.body.classList.remove('presentation');}
  const el=event.target;if(el?.dataset?.field!=='race-cell'||el.disabled||event.ctrlKey||event.metaKey||event.altKey)return;
  if(event.key==='Tab'){
   const h=getEvent(el.dataset.id)?.heats.find(h=>h.id===el.dataset.heat);if(h){const c=finishCell(h,Number(el.dataset.place)),value=c.entries.length>1?'__tie__':c.entries[0]?.teamId||'';if(el.value!==value)inputHandler(el,false);}
@@ -359,8 +1181,12 @@ document.addEventListener('keydown',event=>{
  if(/^[1-9]$/.test(event.key)&&!event.shiftKey){const team=state.teams[Number(event.key)-1];if(team){event.preventDefault();el.value=team.id;inputHandler(el,false);}return;}
  if(['0','Delete','Backspace'].includes(event.key)){event.preventDefault();el.value='';inputHandler(el,false);}
 });
-init();render();
-if(shouldShowHelp())openHelp();
+if(rehearsal){document.body.classList.add('rehearsal');document.title='リハーサル ／ 運動会スコアボード';}
+if(displayOnly){
+ presenting=true;document.body.classList.add('presentation','display-only');refreshViewer();
+ window.addEventListener('pageshow',refreshViewer);window.addEventListener('focus',refreshViewer);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshViewer();});
+}else{init();if(rehearsal)selectedEvent=state.events.find(e=>included(e)&&!eventScore(e).complete)?.id||state.events[0]?.id||'';render();}
 })();
 </script>
 </body>
